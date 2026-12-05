@@ -5,7 +5,7 @@
 > **Última actualización:** 2026-12-04
 > **Estado:** pre-código. Solo contexto, decisiones y alcance. No hay implementación todavía.
 > **Nombre del proyecto:** DropiNeto VE
-> **Repo local:** `C:\Users\hp\AppData\Local\Temp\opencode\dropineto-ve`
+> **Repo local:** `C:\Users\hp\Desktop\Proyectos\dropineto-ve`
 > **Repo remoto:** pendiente de crear.
 
 ---
