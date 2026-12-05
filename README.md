@@ -8,7 +8,7 @@ DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que ve
 
 ## Estado
 
-**Pre-código.** Este repositorio se está bootstrappeando con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control). La implementación arranca en la Fase 0/1a.
+**Fase 2 en curso.** El motor determinista de margen neto (US-001) ya está implementado y con 10 tests en verde. El repositorio se bootstrapea con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control). Próximo hito: integración Claude + MCP y dashboard HTML.
 
 ## Hackatón
 
@@ -52,6 +52,18 @@ Claude Desktop / Claude Project
 - **Claude** consulta el MCP, razona, explica y crea el Artifact.
 - **El motor Python** calcula y valida margen, riesgo e impuestos; genera el HTML.
 - **Poseidon** es el workflow interno de ingeniería, no la interfaz.
+
+## Motor de margen (US-001)
+
+```powershell
+uv sync --all-groups
+uv run pytest -q
+```
+
+- Spec auditada: [specs/US-001.spec.md](specs/US-001.spec.md) (0 hallazgos bloqueantes).
+- Auditoría: [specs/US-001.audit.1.md](specs/US-001.audit.1.md).
+- Implementación: `src/dropineto/domain/`.
+- Regla: `Decimal` + `ROUND_HALF_UP`, sin FX implícito, sin I/O.
 
 ## Cómo arrancar con Poseidon
 

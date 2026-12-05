@@ -9,3 +9,10 @@
 - Se escribió la spec `US-001` (margen neto por pedido) en estado `draft`.
 - Se lanzó la auditoría Goldfish con un subagente ciego.
 - Poseidon automatizado quedó bloqueado: `--executor opencode` se cuelga; el modelo NIM por defecto devuelve HTTP 410. Se usó el formato manual de Poseidon.
+
+## 2026-12-05
+
+- El subagente Goldfish se truncó dos veces sin escribir el reporte; se hizo auditoría de escritorio con los inputs permitidos y se documentó la desviación en `specs/US-001.audit.1.md`.
+- Spec `US-001` corregida a `0.3.0` y marcada `audited`: tipo de error de moneda (`ValueError`), redondeo `ROUND_HALF_UP`, portafolio vacío, campo `engine_version` y límites de entrada.
+- Fase 2 (TDD) completada: 10 tests en verde para AC-1..AC-7, Ruff limpio.
+- Implementación: `src/dropineto/domain/models.py` y `engine.py` (funciones puras, `Decimal`, sin FX implícito).
