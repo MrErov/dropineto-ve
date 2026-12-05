@@ -3,71 +3,93 @@
 > Documento de contexto para abrir una sesión nueva en esta carpeta y construir el MVP con **Poseidon Agent**.
 >
 > **Última actualización:** 2026-12-04
-> **Estado:** pre-código. Solo contexto, decisiones y alcance. No hay implementación todavía.
+> **Estado:** pre-código. Contexto, decisiones y alcance. No hay implementación todavía.
 > **Nombre del proyecto:** DropiNeto VE
 > **Repo local:** `C:\Users\hp\Desktop\Proyectos\dropineto-ve`
 > **Repo remoto:** pendiente de crear.
+> **Entrega oficial:** video de 60 s + cuestionario de 5 preguntas + solución (enlace o archivos).
 
 ---
 
 ## 0. Resumen ejecutivo
 
-**DropiNeto VE** es un copiloto de rentabilidad para dropshippers venezolanos que venden con Dropi. Se conecta al MCP oficial de Dropi, cruza pedidos, envíos, catálogo y huella del comprador con comisiones, devoluciones y obligaciones fiscales venezolanas, y responde en lenguaje natural:
+**DropiNeto VE** es un copiloto de rentabilidad para dropshippers venezolanos que venden con Dropi. Usa **Claude** conectado al **MCP oficial de Dropi** para leer pedidos, envíos, catálogo y huella del comprador, y responde en lenguaje natural:
 
 - “¿Cuánto gané realmente ayer?”
 - “¿Qué pedidos me conviene despachar?”
 - “¿Qué tengo que declarar este mes?”
 
-El objetivo de la hackatón es un **MVP demoable, auditable y con TDD**, construido con Poseidon Agent. La ventaja competitiva es la combinación de **datos reales de Dropi + lógica fiscal venezolana + cálculo determinista de margen neto**. No es otro chatbot de pedidos.
+La ventaja competitiva es la combinación de **datos reales de Dropi + lógica fiscal venezolana + cálculo determinista de margen neto**. Un motor Python testeado valida cada número y genera el dashboard; Claude orquesta, conversa y explica. No es otro chatbot de pedidos.
+
+**Pivote clave:** la hackatón exige Claude como única IA y el MCP de Dropi como única integración. La arquitectura original con FastAPI + LangGraph + cliente MCP propio queda fuera del MVP. El producto es **Claude-first**, con Python como capa de verificación y generación del Artifact.
 
 ---
 
-## 1. Contexto de la hackatón
+## 1. Hackatón: reglas que mandan
 
-- **Evento:** Hackatón Dropi 2026.
-- **Live de lanzamiento:** viernes 4 de diciembre de 2026, 8:00 p.m. Venezuela.
-- **Web:** https://dropi.co/ve
-- **Evento:** https://luma.com/se21yfdf
-- **MCP:** https://dropi.co/ve/mcp-claude
-- **Servidor MCP:** `https://mcp.dropi.co/mcp`
-- **OAuth:** `https://oauth.dropi.co`
-- **Mercado inicial:** Venezuela (Dropi VE es un mercado nuevo).
-- **Tema:** conectar agentes de IA al MCP oficial de Dropi para trabajar con pedidos, envíos, catálogo y huella del comprador.
-- **Fechas del bootcamp/jurado:** se confirman en el live. La web muestra un countdown a `10 | 12 | 26`.
-- **Herramienta de construcción:** Poseidon Agent (6 fases Keel Nav: contexto → spec → auditoría → TDD → vertical slice → drift control).
+### 1.1 Fechas
 
-### 1.1 Formulario “Copiloto Hack-atón”
+- **4 dic, 7:00 p.m. Colombia:** live de lanzamiento y apertura de inscripción.
+- **9–12 dic:** bootcamp en vivo por YouTube (9, 10 y 11 a las 7:00 p.m.; 12 a las 12:00 p.m.).
+- **14 dic, 12:00 p.m. Colombia:** cierre de entregas.
+- **14 dic, 7:00 p.m. Colombia:** gala de premiación; los finalistas presentan en vivo.
 
-El formulario hace 4 preguntas. Respuestas dadas hasta ahora:
+### 1.2 Restricciones críticas
+
+1. **La IA debe ser Claude.** Es la única IA integrada con el MCP de Dropi. No se puede usar otra IA.
+2. **Solo se permite el MCP de Dropi.** No la API directa de Dropi ni otras APIs de datos.
+3. **No hay base de datos de prueba.** Se trabaja con la cuenta real. No crear pedidos de prueba: un pedido creado por la IA es real y se despacha.
+4. **Cada pedido creado por la IA requiere aprobación humana.**
+5. **No mostrar PII de compradores:** nombres, teléfonos, direcciones, llaves ni credenciales.
+6. **Declarar qué funciona y qué es simulado.** Las simulaciones bien explicadas pueden participar.
+7. **Una entrega por perfil y por usuario.** Se puede trabajar en equipo, pero se sube una sola entrega.
+8. **Los líderes del bootcamp no compiten.**
+
+### 1.3 Entregables
+
+1. **Video:** máximo 60 s, MP4/MOV, hasta 200 MB, máximo 1080p, horizontal o vertical, en español, sin música con derechos de autor.
+2. **Cuestionario:** 5 preguntas, una por criterio, máximo 800 caracteres cada una. Debe explicar qué funciona hoy y qué es simulado.
+3. **Solución:** nombre y descripción, tipo (prompt, Artifact, flujo, código o idea), enlace público o archivos adjuntos. Se puede actualizar hasta el cierre.
+
+### 1.4 Evaluación
+
+| Criterio | Peso |
+| --- | --- |
+| Impacto en pedidos realmente entregados | **35%** |
+| Resuelve un problema operativo real | **20%** |
+| Innovación y creatividad | **20%** |
+| Uso efectivo de la IA y el MCP | **15%** |
+| Viabilidad, claridad y demostración | **10%** |
+
+**Lectura:** no se premia la complejidad técnica. Una idea simple que funcione puede ganar. La demo de 60 s y la claridad del caso son decisivas.
+
+### 1.5 Premios
+
+- **Primer lugar:** 2.700 USD.
+- **Segundo lugar:** 1.400 USD.
+- Sin categorías: dropshippers, proveedores y marcas propias compiten por los mismos premios.
+
+### 1.6 Formulario “Copiloto Hack-atón”
 
 1. **Nombre:** `DropiNeto VE`
 2. **Qué hace / para quién / cómo se usa:** ver pitch en la sección 3.
-3. **Tipo de solución:** `Python u otro código`.
-4. **Repo o zip:** pendiente. El repo aún no estaba creado al momento de este compact.
+3. **Tipo de solución:** `Python u otro código` (compatible con Claude + MCP + motor Python).
+4. **Repo o zip:** pendiente. Opciones: `https://github.com/MrErov/dropineto-ve` o `dropineto-ve.zip`.
 
-**Nota:** si el formulario ya no permite editar el nombre, la alternativa es `DropiPilot VE` con el descriptor “copiloto fiscal y de rentabilidad”. La decisión de producto, sin embargo, es **DropiNeto VE**.
+> Si el formulario ya no permite editar el nombre, la alternativa es `DropiPilot VE`. La decisión de producto es **DropiNeto VE**.
 
 ---
 
 ## 2. Problema
 
-El dropshipper venezolano que vende con Dropi suele ver:
-
-- Precio de venta.
-- Costo del producto.
-- Comisión de Dropi.
-- Costo de envío.
-- Devoluciones.
-- Impuestos y obligaciones fiscales.
-
-Pero **no sabe cuánto le queda realmente neto por pedido**. Ese cálculo vive en Excel, WhatsApp, notas y supuestos. Además:
+El dropshipper venezolano que vende con Dropi ve precio de venta, costo del producto, comisión, envío, devoluciones e impuestos, pero **no sabe cuánto le queda realmente neto por pedido**. Ese cálculo vive en Excel, WhatsApp, notas y supuestos. Además:
 
 - La probabilidad de entrega del comprador no se usa para decidir si despachar.
 - Las devoluciones se descubren tarde y se comen el margen.
 - El cierre fiscal mensual se hace manual, con riesgo de errores y olvidos.
-- El vendedor no tiene una vista consolidada de rentabilidad por producto, transportadora o período.
+- No hay una vista consolidada de rentabilidad por producto, transportadora o período.
 
-**Consecuencia:** se venden pedidos que parecen rentables y terminan en pérdida; se paga impuestos sin saber si el negocio realmente gana; se toman decisiones con datos incompletos.
+**Consecuencia:** se venden pedidos que parecen rentables y terminan en pérdida; se paga impuestos sin saber si el negocio realmente gana; se decide con datos incompletos.
 
 ---
 
@@ -75,7 +97,7 @@ Pero **no sabe cuánto le queda realmente neto por pedido**. Ese cálculo vive e
 
 ### 3.1 Pitch corto
 
-> DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que venden con Dropi. Hoy el vendedor ve el precio de venta y el costo del producto, pero no sabe cuánto le queda realmente después de comisión, envío, devoluciones e impuestos. Mi copiloto se conecta al MCP oficial de Dropi, lee pedidos, envíos, catálogo y probabilidad de entrega, y cruza esa data con las reglas fiscales venezolanas (IVA, ISLR y municipales). En el día a día, el vendedor le pregunta en lenguaje natural: “¿cuánto gané ayer?”, “¿qué pedidos me conviene despachar?” o “¿qué tengo que declarar este mes?”. El agente le devuelve el margen neto por pedido, alertas de riesgo de devolución y un borrador de cierre fiscal para revisar con su contador. Es para dropshippers y contadores que hoy cuadran todo en Excel y WhatsApp. Se usa desde una interfaz web conversacional: conectas tu cuenta de Dropi una sola vez y hablas con el copiloto; no hay que aprender otro panel.
+> DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que venden con Dropi. Hoy el vendedor ve el precio de venta y el costo del producto, pero no sabe cuánto le queda realmente después de comisión, envío, devoluciones e impuestos. El copiloto usa Claude conectado al MCP oficial de Dropi para leer pedidos, envíos, catálogo y probabilidad de entrega, y cruza esa data con las reglas fiscales venezolanas (IVA, ISLR y municipales). El vendedor le pregunta en lenguaje natural: “¿cuánto gané ayer?”, “¿qué pedidos me conviene despachar?” o “¿qué tengo que declarar este mes?”. Claude devuelve el margen neto por pedido, alertas de riesgo de devolución y un borrador de cierre fiscal para revisar con el contador. Un motor Python determinista valida cada número y genera el dashboard, para que la respuesta sea auditable y no una alucinación. Es para dropshippers y contadores que hoy cuadran todo en Excel y WhatsApp. Se usa desde Claude Desktop: conectas tu cuenta de Dropi una vez y hablas con el copiloto; no hay que aprender otro panel.
 
 ### 3.2 One-liner
 
@@ -102,6 +124,23 @@ El autor del proyecto (MrErov / Eurick Ospino) ya construyó:
 - **Keel Nav:** metodología SDD + TDD + ODD para ingeniería con IA.
 
 Ese fondo es el foso: la lógica fiscal y la disciplina de tests no se improvisan en una hackatón.
+
+### 3.6 Arquitectura
+
+```text
+Claude Desktop / Claude Project
+  ├── Instrucciones DropiNeto (método, fórmulas, guardrails)
+  ├── MCP oficial de Dropi (pedidos, envíos, catálogo, huella)
+  └── Artifact / dashboard de margen y riesgo
+        ▲
+        │ valida números y genera HTML
+  Motor Python determinista (Decimal + tests)
+```
+
+- **Claude** es el cerebro y la interfaz: consulta el MCP, razona, explica y crea el Artifact.
+- **El motor Python** replica las fórmulas, valida los números y produce el dashboard de forma reproducible. Es la capa de confianza y auditoría.
+- **Poseidon Agent** es el workflow interno de ingeniería (spec → auditoría → TDD → vertical slice), no la interfaz del producto.
+- **LangGraph, FastAPI, SQLite/Postgres y Docker salen del MVP.** Añaden riesgo y no aportan al video de 60 s.
 
 ---
 
@@ -136,13 +175,14 @@ Ese fondo es el foso: la lógica fiscal y la disciplina de tests no se improvisa
 
 ## 5. Flujo de uso
 
-1. **Conexión:** el vendedor entra a la web, pulsa “Conectar Dropi” y autoriza el MCP vía OAuth en `oauth.dropi.co`. Nunca entrega su contraseña al copiloto.
-2. **Sincronización:** el agente consulta pedidos, envíos, catálogo y huella del comprador. Para el MVP, solo lectura.
+1. **Conexión:** el vendedor abre Claude Desktop y conecta el MCP de Dropi vía OAuth en `oauth.dropi.co`. Nunca entrega su contraseña al copiloto.
+2. **Contexto:** activa el proyecto/instrucciones **DropiNeto VE** en Claude.
 3. **Pregunta:** el vendedor escribe o usa una sugerencia: “¿Cuánto gané ayer?”, “¿Qué pedidos me conviene despachar?”, “¿Qué tengo que declarar este mes?”.
-4. **Cálculo:** el motor determinista calcula margen neto, pérdida esperada por devolución e impuestos estimados. El LLM solo orquesta herramientas y explica.
-5. **Respuesta:** el agente muestra el desglose, cita los pedidos usados y marca supuestos.
-6. **Cierre:** a fin de mes, genera un borrador de cierre fiscal (ventas, costos, IVA, ISLR, municipal) para que el contador lo revise.
-7. **Exportación:** CSV/PDF del reporte y del borrador.
+4. **Tool calling:** Claude consulta pedidos, envíos, catálogo y huella del comprador a través del MCP. Solo lectura en el MVP.
+5. **Cálculo:** el motor determinista calcula margen neto, pérdida esperada por devolución e impuestos estimados. Claude no inventa dinero; usa las fórmulas y el motor.
+6. **Respuesta:** Claude muestra el desglose, cita los pedidos usados, marca supuestos y genera un Artifact con el dashboard.
+7. **Cierre:** a fin de mes, genera un borrador de cierre fiscal (ventas, costos, IVA, ISLR, municipal) para que el contador lo revise.
+8. **Exportación:** CSV/JSON/HTML del reporte y del borrador.
 
 ---
 
@@ -151,9 +191,10 @@ Ese fondo es el foso: la lógica fiscal y la disciplina de tests no se improvisa
 1. **Margen neto real, no facturación.** Descuenta comisión, envío, devolución esperada e impuestos.
 2. **Huella del comprador integrada.** La probabilidad de entrega entra en la decisión de despacho y en la pérdida esperada.
 3. **Fiscalidad venezolana.** IVA, ISLR, municipal, calendario SENIAT y borrador de cierre.
-4. **Determinismo + IA.** Los números se calculan con código testeado; el LLM explica y conversa.
+4. **Determinismo + IA.** Los números se calculan con código testeado; Claude explica y conversa.
 5. **Auditoría.** Cada respuesta guarda inputs, supuestos, versión del motor y timestamp.
-6. **Local-first / demo-friendly.** Adaptador de demo con fixtures para que el jurado vea el flujo aunque el MCP falle.
+6. **Claude-native.** Se usa donde el jurado ya trabaja: Claude Desktop + MCP, sin otra app que aprender.
+7. **Demo honesta.** Modo real o simulación declarada; nunca datos de compradores reales en el video.
 
 ---
 
@@ -161,27 +202,29 @@ Ese fondo es el foso: la lógica fiscal y la disciplina de tests no se improvisa
 
 ### 7.1 Dentro del MVP
 
-- **MCP read-only:** listar pedidos, detalle de pedido, cotizar envío, buscar productos, consultar huella del comprador.
+- **Claude Project / instrucciones:** método DropiNeto, fórmulas, tono, guardrails y formato de respuesta.
+- **MCP read-only:** listar pedidos, detalle, cotizar envío, buscar productos, consultar huella del comprador.
 - **Modelo de dominio:** pedidos, ítems, productos, envíos, riesgo del comprador, comisiones, impuestos.
 - **Motor de margen:** cálculo determinista con `Decimal`, desglose por pedido y agregados.
-- **Riesgo de devolución:** probabilidad de entrega + pérdida esperada; flag de “no despachar” o “revisar”.
-- **Chat en lenguaje natural:** herramientas MCP + calculadora; respuestas con evidencia.
+- **Riesgo de devolución:** probabilidad de entrega + pérdida esperada; flag de “despachar / revisar / no despachar”.
+- **Artifact dashboard:** margen por pedido, ranking de productos, riesgo y resumen fiscal; PII enmascarada.
 - **Calendario fiscal VE:** obligaciones configurables y alertas.
 - **Borrador de cierre mensual:** ventas, costos, IVA, ISLR y municipal; exportable.
-- **Modo demo:** fixtures locales para el jurado.
-- **Tests:** unitarios de dinero/impuestos, integración del adaptador MCP, e2e del flujo de demo.
-- **Docker Compose:** arranque reproducible.
+- **Modo simulación:** dataset de demo claramente etiquetado para el video y los tests.
+- **Tests:** unitarios de dinero/impuestos, paridad entre Claude y el motor, e2e del flujo de demo.
+- **Kit de entrega:** guion del video, cuestionario respondido, README y zip/repo.
 
 ### 7.2 Fuera del MVP
 
 - Crear órdenes en Dropi (escritura) sin confirmación humana.
 - Pagos, cobros o dispersión de dinero.
 - Declaración automática ante el SENIAT.
-- Integración completa con Odoo.
+- Integración con Odoo.
 - WhatsApp productivo.
 - Multi-país / multi-moneda completo (dejar la arquitectura preparada).
 - Gestión de usuarios/equipos.
 - Facturación fiscal certificada.
+- App web propia, LangGraph, FastAPI, base de datos y Docker.
 
 ---
 
@@ -189,19 +232,21 @@ Ese fondo es el foso: la lógica fiscal y la disciplina de tests no se improvisa
 
 | ID | Requisito | Prioridad |
 | --- | --- | --- |
-| RF-01 | Conectar la cuenta de Dropi vía MCP/OAuth y desconectar. | Must |
-| RF-02 | Listar y detallar pedidos por fecha/estado. | Must |
-| RF-03 | Calcular margen neto por pedido y agregado. | Must |
-| RF-04 | Conversar en lenguaje natural con tool calling y citar datos usados. | Must |
+| RF-01 | Instrucciones de Claude con el método, fórmulas y guardrails de DropiNeto. | Must |
+| RF-02 | Conectar y revocar el MCP de Dropi vía OAuth en Claude Desktop. | Must |
+| RF-03 | Listar y detallar pedidos por fecha/estado a través del MCP. | Must |
+| RF-04 | Calcular margen neto por pedido y agregado, con desglose. | Must |
 | RF-05 | Estimar riesgo de devolución con huella del comprador y pérdida esperada. | Must |
-| RF-06 | Comparar cotizaciones de envío por ruta/transportadora. | Should |
+| RF-06 | Clasificar pedidos en “despachar / revisar / no despachar”. | Must |
 | RF-07 | Mostrar calendario fiscal VE y obligaciones del período. | Must |
 | RF-08 | Generar borrador de cierre mensual exportable. | Should |
-| RF-09 | Guardar auditoría de cálculos (inputs, supuestos, versión, timestamp). | Must |
-| RF-10 | Modo demo con fixtures cuando el MCP no esté disponible. | Must |
-| RF-11 | Exportar reportes CSV/PDF. | Should |
-| RF-12 | Guardrails: sin escritura sin confirmación, sin declarar automáticamente, disclaimer visible. | Must |
-| RF-13 | Soporte de moneda y tipo de cambio explícitos (USD/VES). | Should |
+| RF-09 | Generar Artifact dashboard con margen, riesgo y resumen fiscal; PII enmascarada. | Must |
+| RF-10 | Motor Python determinista que valide los números y tenga paridad con Claude. | Must |
+| RF-11 | Guardar auditoría de cálculos (inputs, supuestos, versión, timestamp). | Must |
+| RF-12 | Modo simulación declarado, con dataset etiquetado. | Must |
+| RF-13 | Exportar reportes CSV/JSON/HTML. | Should |
+| RF-14 | Guardrails: sin escritura sin confirmación, sin wallet, sin contraseña, sin PII. | Must |
+| RF-15 | Kit de entrega: video 60 s, cuestionario, README y enlace/zip. | Must |
 
 ---
 
@@ -212,14 +257,14 @@ Ese fondo es el foso: la lógica fiscal y la disciplina de tests no se improvisa
 | RNF-01 | Dinero con `Decimal`; nunca `float`. Redondeo explícito y testeado. |
 | RNF-02 | TDD: todo cálculo crítico tiene test antes de implementación. |
 | RNF-03 | Pydantic v2 para contratos; tipos estrictos. |
-| RNF-04 | FastAPI con OpenAPI y validación. |
-| RNF-05 | Secretos solo en `.env`; tokens nunca en logs ni en el repo. |
-| RNF-06 | Logs estructurados con request ID; trazabilidad de tool calls. |
-| RNF-07 | Cálculo de 100 pedidos en < 2 s en local. |
-| RNF-08 | Docker Compose para reproducibilidad. |
-| RNF-09 | UI en español; formato de moneda/fecha VE. |
-| RNF-10 | Minimización de PII; no loggear datos personales innecesarios. |
-| RNF-11 | Fallback demo si el MCP falla o no hay cuenta. |
+| RNF-04 | Python 3.12 + `uv` para reproducibilidad. |
+| RNF-05 | Claude Desktop como interfaz principal; sin app web propia. |
+| RNF-06 | Solo MCP de Dropi; sin API directa ni otras fuentes de datos. |
+| RNF-07 | Secretos solo en `.env`; tokens nunca en logs ni en el repo. |
+| RNF-08 | Minimización de PII; datos enmascarados en demo y logs. |
+| RNF-09 | UI/respuestas en español; formato de moneda/fecha VE. |
+| RNF-10 | Respuesta de 100 pedidos en menos de 30 s (incluyendo tool calls). |
+| RNF-11 | Reproducible con `uv run`; sin Docker para el MVP. |
 | RNF-12 | Disclaimer fiscal visible y en el README. |
 
 ---
@@ -228,11 +273,11 @@ Ese fondo es el foso: la lógica fiscal y la disciplina de tests no se improvisa
 
 > Ajustar en Fase 1a. Los nombres son orientativos.
 
-- **Order:** `id`, `status`, `created_at`, `customer`, `currency`, `subtotal`, `shipping_charged`, `total`, `payment_method`, `carrier`, `tracking`, `raw_payload`.
+- **Order:** `id`, `status`, `created_at`, `customer_masked`, `currency`, `subtotal`, `shipping_charged`, `total`, `payment_method`, `carrier`, `tracking`, `raw_payload`.
 - **OrderItem:** `order_id`, `product_id`, `sku`, `name`, `qty`, `unit_cost`, `unit_price`.
 - **Product:** `id`, `name`, `category`, `supplier_price`, `suggested_price`, `weight`, `dimensions`, `stock`.
 - **ShipmentQuote:** `carrier`, `price`, `eta_days`, `origin`, `destination`, `confidence`.
-- **BuyerRisk:** `buyer_id`, `delivery_probability`, `score`, `signals`, `source`, `fetched_at`.
+- **BuyerRisk:** `buyer_id_masked`, `delivery_probability`, `score`, `signals`, `source`, `fetched_at`.
 - **Fee:** `type` (dropi, payment, other), `amount`, `rate`, `currency`.
 - **TaxProfile:** `country`, `iva_rate`, `islr_rate`, `municipal_rate`, `withholdings`, `calendar`, `source`, `valid_from`.
 - **MarginResult:** `order_id`, `revenue`, `product_cost`, `dropi_fee`, `shipping_cost`, `expected_return_loss`, `taxes`, `net_margin`, `margin_pct`, `confidence`, `assumptions`, `evidence`.
@@ -243,18 +288,18 @@ Ese fondo es el foso: la lógica fiscal y la disciplina de tests no se improvisa
 
 ## 11. Fórmulas del motor de margen
 
-> Estas fórmulas son un punto de partida. Deben validarse con un contador y quedar parametrizadas. No constituyen asesoría fiscal.
+> Punto de partida. Deben validarse con un contador y quedar parametrizadas. No constituyen asesoría fiscal.
 
 ```text
-gross_revenue       = Σ(item.unit_price × item.qty) + shipping_charged
-product_cost        = Σ(item.unit_cost × item.qty)
-dropi_fee           = gross_revenue × dropi_fee_rate        # o monto fijo según contrato
-shipping_cost       = quote.price
+gross_revenue        = Σ(item.unit_price × item.qty) + shipping_charged
+product_cost         = Σ(item.unit_cost × item.qty)
+dropi_fee            = gross_revenue × dropi_fee_rate        # o monto fijo según contrato
+shipping_cost        = quote.price
 delivery_probability = buyer_risk.delivery_probability       # 0..1
 expected_return_loss = (1 − delivery_probability) × (product_cost + shipping_cost + return_handling_cost)
-taxes_estimate      = iva_estimate + islr_estimate + municipal_estimate
-net_margin          = gross_revenue − product_cost − dropi_fee − shipping_cost − expected_return_loss − taxes_estimate
-margin_pct          = net_margin / gross_revenue
+taxes_estimate       = iva_estimate + islr_estimate + municipal_estimate
+net_margin           = gross_revenue − product_cost − dropi_fee − shipping_cost − expected_return_loss − taxes_estimate
+margin_pct           = net_margin / gross_revenue
 ```
 
 Notas:
@@ -275,6 +320,7 @@ Notas:
 - **Auth:** OAuth en `https://oauth.dropi.co`; el usuario elige el país de su cuenta.
 - **Una sesión abierta por cuenta.**
 - **Nunca** pedir ni almacenar la contraseña de Dropi fuera del flujo OAuth.
+- **Solo Claude** está integrado con el MCP; no usar otra IA.
 
 ### 12.2 Herramientas publicadas
 
@@ -288,12 +334,11 @@ Notas:
 ### 12.3 Estrategia de integración
 
 - Empezar **read-only**: listar órdenes, detalle, cotizar envío, buscar productos, huella.
-- Aislar el cliente MCP detrás de una interfaz (`DropiGateway`) con dos implementaciones:
-  - `McpDropiGateway` (real).
-  - `FixtureDropiGateway` (demo/tests).
-- Manejar rate limits, timeouts, reintentos con backoff y errores tipados.
-- Guardar `raw_payload` para auditoría, pero minimizar PII.
-- Escritura (crear orden) solo con confirmación humana explícita y fuera del MVP inicial.
+- El MCP se conecta directamente a Claude Desktop; no construimos un cliente MCP propio.
+- El motor Python recibe los datos normalizados (JSON exportado o fixture) y calcula.
+- Para tests y video: dataset de simulación etiquetado, con la misma forma que el MCP.
+- Manejar rate limits/errores con mensajes claros; no reintentar a ciegas.
+- Escritura (crear orden) solo con confirmación humana explícita y fuera del MVP.
 
 ---
 
@@ -301,17 +346,16 @@ Notas:
 
 > Validar en Fase 1a; no es una imposición.
 
-- **Python 3.12** (Poseidon requiere 3.10+).
-- **uv** para entorno y dependencias.
-- **FastAPI + Uvicorn** para la API y la UI.
-- **Pydantic v2 + pydantic-settings** para contratos y configuración.
-- **SQLModel o SQLAlchemy 2 + Alembic**; SQLite para el MVP, PostgreSQL en Docker.
-- **LangGraph + LangChain** para el agente y el tool calling.
-- **MCP Python SDK** o cliente HTTP/SSE para el servidor de Dropi.
-- **Jinja2 + HTMX + SSE** para una UI conversacional simple; alternativa: React si el tiempo alcanza.
-- **pytest + pytest-asyncio + respx + freezegun** para tests.
+- **Claude Desktop / Claude Project** como interfaz y orquestador.
+- **Dropi MCP** como única fuente de datos.
+- **Python 3.12** + **uv**.
+- **Pydantic v2** para contratos.
+- **pytest** para TDD.
+- **Jinja2** para la plantilla HTML del Artifact.
+- **Typer + Rich** para el CLI de verificación y exportación.
+- **JSON/CSV** como formato de intercambio; sin base de datos en el MVP.
 - **Ruff** para lint/format; **mypy** opcional.
-- **Docker + docker-compose** para demo reproducible.
+- **GitHub** para el repo; **zip** como respaldo de entrega.
 
 ### 13.1 Estructura propuesta
 
@@ -323,28 +367,30 @@ dropineto-ve/
 ├── docs/
 │   └── context/
 │       ├── dropi-mcp.md
-│       └── hackathon.md
+│       ├── hackathon.md
+│       └── dropi-live-transcript.txt
 ├── specs/                  # Artefactos de Poseidon
 ├── src/
 │   └── dropineto/
-│       ├── api/            # FastAPI routes
-│       ├── agent/          # LangGraph, prompts, tools
 │       ├── domain/         # Modelos, dinero, margen, impuestos
-│       ├── integrations/
-│       │   ├── dropi_mcp/  # Cliente, auth, schemas
-│       │   └── llm/        # Proveedor LLM
-│       ├── persistence/    # Repositorios, DB
-│       ├── web/            # Templates/static
-│       └── config.py
+│       ├── engine/         # Cálculos deterministas
+│       ├── render/         # Plantilla HTML del Artifact
+│       ├── audit/          # Registro de supuestos y versión
+│       └── cli.py
 ├── tests/
 │   ├── unit/
 │   ├── integration/
-│   └── e2e/
-├── scripts/                # Seed demo, probe MCP
+│   └── fixtures/
+├── prompts/
+│   ├── system.md           # Instrucciones para Claude
+│   └── examples/           # Preguntas y respuestas esperadas
+├── artifacts/
+│   └── dashboard.html.j2
+├── scripts/                # Demo, export, video prep
 ├── .env.example
 ├── .gitignore
 ├── pyproject.toml
-└── docker-compose.yml
+└── README.md
 ```
 
 ---
@@ -375,10 +421,10 @@ poseidon status
 ### 14.2 Fases
 
 1. **Fase 0 — Context Bootstrap:** usar `COMPACT.md`, `docs/context/hackathon.md`, `docs/context/dropi-mcp.md`.
-2. **Fase 1a — Spec Writer:** generar `specs/US-001.spec.md` para el MVP read-only.
+2. **Fase 1a — Spec Writer:** generar `specs/US-001.spec.md` para el copiloto Claude-first + motor de verificación.
 3. **Fase 1b — Goldfish Audit:** auditar la spec sin historial; corregir hasta `audited`/`approved`.
 4. **Fase 2 — TDD:** ciclos rojo-verde-refactor; no borrar tests.
-5. **Fase 3 — ODD Vertical Slice:** flujo completo: conectar → pedidos → margen → riesgo → respuesta.
+5. **Fase 3 — ODD Vertical Slice:** flujo completo: pregunta → MCP → datos → margen → riesgo → Artifact.
 6. **Fase 4 — Drift Control:** revisar desviaciones y cerrar.
 
 ### 14.3 Reglas
@@ -386,57 +432,74 @@ poseidon status
 - La Fase 2 no arranca hasta que la spec esté `audited` o `approved`.
 - Cada fase deja artefacto en `specs/`.
 - No se acepta “done” sin evidencia de tests.
-- El LLM no calcula dinero; el motor determinista sí.
+- Claude no calcula dinero “a ojo”; el motor determinista valida.
 - Documentar supuestos fiscales; no inventar reglas.
+- El objetivo final es la **entrega oficial**, no un producto completo: video + cuestionario + solución.
 
 ---
 
-## 15. Guion de demo (3 minutos)
+## 15. Guion de demo (60 segundos)
 
-1. **Abrir:** “Este es DropiNeto VE. Conecto mi cuenta de Dropi una vez.”
-2. **Preguntar:** “¿Cuánto gané realmente ayer?”
-3. **Mostrar:** pedido que en bruto parece rentable, pero después de comisión + envío + 40% de probabilidad de devolución + IVA queda en pérdida.
-4. **Preguntar:** “¿Qué pedidos me conviene despachar?”
-5. **Mostrar:** flags de riesgo y pérdida esperada; recomendación de revisar/no despachar.
-6. **Preguntar:** “¿Qué tengo que declarar este mes?”
-7. **Mostrar:** calendario fiscal y borrador de cierre para el contador.
-8. **Cerrar:** “DropiNeto no te dice cuánto vendiste; te dice cuánto te quedó.”
+| Segundo | Plano | Qué se dice / muestra |
+| --- | --- | --- |
+| 0–5 | Hook | “Este pedido parece rentable. Después de comisión, envío, devolución e IVA, pierde plata.” |
+| 5–15 | Conexión | “DropiNeto VE: Claude conectado al MCP oficial de Dropi. Le pregunto cuánto gané ayer.” |
+| 15–30 | Pregunta | Claude consulta pedidos y muestra el margen neto con desglose. |
+| 30–42 | Pedido trampa | Un pedido con 40% de probabilidad de devolución; el margen bruto es positivo, el neto es negativo. |
+| 42–50 | Decisión | “¿Qué pedidos me conviene despachar?” Claude marca despachar/revisar/no despachar. |
+| 50–57 | Artifact | Dashboard con margen, riesgo y calendario fiscal; PII enmascarada. |
+| 57–60 | Cierre | “DropiNeto no te dice cuánto vendiste; te dice cuánto te quedó.” |
 
-**Consejo:** tener el modo demo con fixtures listo. No depender del MCP en vivo para la demo principal.
+**Consejo:** grabar el video temprano. No depender de una demo en vivo para la entrega. Si se usan datos simulados, decirlo en el video y en el cuestionario.
 
 ---
 
-## 16. Riesgos y mitigaciones
+## 16. Cuestionario (borrador)
+
+> 5 preguntas, máximo 800 caracteres cada una. Ajustar con evidencia real antes de enviar.
+
+1. **Impacto en pedidos entregados (35%):** DropiNeto detecta pedidos que parecen rentables pero pierden dinero al descontar comisión, envío, devolución esperada e impuestos. Al priorizar pedidos con mayor probabilidad de entrega y margen neto positivo, el vendedor enfoca su operación en los pedidos que sí se van a entregar y deja de subsidiar devoluciones.
+2. **Problema operativo real (20%):** El dropshipper venezolano calcula márgenes en Excel y WhatsApp, sin incluir devoluciones ni obligaciones fiscales. El copiloto le da una respuesta auditable en lenguaje natural y un borrador de cierre para su contador, sin otro panel.
+3. **Innovación (20%):** Combina el MCP de Dropi con un motor determinista de margen y reglas fiscales venezolanas. Claude conversa; el motor valida. Esa separación evita alucinaciones financieras y hace la respuesta reproducible.
+4. **Uso de IA y MCP (15%):** Claude consulta pedidos, envíos, catálogo y huella del comprador a través del MCP oficial. El motor Python cruza esos datos con comisiones, riesgo y taxes. La demo muestra el tool calling y el desglose, no solo un chat.
+5. **Viabilidad y claridad (10%):** MVP read-only, sin escritura ni pagos. Repo con tests, instrucciones de Claude, plantilla de Artifact y video de 60 s. [Declarar aquí si la demo usa datos reales o simulados.]
+
+---
+
+## 17. Riesgos y mitigaciones
 
 | Riesgo | Mitigación |
 | --- | --- |
-| El MCP falla o no hay cuenta VE el día de la demo. | `FixtureDropiGateway` + modo demo; probar el MCP antes. |
-| OAuth complejo / poco tiempo. | Timebox; fallback a fixtures; no almacenar passwords. |
+| La hackatón exige Claude y MCP; la arquitectura original no aplica. | Pivote a Claude-first + motor Python de verificación. |
+| No hay cuenta Dropi con pedidos suficientes. | Modo simulación declarado; buscar cuenta real para el video. |
+| El MCP falla o cambia schemas. | Probar temprano; congelar JSON de ejemplo; no hardcodear tools. |
 | Reglas fiscales incompletas o mal interpretadas. | Parametrizar, documentar supuestos, validar con contador, disclaimer. |
-| Scope creep. | MVP read-only; crear orden y Odoo fuera. |
-| LLM no determinista. | Cálculos en código; LLM solo orquesta/explica; tests de math. |
-| Mezcla de monedas. | `currency` + `fx_rate` explícitos; tests. |
-| PII / seguridad. | Minimizar datos, no loggear tokens, OAuth, permisos mínimos. |
-| Tiempo de hackatón. | Vertical slice primero; UI simple; demo script ensayado. |
+| PII en el video. | Enmascarar nombres, teléfonos y direcciones; revisar frame por frame. |
+| Scope creep. | MVP read-only; sin web app, LangGraph, FastAPI ni Docker. |
+| Claude “inventa” números. | Motor determinista obligatorio; tests de paridad; mostrar desglose. |
+| Video de 60 s mal ensayado. | Guion cerrado, grabación temprana, subtítulos en español. |
+| Entrega incompleta. | Checklist: video + 5 respuestas + enlace/zip + declaración de simulación. |
+| Tiempo de hackatón. | Vertical slice primero; demo script ensayado; repo mínimo. |
 
 ---
 
-## 17. Preguntas abiertas
+## 18. Preguntas abiertas
 
-1. ¿Qué proveedor/modelo LLM usaremos? (OpenCode provider, Claude, OpenAI, DeepSeek…)
-2. ¿Tenemos una cuenta Dropi VE real para probar el MCP?
-3. ¿La entrega final es repo + video + demo en vivo? Confirmar en el live.
-4. ¿Qué reglas fiscales exactas entran al MVP y con qué fuente? Validar con contador.
-5. ¿UI con HTMX o React? ¿O Streamlit para velocidad?
-6. ¿Deploy local Docker o URL pública?
-7. ¿Incluimos creación de orden o solo lectura?
-8. ¿Nombre final: DropiNeto VE o DropiPilot VE? (Decisión: DropiNeto VE.)
+1. ¿Tenemos una cuenta Dropi real con pedidos para el video? ¿De qué país?
+2. ¿Claude Desktop está instalado y con plan que permita MCP? ¿Pro/Team?
+3. ¿El repo será público? ¿Creamos `https://github.com/MrErov/dropineto-ve` ahora?
+4. ¿Entrega con enlace al repo, zip, o ambos?
+5. ¿Qué reglas fiscales exactas entran al MVP y con qué fuente? Validar con contador.
+6. ¿La demo usará datos reales o simulación declarada?
+7. ¿Grabamos voz en off o solo pantalla + texto?
+8. ¿Mantenemos “VE” en el nombre o dejamos la puerta abierta a LatAm?
 
 ---
 
-## 18. Enlaces
+## 19. Enlaces
 
 - Dropi VE: https://dropi.co/ve
+- Hackatón: https://dropi.co/hackaton
 - Dropi MCP: https://dropi.co/ve/mcp-claude
 - Hackatón (Luma): https://luma.com/se21yfdf
 - Live YouTube: https://www.youtube.com/watch?v=yo_3anKx2Bk
@@ -448,27 +511,33 @@ poseidon status
 
 ---
 
-## 19. Prompt de arranque para la nueva sesión
+## 20. Prompt de arranque para la nueva sesión
 
 Copiar y pegar en la sesión nueva abierta en esta carpeta:
 
 ```text
 Estoy en la carpeta dropineto-ve. Lee COMPACT.md, AGENTS.md y docs/context/*.md.
 Luego arranca Poseidon Agent en modo interactivo (`poseidon run -i`) y ejecuta la Fase 0 (context bootstrap).
-Después propón la spec US-001 para el MVP read-only de DropiNeto VE, sin escribir código hasta que la spec esté auditada.
+Después propón la spec US-001 para el MVP Claude-first de DropiNeto VE: Claude Desktop + MCP de Dropi + motor Python determinista que valida los números y genera el Artifact.
+No escribas código hasta que la spec esté auditada.
 Usa TDD estricto, no borres tests y documenta los supuestos fiscales.
 ```
 
 ---
 
-## 20. Definición de done del MVP
+## 21. Definición de done del MVP
 
-- [ ] Se conecta al MCP de Dropi (o usa el adaptador demo si no hay cuenta).
+- [ ] Claude Project/instrucciones con el método, fórmulas y guardrails.
+- [ ] MCP de Dropi conectado y probado con una cuenta real o simulación declarada.
 - [ ] Lista pedidos y calcula margen neto por pedido con desglose.
 - [ ] Responde preguntas en lenguaje natural citando los datos usados.
 - [ ] Alerta riesgo de devolución usando huella del comprador.
+- [ ] Clasifica pedidos en despachar/revisar/no despachar.
+- [ ] Genera Artifact dashboard con PII enmascarada.
 - [ ] Muestra calendario fiscal VE y borrador de cierre mensual.
-- [ ] Todo cálculo crítico tiene tests.
-- [ ] Demo reproducible con `docker compose up` o `uv run`.
-- [ ] README con arquitectura, supuestos y limitaciones.
+- [ ] Motor Python con tests de dinero, impuestos y paridad.
+- [ ] Video de 60 s grabado y revisado.
+- [ ] Cuestionario de 5 preguntas respondido.
+- [ ] Enlace/zip listo y probado desde otro equipo.
+- [ ] README con arquitectura, supuestos, limitaciones y declaración de simulación.
 - [ ] Disclaimer fiscal visible.

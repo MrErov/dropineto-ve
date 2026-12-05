@@ -1,7 +1,15 @@
 # Notas de integración — Dropi MCP
 
-> Fuente: https://dropi.co/ve/mcp-claude (consultado 2026-12-04).
+> Fuente: https://dropi.co/ve/mcp-claude y live de lanzamiento del 2026-12-04.
 > Los nombres exactos de tools, schemas y permisos deben verificarse contra el servidor MCP.
+
+## Reglas de la hackatón
+
+- **Claude es la única IA permitida.** Es la única integrada con el MCP de Dropi.
+- **Solo se permite el MCP de Dropi.** No la API directa de Dropi ni otras APIs de datos.
+- **No hay base de datos de prueba.** Se trabaja con la cuenta real.
+- **No crear pedidos de prueba.** Un pedido creado por la IA es real y se despacha; requiere aprobación humana.
+- **No mostrar PII de compradores** en la demo, los logs ni el repo.
 
 ## Datos del servidor
 
@@ -10,6 +18,7 @@
 - **País:** se elige al iniciar sesión; una sesión abierta por cuenta.
 - **Contraseña:** solo se ingresa en `oauth.dropi.co`. Ningún MCP/app debe pedirla en otro dominio.
 - **Cobertura:** Argentina, Chile, Colombia, Costa Rica, Ecuador, Guatemala, México, Panamá, Perú, Paraguay, Venezuela.
+- **Costo:** gratis. Dropi nunca cobra por usar el MCP.
 
 ## Herramientas publicadas
 
@@ -35,42 +44,51 @@
 
 - Perfil de huella digital / probabilidad de entrega.
 
+> En el live se confirmó que el MCP permite crear y consultar órdenes, consultar estados, cotizar envíos, ver categorías más vendidas y revisar la confiabilidad de un comprador. No permite ver la wallet, mover dinero ni cambiar la contraseña.
+
 ## Reglas de seguridad
 
 - No pedir ni almacenar la contraseña de Dropi.
-- Usar OAuth y guardar tokens cifrados/seguros.
+- Usar OAuth y guardar tokens de forma segura (los gestiona Claude Desktop).
 - Permisos mínimos; empezar read-only.
 - No crear órdenes sin confirmación humana explícita.
 - No loggear tokens ni PII innecesaria.
 - Respetar rate limits y timeouts.
 - Manejar errores de auth/permisos con mensajes claros.
+- La conexión se puede revocar desde Dropi en cualquier momento.
 
 ## Estrategia técnica
 
 ```text
-UI/chat → Agent (LangGraph) → Tools → DropiGateway
-                                      ├── McpDropiGateway (real)
-                                      └── FixtureDropiGateway (demo/tests)
+Claude Desktop / Claude Project
+  ├── Instrucciones DropiNeto
+  ├── MCP Dropi (real, OAuth)
+  └── Artifact / dashboard
+        ▲
+        │ JSON normalizado / HTML
+  Motor Python determinista
+  ├── dataset real exportado
+  └── dataset de simulación etiquetado (tests y video)
 ```
 
-- `DropiGateway` es una interfaz estable del dominio.
-- `McpDropiGateway` implementa la llamada real (MCP SDK o HTTP/SSE).
-- `FixtureDropiGateway` permite demo y tests sin cuenta.
+- **Claude Desktop** es el cliente MCP; no construimos un cliente MCP propio.
+- **El motor Python** recibe datos normalizados y calcula margen, riesgo e impuestos.
+- **Dataset de simulación:** misma forma que el MCP, claramente etiquetado. Se usa para tests y, si no hay cuenta real, para el video (declarándolo).
 - Normalizar respuestas del MCP a modelos Pydantic del dominio.
 - Guardar `raw_payload` para auditoría, con minimización de PII.
-- Reintentos con backoff para errores transitorios.
+- Reintentos con backoff solo para errores transitorios; no reintentar errores de permisos.
 - Timeouts explícitos y errores tipados.
 
 ## Preguntas a resolver en Fase 1a
 
-1. ¿El MCP usa Streamable HTTP, SSE o stdio? ¿Qué SDK conviene?
-2. ¿Cómo se completa el flujo OAuth desde una app web propia?
+1. ¿Qué tools exactas expone el servidor y qué schemas devuelve?
+2. ¿Cómo se ve el flujo OAuth en Claude Desktop para una cuenta VE?
 3. ¿Qué scopes/permisos expone?
-4. ¿Qué campos exactos devuelve cada tool?
-5. ¿Hay límites de rate?
-6. ¿Se puede usar una cuenta demo/sandbox?
-7. ¿Cómo se maneja la selección de país?
-8. ¿Qué pasa si el token expira durante una conversación?
+4. ¿Hay límites de rate?
+5. ¿Se puede usar una cuenta demo/sandbox? (La hackatón dice que no hay base de datos de prueba).
+6. ¿Cómo se maneja la selección de país?
+7. ¿Qué pasa si el token expira durante una conversación?
+8. ¿Cómo se exporta la data del MCP a JSON para el motor Python sin incluir PII?
 
 ## Enlaces
 
