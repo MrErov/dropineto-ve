@@ -20,6 +20,26 @@
 - **Cobertura:** Argentina, Chile, Colombia, Costa Rica, Ecuador, Guatemala, México, Panamá, Perú, Paraguay, Venezuela.
 - **Costo:** gratis. Dropi nunca cobra por usar el MCP.
 
+## Cómo conectar
+
+### Claude Desktop (recomendado para la demo)
+
+1. Abre **Configuración → Conectores**.
+2. Elige **Agregar conector personalizado**.
+3. Nombre: `dropi-mcp`. URL: `https://mcp.dropi.co/mcp`. Deja la autenticación por defecto.
+4. Pulsa **Conectar**, elige el país de tu cuenta y confirma el dominio `oauth.dropi.co`.
+5. Ingresa correo y contraseña de Dropi (y 2FA si aplica).
+6. Revisa los permisos y autoriza. Luego abre un chat nuevo y pregunta.
+
+### Claude Code (alternativa técnica)
+
+```powershell
+claude mcp add --transport http dropi-mcp https://mcp.dropi.co/mcp
+claude mcp list
+```
+
+Dentro de Claude Code, usa `/mcp` para completar el OAuth. La ventaja es que el flujo queda versionado y es reproducible; la desventaja es que la demo es de terminal, no de Artifact.
+
 ## Herramientas publicadas
 
 ### Pedidos

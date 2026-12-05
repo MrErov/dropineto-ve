@@ -347,6 +347,7 @@ Notas:
 > Validar en Fase 1a; no es una imposición.
 
 - **Claude Desktop / Claude Project** como interfaz y orquestador.
+  - Alternativa si no está instalado: **Claude Code + MCP** (`claude mcp add --transport http dropi-mcp https://mcp.dropi.co/mcp`). La demo sería terminal + dashboard HTML.
 - **Dropi MCP** como única fuente de datos.
 - **Python 3.12** + **uv**.
 - **Pydantic v2** para contratos.
