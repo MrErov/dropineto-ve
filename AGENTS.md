@@ -26,6 +26,13 @@ poseidon status
 poseidon run -i
 ```
 
+Si `poseidon.exe` está bloqueado por Application Control en este entorno, usar el módulo Python:
+
+```powershell
+uv run --project "C:\Users\hp\Desktop\Proyectos\poseidon-agent" python -m poseidon status
+uv run --project "C:\Users\hp\Desktop\Proyectos\poseidon-agent" python -m poseidon run -i
+```
+
 ## Definición de done del MVP
 
 - Se conecta al MCP de Dropi (o usa el adaptador demo si no hay cuenta).

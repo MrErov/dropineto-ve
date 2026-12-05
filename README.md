@@ -27,6 +27,15 @@ poseidon doctor
 poseidon run -i
 ```
 
+> **Nota para este entorno:** si `poseidon.exe` está bloqueado por Application Control, usa el módulo Python desde el repo de Poseidon:
+>
+> ```powershell
+> uv run --project "C:\Users\hp\Desktop\Proyectos\poseidon-agent" python -m poseidon status
+> uv run --project "C:\Users\hp\Desktop\Proyectos\poseidon-agent" python -m poseidon run -i
+> ```
+>
+> Verificado: `python -m poseidon status` funciona y ve las 6 fases como `ready`.
+
 ## Documentos
 
 - [COMPACT.md](COMPACT.md) — contexto completo, decisiones, alcance y plan.

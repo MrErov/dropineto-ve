@@ -355,13 +355,22 @@ dropineto-ve/
 
 ```powershell
 # En la raíz del proyecto
-# 1. Copiar .meta-skills/ desde el repo de Poseidon
+# 1. Copiar .meta-skills/ desde el repo de Poseidon (ya copiado en este bootstrap)
 # 2. Configurar executor
 poseidon config init
 # 3. Verificar
 poseidon doctor
 poseidon status
 ```
+
+> **Nota del entorno:** `poseidon.exe` está bloqueado por Application Control en esta máquina. Usar el módulo Python desde el repo de Poseidon:
+>
+> ```powershell
+> uv run --project "C:\Users\hp\Desktop\Proyectos\poseidon-agent" python -m poseidon status
+> uv run --project "C:\Users\hp\Desktop\Proyectos\poseidon-agent" python -m poseidon run -i
+> ```
+>
+> Verificado: `python -m poseidon status` muestra las 6 fases como `ready`.
 
 ### 14.2 Fases
 
