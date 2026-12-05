@@ -418,6 +418,8 @@ poseidon status
 > ```
 >
 > Verificado: `python -m poseidon status` muestra las 6 fases como `ready`.
+>
+> **Bloqueo conocido (2026-12-04):** `--executor opencode` se cuelga y el modelo NIM por defecto (`kimi-k2-instruct`) devuelve HTTP 410. Si vuelve a pasar, escribir la spec a mano con `templates/spec.template.md` y auditar con un subagente ciego usando `.meta-skills/02-egm-goldfish-audit.md`. No saltarse la auditoría.
 
 ### 14.2 Fases
 
