@@ -19,6 +19,8 @@ Define how Claude uses the Dropi MCP and the deterministic engine to answer prof
 - `prompts/examples/order-triage.md` — "¿Qué pedidos me conviene despachar?".
 - `prompts/examples/monthly-close.md` — "¿Qué tengo que declarar este mes?".
 - `prompts/tool-policy.md` — allowed/forbidden MCP operations.
+- `.mcp.json` — servidor MCP oficial de Dropi para Claude Code.
+- `dropineto margin|dashboard|demo` — motor determinista y dashboard.
 
 ## Dependencies
 
@@ -27,12 +29,19 @@ Define how Claude uses the Dropi MCP and the deterministic engine to answer prof
 
 ## Persistence / State
 
-- N/A. Instructions and examples are versioned in Git.
+- N/A. Instructions, examples and scenarios are versioned in Git; `artifacts/` es salida local.
 
 ## Commands
 
+```powershell
+uv run dropineto demo
+uv run dropineto margin --input examples/demo-orders.json
+uv run dropineto dashboard --input examples/demo-orders.json --fiscal config/fiscal-ve-2026.json --output artifacts/dashboard.html
+```
+
 - Manual test: connect the MCP in Claude and run the examples.
-- No automated test for the model; the engine and prompt checklist are tested.
+- Runbook: `docs/demo/demo-runbook.md`.
+- No automated test for the model; the engine, fiscal draft and dashboard are tested.
 
 ## Gotchas / Observed tech debt
 

@@ -1,0 +1,129 @@
+{
+  "name": "Demo DropiNeto VE · diciembre 2026",
+  "period": "2026-12",
+  "currency": "USD",
+  "simulated": true,
+  "notes": "Dataset simulado para la hackatón. No contiene datos de compradores. Los valores de comisión, envío, riesgo e impuestos son supuestos declarados, no tarifas oficiales de Dropi.",
+  "orders": [
+    {
+      "order": {
+        "order_id": "PED-1042",
+        "gross_revenue": "120.00",
+        "product_cost": "45.00",
+        "currency": "USD"
+      },
+      "fee": {
+        "dropi_fee": "12.00",
+        "currency": "USD"
+      },
+      "shipping": {
+        "amount": "20.00",
+        "currency": "USD",
+        "carrier": "Servientrega"
+      },
+      "returns": {
+        "handling_cost": "6.00",
+        "currency": "USD"
+      },
+      "risk": {
+        "delivery_probability": "0.25",
+        "source": "dropi-mcp-buyer-footprint (simulado)"
+      },
+      "tax": {
+        "amount": "4.00",
+        "currency": "USD",
+        "source": "provisión ISLR/municipal (simulada)"
+      }
+    },
+    {
+      "order": {
+        "order_id": "PED-1043",
+        "gross_revenue": "90.00",
+        "product_cost": "25.00",
+        "currency": "USD"
+      },
+      "fee": {
+        "dropi_fee": "9.00",
+        "currency": "USD"
+      },
+      "shipping": {
+        "amount": "15.00",
+        "currency": "USD",
+        "carrier": "Servientrega"
+      },
+      "returns": {
+        "handling_cost": "5.00",
+        "currency": "USD"
+      },
+      "risk": {
+        "delivery_probability": "0.90",
+        "source": "dropi-mcp-buyer-footprint (simulado)"
+      },
+      "tax": {
+        "amount": "3.00",
+        "currency": "USD",
+        "source": "provisión ISLR/municipal (simulada)"
+      }
+    },
+    {
+      "order": {
+        "order_id": "PED-1044",
+        "gross_revenue": "60.00",
+        "product_cost": "20.00",
+        "currency": "USD"
+      },
+      "fee": {
+        "dropi_fee": "6.00",
+        "currency": "USD"
+      },
+      "shipping": {
+        "amount": "12.00",
+        "currency": "USD",
+        "carrier": "Servientrega"
+      },
+      "returns": {
+        "handling_cost": "4.00",
+        "currency": "USD"
+      },
+      "risk": {
+        "delivery_probability": "0.70",
+        "source": "dropi-mcp-buyer-footprint (simulado)"
+      },
+      "tax": {
+        "amount": "2.00",
+        "currency": "USD",
+        "source": "provisión ISLR/municipal (simulada)"
+      }
+    },
+    {
+      "order": {
+        "order_id": "PED-1045",
+        "gross_revenue": "150.00",
+        "product_cost": "55.00",
+        "currency": "USD"
+      },
+      "fee": {
+        "dropi_fee": "15.00",
+        "currency": "USD"
+      },
+      "shipping": {
+        "amount": "20.00",
+        "currency": "USD",
+        "carrier": "Servientrega"
+      },
+      "returns": {
+        "handling_cost": "8.00",
+        "currency": "USD"
+      },
+      "risk": {
+        "delivery_probability": "0.85",
+        "source": "dropi-mcp-buyer-footprint (simulado)"
+      },
+      "tax": {
+        "amount": "5.00",
+        "currency": "USD",
+        "source": "provisión ISLR/municipal (simulada)"
+      }
+    }
+  ]
+}

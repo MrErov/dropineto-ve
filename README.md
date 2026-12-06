@@ -8,7 +8,7 @@ DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que ve
 
 ## Estado
 
-**Fase 2 en curso.** El motor determinista de margen neto (US-001) ya está implementado y con 10 tests en verde. El repositorio se bootstrapea con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control). Próximo hito: integración Claude + MCP y dashboard HTML.
+**MVP funcional.** El motor de margen neto (US-001), el cierre fiscal referencial y el dashboard HTML ya están implementados, con 28 tests en verde. Falta conectar Claude al MCP y grabar el demo. El repositorio se bootstrapea con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control).
 
 ## Hackatón
 
@@ -65,6 +65,21 @@ uv run pytest -q
 - Implementación: `src/dropineto/domain/`.
 - Regla: `Decimal` + `ROUND_HALF_UP`, sin FX implícito, sin I/O.
 
+## Dashboard y demo
+
+```powershell
+# Genera el dashboard con el dataset simulado declarado
+uv run dropineto demo
+
+# Calcula un escenario desde JSON
+uv run dropineto margin --input examples/demo-orders.json
+
+# Genera el HTML con parámetros fiscales configurables
+uv run dropineto dashboard --input examples/demo-orders.json --fiscal config/fiscal-ve-2026.json --output artifacts/dashboard.html
+```
+
+El dashboard es un HTML autocontenido, sin CDN ni JavaScript, con PII enmascarada (el contrato de entrada rechaza campos de comprador), margen por pedido, decisión de despacho y borrador fiscal. El runbook del demo con Claude + MCP está en [docs/demo/demo-runbook.md](docs/demo/demo-runbook.md).
+
 ## Cómo arrancar con Poseidon
 
 ```powershell
@@ -92,6 +107,7 @@ poseidon run -i
 - [AGENTS.md](AGENTS.md) — reglas para agentes que trabajen en este repo.
 - [docs/context/hackathon.md](docs/context/hackathon.md) — reglas oficiales, fechas, evaluación y pitch.
 - [docs/context/dropi-mcp.md](docs/context/dropi-mcp.md) — notas de integración con el MCP de Dropi.
+- [docs/demo/demo-runbook.md](docs/demo/demo-runbook.md) — pasos para conectar Claude, ejecutar el flujo y grabar.
 - [docs/context/dropi-live-transcript.txt](docs/context/dropi-live-transcript.txt) — transcripción del live de lanzamiento.
 
 ## Aviso

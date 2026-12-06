@@ -1,0 +1,31 @@
+{
+  "period": "2026-12",
+  "profile": {
+    "country": "VE",
+    "currency": "USD",
+    "prices_include_iva": true,
+    "iva_rate": "0.16",
+    "islr_rate": "0.34",
+    "municipal_rate": "0.005",
+    "iva_withholding_rate": "0.0",
+    "source": "Parámetros de demostración. Confirmar tasas, retenciones y calendario vigentes con un contador antes de declarar.",
+    "valid_from": "2026-12-01",
+    "obligations": [
+      {
+        "kind": "IVA",
+        "due_date": "2027-01-15",
+        "source": "Calendario referencial; la fecha exacta depende del RIF y del calendario oficial."
+      },
+      {
+        "kind": "Municipal",
+        "due_date": "2027-01-10",
+        "source": "Calendario referencial de la alcaldía; confirmar tasa y fecha."
+      },
+      {
+        "kind": "ISLR",
+        "due_date": "2027-03-31",
+        "source": "Declaración anual referencial; confirmar con contador."
+      }
+    ]
+  }
+}

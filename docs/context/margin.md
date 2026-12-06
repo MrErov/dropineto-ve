@@ -18,7 +18,7 @@ Calculate the real net margin of a Dropi order after commission, shipping, expec
 - `FeeProfile` — Dropi fee rate or fixed amount, payment fee.
 - `ShippingCost` — carrier, amount, currency.
 - `BuyerRisk` — delivery probability (0..1), signals, source.
-- `TaxEstimate` — IVA, ISLR, municipal, source, assumptions.
+- `TaxEstimate` — provisión de ISLR/municipal; el IVA trasladable se modela en el cierre fiscal, source, assumptions.
 - `MarginResult` — revenue, costs, expected return loss, taxes, net margin, margin %, decision inputs, engine version, assumptions.
 - `calculate_margin(order, fee, shipping, risk, tax) -> MarginResult` — pure function.
 - `calculate_portfolio(results) -> PortfolioMargin` — totals and weighted margin %.
@@ -34,9 +34,9 @@ Calculate the real net margin of a Dropi order after commission, shipping, expec
 
 ## Commands
 
-- Build: `uv sync`
+- Build: `uv sync --all-groups`
 - Test: `uv run pytest tests/unit/test_margin.py`
-- Run: `uv run dropineto margin --input order.json` (CLI adapter, later story)
+- Run: `uv run dropineto margin --input examples/demo-orders.json`
 
 ## Gotchas / Observed tech debt
 

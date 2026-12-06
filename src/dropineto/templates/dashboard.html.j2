@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DropiNeto VE · Dashboard {{ period }}</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #0f766e;
+      --brand-2: #14b8a6;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --shadow: 0 10px 30px rgba(15, 23, 42, .06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding-bottom: 22px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .mark {
+      width: 50px; height: 50px; border-radius: 14px;
+      display: grid; place-items: center; color: #fff; font-weight: 800;
+      letter-spacing: -.5px; background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: 0 8px 18px rgba(15, 118, 110, .28);
+    }
+    .brand h1 { margin: 0; font-size: 22px; letter-spacing: -.4px; }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 999px;
+      color: var(--brand); background: #ccfbf1; border: 1px solid #99f6e4;
+    }
+    .pill.sim { color: #92400e; background: #fef3c7; border-color: #fde68a; }
+    .hero { padding: 24px 0 18px; }
+    .hero h2 { margin: 0; font-size: 30px; letter-spacing: -.8px; }
+    .hero p { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+    .kpis {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px; margin: 10px 0 22px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px 18px 16px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .kpi::after {
+      content: ""; position: absolute; inset: 0 auto 0 0; width: 4px;
+      background: linear-gradient(180deg, var(--brand), var(--brand-2));
+    }
+    .kpi-label { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+    .kpi-value { margin-top: 8px; font-size: 27px; font-weight: 800; letter-spacing: -.7px; }
+    .kpi-sub { margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .negative { color: var(--danger); }
+    .positive { color: var(--ok); }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      box-shadow: var(--shadow); padding: 22px; margin-bottom: 20px;
+    }
+    .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .card-head h3 { margin: 0; font-size: 17px; letter-spacing: -.3px; }
+    .card-head p { margin: 0; color: var(--muted); font-size: 12px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; }
+    th {
+      text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .5px;
+      color: var(--muted); background: #f8fafc; padding: 11px 12px; border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    td { padding: 12px; border-bottom: 1px solid var(--line); font-size: 13px; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: #fbfdff; }
+    .order-id { font-weight: 700; color: var(--brand); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 999px; }
+    .badge.ok { color: var(--ok); background: var(--ok-bg); }
+    .badge.warn { color: var(--warn); background: var(--warn-bg); }
+    .badge.danger { color: var(--danger); background: var(--danger-bg); }
+    .legend { color: var(--muted); font-size: 12px; margin-top: 10px; }
+    .fiscal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .fiscal-card { border: 1px solid var(--line); border-radius: 14px; padding: 15px; background: #fbfdff; }
+    .fiscal-kind { color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; }
+    .fiscal-amount { font-size: 22px; font-weight: 800; margin-top: 6px; letter-spacing: -.5px; }
+    .fiscal-meta { color: var(--ink); font-size: 12px; margin-top: 5px; font-weight: 600; }
+    .fiscal-source { color: var(--muted); font-size: 11px; margin-top: 6px; line-height: 1.35; }
+    .fiscal-total {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      margin-top: 14px; padding: 16px 18px; border-radius: 14px;
+      background: linear-gradient(135deg, #ecfdf5, #f0fdfa); border: 1px solid #99f6e4;
+    }
+    .fiscal-total strong { font-size: 20px; letter-spacing: -.4px; }
+    .note { color: var(--muted); font-size: 11.5px; line-height: 1.45; margin-top: 12px; }
+    .assumptions { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .footer {
+      display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: 11.5px;
+    }
+    .footer strong { color: var(--ink); }
+    @media (max-width: 860px) {
+      body { padding: 18px; }
+      .kpis, .fiscal-grid { grid-template-columns: 1fr 1fr; }
+      .hero h2 { font-size: 24px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .card, .kpi { box-shadow: none; }
+      .kpi, .card, .fiscal-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="mark">DN</div>
+        <div>
+          <h1>DropiNeto VE</h1>
+          <p>Dashboard de rentabilidad · {{ period }} · {{ scenario_name }}</p>
+        </div>
+      </div>
+      <div class="pills">
+        {% if simulated %}<span class="pill sim">Datos simulados</span>{% endif %}
+        <span class="pill">Sin PII</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h2>Lo que te quedó, no lo que vendiste.</h2>
+      <p>Margen neto después de comisión, envío, pérdida esperada por devolución e impuestos.</p>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Ventas del período</div>
+        <div class="kpi-value">$ {{ portfolio.total_revenue|money }}</div>
+        <div class="kpi-sub">{{ portfolio.order_count }} pedido{% if portfolio.order_count != 1 %}s{% endif %}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Margen neto</div>
+        <div class="kpi-value {% if portfolio.total_net_margin < 0 %}negative{% else %}positive{% endif %}">
+          $ {{ portfolio.total_net_margin|money }}
+        </div>
+        <div class="kpi-sub">Después de riesgo e impuestos</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Margen ponderado</div>
+        <div class="kpi-value {% if portfolio.margin_pct < 0 %}negative{% else %}positive{% endif %}">
+          {{ portfolio.margin_pct|pct }}
+        </div>
+        <div class="kpi-sub">Sobre ventas del período</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Pedidos en riesgo</div>
+        <div class="kpi-value {% if risk_count > 0 %}negative{% endif %}">{{ risk_count }}</div>
+        <div class="kpi-sub">{{ counts['No despachar'] }} en pérdida · {{ counts['Revisar'] }} por revisar</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>Pedidos del período</h3>
+        <p>Decisión operativa según margen y probabilidad de entrega</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th class="num">Ingreso</th>
+              <th class="num">Costos</th>
+              <th class="num">Pérdida dev.</th>
+              <th class="num">Impuestos</th>
+              <th class="num">Margen neto</th>
+              <th class="num">Margen</th>
+              <th class="num">Entrega</th>
+              <th>Decisión</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in orders %}
+            <tr>
+              <td class="order-id">{{ order.order_id }}</td>
+              <td class="num">$ {{ order.gross_revenue|money }}</td>
+              <td class="num">$ {{ order.operating_costs|money }}</td>
+              <td class="num">$ {{ order.expected_return_loss|money }}</td>
+              <td class="num">$ {{ order.taxes|money }}</td>
+              <td class="num {% if order.net_margin < 0 %}negative{% else %}positive{% endif %}">
+                <strong>$ {{ order.net_margin|money }}</strong>
+              </td>
+              <td class="num">{{ order.margin_pct|pct }}</td>
+              <td class="num">{{ order.delivery_probability|pct }}</td>
+              <td><span class="badge {{ order.decision_class }}">{{ order.decision }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="legend">
+        Política de demo: <strong>Despachar</strong> si margen ≥ {{ min_margin_pct|pct }} y entrega ≥ {{ min_delivery_probability|pct }};
+        <strong>Revisar</strong> si el margen no es negativo; <strong>No despachar</strong> si el margen neto es negativo.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>Cierre fiscal · {{ fiscal.period }} (borrador)</h3>
+        <p>{{ fiscal.currency }} · parámetros configurables con fuente</p>
+      </div>
+      <div class="fiscal-grid">
+        {% for obligation in fiscal.obligations %}
+        <div class="fiscal-card">
+          <div class="fiscal-kind">{{ obligation.kind }}</div>
+          <div class="fiscal-amount">$ {{ obligation.estimated_amount|money }}</div>
+          <div class="fiscal-meta">Vence {{ obligation.due_date|date_es }}</div>
+          <div class="fiscal-source">{{ obligation.source }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="fiscal-total">
+        <span>Total de obligaciones estimadas</span>
+        <strong>$ {{ fiscal.total_obligations|money }}</strong>
+      </div>
+      {% if fiscal.iva_withholding > 0 %}
+      <p class="note">IVA retenido por terceros: $ {{ fiscal.iva_withholding|money }}. El monto por enterar puede variar.</p>
+      {% endif %}
+      <p class="note">{{ fiscal.disclaimer }}</p>
+      <ul class="assumptions">
+        {% for assumption in fiscal.assumptions %}
+        <li>{{ assumption }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>DropiNeto VE</strong> · motor determinista v{{ engine_version }} · generado {{ generated_at|date_es }}
+      </div>
+      <div>
+        Sin nombres, teléfonos, direcciones ni credenciales. <strong>No crea pedidos ni mueve dinero.</strong>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
