@@ -31,10 +31,10 @@
 
 ## Stack del MVP
 
-- Claude Desktop / Claude Project.
+- Claude Code / Claude Desktop / Claude Project.
 - Dropi MCP (`https://mcp.dropi.co/mcp`).
 - Python 3.12 + `uv`.
-- Pydantic v2, pytest, Jinja2, Typer + Rich.
+- Pydantic v2, pytest, Jinja2, `argparse` (stdlib).
 - JSON/CSV; sin base de datos.
 - **Fuera:** LangGraph, FastAPI, SQLite/Postgres, Docker, app web propia.
 
@@ -55,20 +55,20 @@ uv run --project "C:\Users\hp\Desktop\Proyectos\poseidon-agent" python -m poseid
 
 ## Definición de done del MVP
 
-- Claude Project/instrucciones con el método, fórmulas y guardrails.
-- MCP de Dropi conectado y probado con cuenta real o simulación declarada.
-- Lista pedidos y calcula margen neto por pedido con desglose.
-- Responde preguntas en lenguaje natural citando los datos usados.
-- Alerta riesgo de devolución usando huella del comprador.
-- Clasifica pedidos en despachar/revisar/no despachar.
-- Genera Artifact dashboard con PII enmascarada.
-- Muestra calendario fiscal VE y borrador de cierre mensual.
-- Motor Python con tests de dinero, impuestos y paridad.
-- Video de 60 s grabado y revisado.
-- Cuestionario de 5 preguntas respondido.
-- Enlace/zip listo y probado desde otro equipo.
-- README con arquitectura, supuestos, limitaciones y declaración de simulación.
-- Disclaimer fiscal visible.
+- [x] Claude Project/instrucciones con el método, fórmulas y guardrails.
+- [ ] MCP de Dropi conectado y probado con cuenta real o simulación declarada.
+- [x] Lista pedidos y calcula margen neto por pedido con desglose.
+- [x] Responde preguntas en lenguaje natural citando los datos usados.
+- [x] Alerta riesgo de devolución usando huella del comprador.
+- [x] Clasifica pedidos en despachar/revisar/no despachar.
+- [x] Genera dashboard HTML con PII enmascarada.
+- [x] Muestra calendario fiscal VE y borrador de cierre mensual.
+- [x] Motor Python con tests de dinero, impuestos y paridad.
+- [ ] Video de 60 s grabado y revisado.
+- [x] Cuestionario de 5 preguntas respondido.
+- [ ] Enlace/zip listo y probado desde otro equipo.
+- [x] README con arquitectura, supuestos, limitaciones y declaración de simulación.
+- [x] Disclaimer fiscal visible.
 
 ## Checklist de entrega oficial
 

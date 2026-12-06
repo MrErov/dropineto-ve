@@ -16,3 +16,12 @@
 - Spec `US-001` corregida a `0.3.0` y marcada `audited`: tipo de error de moneda (`ValueError`), redondeo `ROUND_HALF_UP`, portafolio vacío, campo `engine_version` y límites de entrada.
 - Fase 2 (TDD) completada: 10 tests en verde para AC-1..AC-7, Ruff limpio.
 - Implementación: `src/dropineto/domain/models.py` y `engine.py` (funciones puras, `Decimal`, sin FX implícito).
+
+## 2026-12-06
+
+- Se añadió el cierre fiscal referencial (`fiscal.py`), el dashboard HTML sin PII, el cargador de escenarios, el dataset demo y la CLI `dropineto margin|dashboard|demo`.
+- 28 tests en verde; Ruff limpio; dashboard generado en `artifacts/dashboard.html`.
+- Se documentó el flujo Claude + MCP (`CLAUDE.md`, `.mcp.json`, `docs/demo/demo-runbook.md`).
+- Se activó ExpressVPN (`usa-miami`): Claude.ai ya carga. La cuenta existente es Plan Free y permite conectores personalizados.
+- Se creó el conector `Dropi MCP` en Claude.ai con OAuth DCR; quedó pendiente el login de Dropi con la cuenta real.
+- GitHub CLI se instaló, pero su OAuth quedó bloqueado por un botón “Authorize” deshabilitado; el zip sigue siendo el respaldo.

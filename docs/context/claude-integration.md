@@ -25,11 +25,17 @@ Define how Claude uses the Dropi MCP and the deterministic engine to answer prof
 ## Dependencies
 
 - Internal: `margin`, `fiscal`, `dashboard`.
-- External: Claude (Claude.ai Connectors or Claude Code) and Dropi MCP.
+- External: Claude (Claude.ai con conector personalizado o Claude Code) and Dropi MCP.
 
 ## Persistence / State
 
 - N/A. Instructions, examples and scenarios are versioned in Git; `artifacts/` es salida local.
+
+## Estado de la conexión
+
+- Claude.ai es accesible con VPN; la cuenta existente es Plan Free y permite conectores personalizados.
+- Conector `Dropi MCP` creado con `https://mcp.dropi.co/mcp`; OAuth DCR detectado.
+- Pendiente: login de Dropi con la cuenta real. Ver `docs/demo/claude-connector-setup.md`.
 
 ## Commands
 

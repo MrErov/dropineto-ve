@@ -80,6 +80,8 @@ uv run dropineto dashboard --input examples/demo-orders.json --fiscal config/fis
 
 El dashboard es un HTML autocontenido, sin CDN ni JavaScript, con PII enmascarada (el contrato de entrada rechaza campos de comprador), margen por pedido, decisión de despacho y borrador fiscal. El runbook del demo con Claude + MCP está en [docs/demo/demo-runbook.md](docs/demo/demo-runbook.md).
 
+[![Vista del dashboard](docs/demo/dashboard-preview.png)](docs/demo/dashboard-demo.html)
+
 ## Cómo arrancar con Poseidon
 
 ```powershell
@@ -108,6 +110,7 @@ poseidon run -i
 - [docs/context/hackathon.md](docs/context/hackathon.md) — reglas oficiales, fechas, evaluación y pitch.
 - [docs/context/dropi-mcp.md](docs/context/dropi-mcp.md) — notas de integración con el MCP de Dropi.
 - [docs/demo/demo-runbook.md](docs/demo/demo-runbook.md) — pasos para conectar Claude, ejecutar el flujo y grabar.
+- [docs/demo/claude-connector-setup.md](docs/demo/claude-connector-setup.md) — conexión del conector personalizado Dropi MCP en Claude.ai.
 - [docs/context/dropi-live-transcript.txt](docs/context/dropi-live-transcript.txt) — transcripción del live de lanzamiento.
 
 ## Aviso

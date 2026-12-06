@@ -5,7 +5,7 @@
 
 ## 1. Impacto en pedidos realmente entregados (35%)
 
-DropiNeto detecta pedidos que parecen rentables pero pierden dinero al descontar comisión, envío, devolución esperada e impuestos. Al cruzar la huella del comprador con el margen neto, el vendedor prioriza pedidos con alta probabilidad de entrega y margen positivo, y deja de subsidiar devoluciones. En la demo, un pedido con 45% de probabilidad de entrega pasa de margen bruto positivo a pérdida neta; la recomendación es revisarlo antes de despachar. Eso mejora la efectividad de las órdenes realmente entregadas.
+DropiNeto detecta pedidos que parecen rentables pero pierden dinero al descontar comisión, envío, devolución esperada e impuestos. Al cruzar la huella del comprador con el margen neto, el vendedor prioriza pedidos con alta probabilidad de entrega y margen positivo, y deja de subsidiar devoluciones. En la demo, un pedido con 25% de probabilidad de entrega pasa de margen bruto positivo a pérdida neta; la recomendación es no despacharlo. Eso mejora la efectividad de las órdenes realmente entregadas.
 
 ## 2. Problema operativo real (20%)
 
@@ -21,15 +21,17 @@ Claude consulta pedidos, envíos, catálogo y huella del comprador a través del
 
 ## 5. Viabilidad, claridad y demostración (10%)
 
-MVP read-only, sin escritura ni pagos. Repo con instrucciones de Claude, motor Python con tests, plantilla de dashboard y video de 60 s. La demo usa [datos reales de una cuenta VE / datos simulados declarados]. El flujo se puede replicar conectando el MCP en Claude y ejecutando el motor. Limitación: las tasas fiscales son estimaciones configurables y requieren revisión del contador.
+MVP read-only, sin escritura ni pagos. Repo con instrucciones de Claude, motor Python con 28 tests, cierre fiscal configurable, dashboard HTML y video de 60 s. La demo usa datos simulados declarados para proteger PII; el flujo real consulta el MCP oficial de Dropi. Se puede replicar conectando el MCP en Claude y ejecutando el motor. Limitación: las tasas fiscales son estimaciones configurables y requieren revisión del contador.
 
 ## Declaración de simulación
 
 > Completar antes de enviar:
 
 - [ ] La demo usa datos reales de una cuenta Dropi VE.
-- [ ] La demo usa datos simulados y se declara en el video y aquí.
+- [x] La demo usa datos simulados y se declara en el video y aquí.
 - [ ] La demo mezcla datos reales con un caso simulado para ilustrar una devolución.
+
+> Dataset: 4 pedidos simulados (`examples/demo-orders.json`), sin PII. El flujo real consulta el MCP oficial de Dropi.
 
 ## Checklist final
 
