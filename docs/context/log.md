@@ -26,5 +26,5 @@
 - Se creó el conector `Dropi MCP` en Claude.ai con OAuth DCR; quedó pendiente el login de Dropi con la cuenta real.
 - GitHub CLI se instaló, pero su OAuth quedó bloqueado por un botón “Authorize” deshabilitado; el zip sigue siendo el respaldo.
 - Zip `dropineto-ve.zip` regenerado (64 archivos) y probado en una carpeta limpia: `uv sync`, 28 tests y dashboard OK.
-- Repo público publicado y verificado: `https://github.com/MrErov/dropineto-ve` (main, 11 commits).
+- Repo público publicado y verificado: `https://github.com/MrErov/dropineto-ve` (rama `main`).
 - Proyecto `DropiNeto VE` creado en Claude.ai con las instrucciones del copiloto.
