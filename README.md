@@ -8,7 +8,7 @@ DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que ve
 
 ## Estado
 
-**MVP funcional.** El motor de margen neto (US-001), el cierre fiscal referencial y el dashboard HTML ya están implementados, con 28 tests en verde. Falta conectar Claude al MCP y grabar el demo. El repositorio se bootstrapea con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control).
+**MVP funcional.** El motor de margen neto (US-001), el cierre fiscal referencial y el dashboard HTML ya están implementados, con 28 tests en verde. Falta conectar Claude al MCP y grabar el demo. Repo público: [MrErov/dropineto-ve](https://github.com/MrErov/dropineto-ve). El repositorio se bootstrapea con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control).
 
 ## Hackatón
 

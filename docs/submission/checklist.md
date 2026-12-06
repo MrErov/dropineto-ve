@@ -5,7 +5,7 @@
 - **Nombre:** DropiNeto VE
 - **Descripción corta:** Copiloto de rentabilidad que usa Claude + el MCP oficial de Dropi para decir cuánto queda neto por pedido y si conviene despacharlo.
 - **Tipo:** Artifact / flujo con Claude + código Python determinista.
-- **Repo público:** pendiente de publicar en `https://github.com/MrErov/dropineto-ve`.
+- **Repo público:** `https://github.com/MrErov/dropineto-ve` (verificado público).
 - **Zip de respaldo:** `C:\Users\hp\Desktop\Proyectos\dropineto-ve.zip`.
 - **Demo:** `artifacts/dashboard.html` + video de 60 s.
 
@@ -45,7 +45,7 @@
 
 ### Entrega
 
-- [ ] Repo público creado y con README.
+- [x] Repo público creado y con README.
 - [x] Zip regenerado y probado desde otra carpeta.
 - [ ] Enlace/zip adjunto en la plataforma.
 - [ ] Enviado antes del lunes 14 de diciembre de 2026, 12:00 p.m. Colombia.

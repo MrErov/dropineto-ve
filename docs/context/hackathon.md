@@ -157,7 +157,7 @@ Claude Desktop / Claude Project
 1. **Nombre de la solución:** `DropiNeto VE`
 2. **Qué hace, para quién y cómo se usa:** ver pitch abajo.
 3. **Tipo de solución:** `Python u otro código` (compatible: la solución usa Claude + MCP y el motor Python como capa de verificación).
-4. **Repo o zip:** pendiente. Opciones: crear/push `https://github.com/MrErov/dropineto-ve` o adjuntar `dropineto-ve.zip`.
+4. **Repo o zip:** `https://github.com/MrErov/dropineto-ve` (público); respaldo `dropineto-ve.zip`.
 
 ### Opciones del formulario y por qué elegimos código + Claude
 

@@ -2,11 +2,11 @@
 
 > Documento de contexto para abrir una sesión nueva en esta carpeta y construir el MVP con **Poseidon Agent**.
 >
-> **Última actualización:** 2026-12-04
-> **Estado:** pre-código. Contexto, decisiones y alcance. No hay implementación todavía.
+> **Última actualización:** 2026-12-06
+> **Estado:** MVP implementado (motor, dashboard, CLI, 28 tests). Falta conectar el MCP, grabar el video y enviar.
 > **Nombre del proyecto:** DropiNeto VE
 > **Repo local:** `C:\Users\hp\Desktop\Proyectos\dropineto-ve`
-> **Repo remoto:** pendiente de crear.
+> **Repo remoto:** `https://github.com/MrErov/dropineto-ve` (público).
 > **Entrega oficial:** video de 60 s + cuestionario de 5 preguntas + solución (enlace o archivos).
 
 ---
@@ -74,7 +74,7 @@ La ventaja competitiva es la combinación de **datos reales de Dropi + lógica f
 1. **Nombre:** `DropiNeto VE`
 2. **Qué hace / para quién / cómo se usa:** ver pitch en la sección 3.
 3. **Tipo de solución:** `Python u otro código` (compatible con Claude + MCP + motor Python).
-4. **Repo o zip:** pendiente. Opciones: `https://github.com/MrErov/dropineto-ve` o `dropineto-ve.zip`.
+4. **Repo o zip:** repo público `https://github.com/MrErov/dropineto-ve`; respaldo `dropineto-ve.zip`.
 
 > Si el formulario ya no permite editar el nombre, la alternativa es `DropiPilot VE`. La decisión de producto es **DropiNeto VE**.
 
