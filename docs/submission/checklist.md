@@ -46,7 +46,7 @@
 ### Entrega
 
 - [ ] Repo público creado y con README.
-- [ ] Zip regenerado y probado desde otra carpeta.
+- [x] Zip regenerado y probado desde otra carpeta.
 - [ ] Enlace/zip adjunto en la plataforma.
 - [ ] Enviado antes del lunes 14 de diciembre de 2026, 12:00 p.m. Colombia.
 

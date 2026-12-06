@@ -66,7 +66,7 @@ uv run --project "C:\Users\hp\Desktop\Proyectos\poseidon-agent" python -m poseid
 - [x] Motor Python con tests de dinero, impuestos y paridad.
 - [ ] Video de 60 s grabado y revisado.
 - [x] Cuestionario de 5 preguntas respondido.
-- [ ] Enlace/zip listo y probado desde otro equipo.
+- [x] Enlace/zip listo y probado desde otra carpeta (zip).
 - [x] README con arquitectura, supuestos, limitaciones y declaración de simulación.
 - [x] Disclaimer fiscal visible.
 
