@@ -8,25 +8,25 @@
     {
       "order": {
         "order_id": "PED-1042",
-        "gross_revenue": "120.00",
-        "product_cost": "45.00",
+        "gross_revenue": "60.00",
+        "product_cost": "35.00",
         "currency": "USD"
       },
       "fee": {
-        "dropi_fee": "12.00",
+        "dropi_fee": "6.00",
         "currency": "USD"
       },
       "shipping": {
-        "amount": "20.00",
+        "amount": "12.00",
         "currency": "USD",
         "carrier": "Servientrega"
       },
       "returns": {
-        "handling_cost": "6.00",
+        "handling_cost": "8.00",
         "currency": "USD"
       },
       "risk": {
-        "delivery_probability": "0.25",
+        "delivery_probability": "0.30",
         "source": "dropi-mcp-buyer-footprint (simulado)"
       },
       "tax": {
@@ -68,29 +68,29 @@
     {
       "order": {
         "order_id": "PED-1044",
-        "gross_revenue": "60.00",
-        "product_cost": "20.00",
+        "gross_revenue": "120.00",
+        "product_cost": "45.00",
         "currency": "USD"
       },
       "fee": {
-        "dropi_fee": "6.00",
+        "dropi_fee": "12.00",
         "currency": "USD"
       },
       "shipping": {
-        "amount": "12.00",
+        "amount": "20.00",
         "currency": "USD",
         "carrier": "Servientrega"
       },
       "returns": {
-        "handling_cost": "4.00",
+        "handling_cost": "6.00",
         "currency": "USD"
       },
       "risk": {
-        "delivery_probability": "0.70",
+        "delivery_probability": "0.50",
         "source": "dropi-mcp-buyer-footprint (simulado)"
       },
       "tax": {
-        "amount": "2.00",
+        "amount": "4.00",
         "currency": "USD",
         "source": "provisión ISLR/municipal (simulada)"
       }

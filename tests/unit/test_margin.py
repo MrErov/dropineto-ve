@@ -56,6 +56,7 @@ def make_tax(**overrides):
 
 
 def test_ac1_base_order_margin():
+    """T-1: AC-1 — expected_return_loss = (1-p) × return_handling_cost."""
     result = calculate_margin(
         make_order(),
         make_fee(),
@@ -65,9 +66,9 @@ def test_ac1_base_order_margin():
         make_tax(),
     )
 
-    assert result.expected_return_loss == Decimal("20.00")
-    assert result.net_margin == Decimal("17.00")
-    assert result.margin_pct == Decimal("0.1700")
+    assert result.expected_return_loss == Decimal("2.00")
+    assert result.net_margin == Decimal("35.00")
+    assert result.margin_pct == Decimal("0.3500")
     assert result.gross_revenue == Decimal("100.00")
     assert result.product_cost == Decimal("30.00")
     assert result.dropi_fee == Decimal("10.00")
@@ -76,6 +77,7 @@ def test_ac1_base_order_margin():
 
 
 def test_ac2_full_delivery_has_no_return_loss():
+    """T-2: AC-2 — probabilidad 1.00 → pérdida esperada cero."""
     result = calculate_margin(
         make_order(),
         make_fee(),
@@ -91,6 +93,7 @@ def test_ac2_full_delivery_has_no_return_loss():
 
 @pytest.mark.parametrize("probability", [Decimal("1.20"), Decimal("-0.10")])
 def test_ac3_delivery_probability_out_of_range(probability):
+    """T-3: AC-3 — rechaza probabilidades fuera de [0, 1]."""
     with pytest.raises(ValidationError) as exc_info:
         make_risk(delivery_probability=probability)
 
@@ -98,6 +101,7 @@ def test_ac3_delivery_probability_out_of_range(probability):
 
 
 def test_ac4_portfolio_aggregate():
+    """T-4: AC-4 — agrega dos resultados y calcula margen ponderado."""
     first = calculate_margin(
         make_order(),
         make_fee(),
@@ -106,33 +110,41 @@ def test_ac4_portfolio_aggregate():
         make_risk(),
         make_tax(),
     )
+    # first: net_margin=35.00, gross_revenue=100.00
     second = calculate_margin(
-        make_order(order_id="ORD-002", gross_revenue=Decimal("50.00")),
+        make_order(order_id="ORD-002", gross_revenue=Decimal("50.00"), product_cost=Decimal("40.00")),
         make_fee(dropi_fee=Decimal("5.00")),
-        make_shipping(amount=Decimal("15.00")),
+        make_shipping(amount=Decimal("10.00")),
         make_returns(handling_cost=Decimal("5.00")),
-        make_risk(delivery_probability=Decimal("1.00")),
+        make_risk(delivery_probability=Decimal("0.80")),
         make_tax(amount=Decimal("5.00")),
     )
+    # second: expected_return_loss = (1-0.80)*5.00=1.00
+    # net_margin = 50 - 40 - 5 - 10 - 1 - 5 = -11.00
 
     portfolio = calculate_portfolio([first, second])
 
     assert portfolio.total_revenue == Decimal("150.00")
-    assert portfolio.total_net_margin == Decimal("12.00")
-    assert portfolio.margin_pct == Decimal("0.0800")
+    assert portfolio.total_net_margin == Decimal("24.00")  # 35 + (-11)
+    assert portfolio.margin_pct == Decimal("0.1600")  # 24/150
     assert portfolio.order_count == 2
+    assert portfolio.engine_version == "0.1.0"
+    assert "order_count" in portfolio.assumptions
 
 
 def test_ac4_empty_portfolio_returns_zeros():
+    """T-4: AC-4 — lista vacía retorna ceros."""
     portfolio = calculate_portfolio([])
 
     assert portfolio.total_revenue == Decimal("0.00")
     assert portfolio.total_net_margin == Decimal("0.00")
     assert portfolio.margin_pct == Decimal("0.0000")
     assert portfolio.order_count == 0
+    assert portfolio.engine_version == "0.1.0"
 
 
 def test_ac5_decimal_quantization_and_audit_metadata():
+    """T-5: AC-5 — verifica Decimal, ROUND_HALF_UP, margin_pct 0.0001, versión y supuestos."""
     result = calculate_margin(
         make_order(),
         make_fee(),
@@ -155,28 +167,30 @@ def test_ac5_decimal_quantization_and_audit_metadata():
         assert isinstance(value, Decimal)
         assert value.as_tuple().exponent == -2
 
+    assert result.margin_pct.as_tuple().exponent == -4
     assert result.engine_version == "0.1.0"
     assert result.assumptions["delivery_probability"] == Decimal("0.60")
     assert result.assumptions["tax_source"] == "manual"
     assert result.assumptions["return_handling_cost"] == Decimal("5.00")
-    assert result.assumptions["engine_version"] == "0.1.0"
-    assert result.margin_pct.as_tuple().exponent == -4
 
 
 def test_ac5_rounds_money_half_up():
+    """T-5: AC-5 — redondeo monetario ROUND_HALF_UP."""
     result = calculate_margin(
         make_order(product_cost=Decimal("10.00")),
         make_fee(dropi_fee=Decimal("0.00")),
         make_shipping(amount=Decimal("10.01")),
-        make_returns(handling_cost=Decimal("0.00")),
+        make_returns(handling_cost=Decimal("0.03")),
         make_risk(delivery_probability=Decimal("0.50")),
         make_tax(amount=Decimal("0.00")),
     )
 
-    assert result.expected_return_loss == Decimal("10.01")
+    # expected_return_loss = (1-0.50) * 0.03 = 0.015 → ROUND_HALF_UP → 0.02
+    assert result.expected_return_loss == Decimal("0.02")
 
 
 def test_ac6_profitability_flag():
+    """T-6: AC-6 — marca rentable/no rentable según el signo del margen."""
     zero_margin = calculate_margin(
         make_order(product_cost=Decimal("50.00")),
         make_fee(dropi_fee=Decimal("10.00")),
@@ -201,6 +215,7 @@ def test_ac6_profitability_flag():
 
 
 def test_ac7_currency_mismatch_between_order_and_shipping():
+    """T-7: AC-7 — rechaza currency mismatch entre order y shipping."""
     with pytest.raises(ValueError) as exc_info:
         calculate_margin(
             make_order(currency="VES"),
@@ -215,3 +230,66 @@ def test_ac7_currency_mismatch_between_order_and_shipping():
     assert "currency_mismatch" in message
     assert "VES" in message
     assert "USD" in message
+
+
+def test_ac7_currency_mismatch_between_fee_and_tax():
+    """T-8: AC-7 — rechaza currency mismatch entre fee y tax."""
+    with pytest.raises(ValueError) as exc_info:
+        calculate_margin(
+            make_order(currency="USD"),
+            make_fee(currency="USD"),
+            make_shipping(currency="USD"),
+            make_returns(currency="USD"),
+            make_risk(),
+            make_tax(currency="VES"),
+        )
+
+    message = str(exc_info.value)
+    assert "currency_mismatch" in message
+    assert "VES" in message
+    assert "USD" in message
+
+
+def test_portfolio_decimal_types_and_telemetry():
+    """T-9: AC-5 — valida PortfolioMargin: tipos Decimal, engine_version, assumptions."""
+    first = calculate_margin(
+        make_order(),
+        make_fee(),
+        make_shipping(),
+        make_returns(),
+        make_risk(),
+        make_tax(),
+    )
+    portfolio = calculate_portfolio([first])
+
+    assert isinstance(portfolio.total_revenue, Decimal)
+    assert isinstance(portfolio.total_net_margin, Decimal)
+    assert isinstance(portfolio.margin_pct, Decimal)
+    assert portfolio.total_revenue.as_tuple().exponent == -2
+    assert portfolio.margin_pct.as_tuple().exponent == -4
+    assert portfolio.engine_version == "0.1.0"
+    assert portfolio.assumptions["order_count"] == 1
+
+
+def test_input_validation_negative_costs():
+    """T-10: §3 — valida inputs: gross_revenue > 0, costos >= 0."""
+    with pytest.raises(ValidationError):
+        make_order(gross_revenue=Decimal("0.00"))
+
+    with pytest.raises(ValidationError):
+        make_order(gross_revenue=Decimal("-10.00"))
+
+    with pytest.raises(ValidationError):
+        make_order(product_cost=Decimal("-1.00"))
+
+    with pytest.raises(ValidationError):
+        make_fee(dropi_fee=Decimal("-1.00"))
+
+    with pytest.raises(ValidationError):
+        make_shipping(amount=Decimal("-1.00"))
+
+    with pytest.raises(ValidationError):
+        make_returns(handling_cost=Decimal("-1.00"))
+
+    with pytest.raises(ValidationError):
+        make_tax(amount=Decimal("-1.00"))

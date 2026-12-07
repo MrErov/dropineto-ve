@@ -67,7 +67,7 @@ def calculate_margin(
     return_handling_cost = _money(returns.handling_cost)
 
     expected_return_loss = _money(
-        (_ONE - risk.delivery_probability) * (product_cost + shipping_cost + return_handling_cost)
+        (_ONE - risk.delivery_probability) * return_handling_cost
     )
     taxes = _money(tax.amount)
     net_margin = _money(
@@ -109,4 +109,8 @@ def calculate_portfolio(results: Sequence[MarginResult]) -> PortfolioMargin:
         total_net_margin=total_net_margin,
         margin_pct=margin_pct,
         order_count=len(results),
+        engine_version=ENGINE_VERSION,
+        assumptions={
+            "order_count": len(results),
+        },
     )

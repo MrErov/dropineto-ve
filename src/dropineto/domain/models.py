@@ -68,3 +68,5 @@ class PortfolioMargin(_Model):
     total_net_margin: Decimal
     margin_pct: Decimal
     order_count: int = Field(ge=0)
+    engine_version: str
+    assumptions: dict

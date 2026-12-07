@@ -71,8 +71,8 @@ def test_margin_command_prints_and_writes_json(tmp_path, capsys):
     assert code == 0
     output = json.loads(capsys.readouterr().out)
     assert output["portfolio"]["total_revenue"] == "100.00"
-    assert output["portfolio"]["total_net_margin"] == "17.00"
-    assert output["orders"][0]["margin_pct"] == "0.1700"
+    assert output["portfolio"]["total_net_margin"] == "35.00"
+    assert output["orders"][0]["margin_pct"] == "0.3500"
     assert json.loads(output_path.read_text(encoding="utf-8")) == output
 
 
@@ -97,7 +97,7 @@ def test_dashboard_command_writes_html(tmp_path, capsys):
     summary = json.loads(capsys.readouterr().out)
     assert summary["orders"] == 1
     assert summary["simulated"] is True
-    assert summary["fiscal_total"] == "20.07"
+    assert summary["fiscal_total"] == "26.19"
     html = output_path.read_text(encoding="utf-8")
     assert "PED-2001" in html
     assert "Datos simulados" in html

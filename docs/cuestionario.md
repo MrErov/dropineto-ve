@@ -1,0 +1,61 @@
+# Cuestionario — DropiNeto VE
+
+> 5 preguntas, máximo 800 caracteres cada una.
+> Declarar qué funciona hoy y qué es simulado.
+
+---
+
+## 1. Impacto en pedidos realmente entregados (35%)
+
+DropiNeto detecta pedidos que parecen rentables pero pierden dinero al descontar comisión, envío, devolución esperada e impuestos. En la demo, el pedido PED-1042 factura $60 pero su margen neto es -$2,60: sin el análisis, el vendedor lo despacha y subsidia la pérdida. Al priorizar pedidos con mayor probabilidad de entrega y margen neto positivo, el vendedor enfoca su operación en los pedidos que sí se van a entregar y deja de subsidiar devoluciones.
+
+**Qué funciona:** motor de margen neto, clasificación despachar/revisar/no despachar, dashboard con desglose por pedido.
+**Qué es simulado:** los datos de pedidos y la huella del comprador (la cuenta de Dropi no tiene historial).
+
+---
+
+## 2. Problema operativo real (20%)
+
+El dropshipper venezolano calcula márgenes en Excel y WhatsApp, sin incluir devoluciones ni obligaciones fiscales. No sabe cuánto le queda realmente después de comisión, envío, pérdida esperada por devolución e impuestos. DropiNeto le da una respuesta auditable en lenguaje natural y un borrador de cierre para su contador, sin otro panel que aprender. Se usa desde Claude Desktop, donde el vendedor ya trabaja.
+
+**Qué funciona:** cálculo determinista con Decimal, desglose por pedido, dashboard HTML, CLI.
+**Qué es simulado:** la conexión con datos reales (MCP probado pero cuenta vacía).
+
+---
+
+## 3. Innovación y creatividad (20%)
+
+Combina el MCP de Dropi con un motor determinista de margen y reglas fiscales venezolanas. Claude conversa y explica; el motor Python valida cada número con Decimal y tests. Esa separación evita alucinaciones financieras y hace la respuesta reproducible. La huella del comprador entra en la decisión de despacho y en la pérdida esperada, no solo como un dato más. El dashboard muestra el pedido trampa que parece rentable y termina en pérdida.
+
+**Qué funciona:** motor determinista, tests de paridad, dashboard con semáforo de despacho.
+**Qué es simulado:** la huella del comprador (dataset de demo).
+
+---
+
+## 4. Uso efectivo de la IA y el MCP (15%)
+
+Claude consulta pedidos, envíos, catálogo y huella del comprador a través del MCP oficial de Dropi. El motor Python cruza esos datos con comisiones, riesgo e impuestos. La demo muestra el tool calling real del MCP (list_orders, list_statuses, list_categories, list_products) y el desglose del margen, no solo un chat. El MCP está conectado y probado: devuelve 21 estados de órdenes y 30 categorías de productos.
+
+**Qué funciona:** MCP conectado, herramientas verificadas, motor determinista.
+**Qué es simulado:** los datos de pedidos (cuenta sin historial).
+
+---
+
+## 5. Viabilidad, claridad y demostración (10%)
+
+MVP read-only, sin escritura ni pagos. Repo con 31 tests en verde, instrucciones de Claude, plantilla de dashboard y video de 60 s. El motor Python es reproducible con `uv run`. El dashboard HTML funciona offline, sin assets externos. El código es auditable: cada cifra tiene fuente y supuestos visibles.
+
+**Qué funciona:** motor, tests, dashboard, CLI, documentación.
+**Qué es simulado:** datos de pedidos y huella del comprador.
+
+**Declaración de simulación:** La demo usa un dataset simulado porque la cuenta de Dropi no tiene historial de órdenes. El MCP está conectado y probado (devuelve estados y categorías reales). Cuando la cuenta tenga actividad, el flujo es idéntico con datos reales.
+
+---
+
+## Datos de contacto
+
+- **Nombre:** DropiNeto VE
+- **Tipo:** Python u otro código
+- **Repo:** https://github.com/MrErov/dropineto-ve
+- **Video:** [pendiente de grabar]
+- **Autor:** Eurick Ospino (MrErov)

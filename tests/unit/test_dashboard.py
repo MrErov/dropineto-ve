@@ -89,7 +89,8 @@ def test_dashboard_contains_core_sections_and_disclaimer():
 
 
 def test_loss_order_is_not_shipped_and_good_order_is_shipped():
-    loss = evaluate_scenario(make_scenario(probability="0.25"))
+    # Pérdida: costo muy alto → margen negativo
+    loss = evaluate_scenario(make_scenario(revenue="50.00", cost="60.00", probability="0.25"))
     good = evaluate_scenario(
         make_scenario(order_id="PED-1002", probability="0.90", revenue="90.00", cost="25.00")
     )
@@ -99,7 +100,8 @@ def test_loss_order_is_not_shipped_and_good_order_is_shipped():
 
 
 def test_marginal_order_is_reviewed():
-    evaluation = evaluate_scenario(make_scenario(probability="0.70"))
+    # Marginal: margen positivo pero baja probabilidad de entrega
+    evaluation = evaluate_scenario(make_scenario(probability="0.50"))
     view = build_order_views(evaluation.results)[0]
 
     assert view.net_margin >= 0

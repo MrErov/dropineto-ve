@@ -1,50 +1,140 @@
-# CONTEXT: margin
+# Contexto del dominio: Margen neto en dropshipping con Dropi (Venezuela)
 
-## Purpose
+> Documento de referencia para el bounded context `margin`. Define vocabulario, reglas de negocio, supuestos fiscales y contratos de datos que el motor de margen debe respetar. No contiene código.
 
-Calculate the real net margin of a Dropi order after commission, shipping, expected return loss and taxes, so the dropshipper can decide whether to ship it or review it.
+---
 
-## Responsibilities
+## 1. Vocabulario
 
-- Normalize monetary inputs with `Decimal` and explicit currency.
-- Apply Dropi fee, shipping cost, expected return loss and tax estimate.
-- Produce a per-order breakdown and a portfolio aggregate.
-- Record assumptions, engine version and evidence for audit.
-- Never fetch data or call the MCP; it only receives normalized inputs.
+| Término | Definición |
+|---------|------------|
+| **Ingreso bruto (gross_revenue)** | Suma de `unit_price × qty` de cada ítem + `shipping_charged` al cliente. Incluye IVA si el vendedor no lo discrimina. |
+| **Costo de producto (product_cost)** | Suma de `unit_cost × qty` de cada ítem según catálogo Dropi. Costo ya incurrido (producto comprado al proveedor). |
+| **Comisión Dropi (dropi_fee)** | Porcentaje o monto fijo que Dropi retiene por transacción. Configurable por contrato. |
+| **Costo de envío (shipping_cost)** | Cotización real de la transportadora para el destino. Costo ya incurrido. |
+| **Probabilidad de entrega (delivery_probability)** | Valor 0..1 provisto por la huella del comprador (MCP Dropi). 1 = entrega segura; 0 = devolución segura. |
+| **Costo de manejo de devolución (return_handling_cost)** | Costo fijo estimado por procesar una devolución (recepción, inspección, reembolso, restock o pérdida). Es el costo ADICIONAL cuando falla la entrega. |
+| **Pérdida esperada por devolución (expected_return_loss)** | `(1 - delivery_probability) × return_handling_cost`. Solo el costo adicional de manejar la devolución; los costos de producto y envío ya se restaron como costos ciertos. |
+| **Impuestos estimados (taxes_estimate)** | Suma de IVA, ISLR y retenciones municipales según perfil fiscal del vendedor. |
+| **Margen neto (net_margin)** | `gross_revenue - product_cost - dropi_fee - shipping_cost - expected_return_loss - taxes_estimate`. |
+| **Margen porcentual (margin_pct)** | `net_margin / gross_revenue`. Cuantizado a 0.0001. |
+| **Rentable (is_profitable)** | `net_margin >= 0`. |
 
-## Public interface
+---
 
-- `NormalizedOrder` — order id, revenue, items, product cost, currency.
-- `FeeProfile` — Dropi fee rate or fixed amount, payment fee.
-- `ShippingCost` — carrier, amount, currency.
-- `BuyerRisk` — delivery probability (0..1), signals, source.
-- `TaxEstimate` — provisión de ISLR/municipal; el IVA trasladable se modela en el cierre fiscal, source, assumptions.
-- `MarginResult` — revenue, costs, expected return loss, taxes, net margin, margin %, decision inputs, engine version, assumptions.
-- `calculate_margin(order, fee, shipping, risk, tax) -> MarginResult` — pure function.
-- `calculate_portfolio(results) -> PortfolioMargin` — totals and weighted margin %.
+## 2. Reglas de negocio
 
-## Dependencies
+1. **Dinero es `Decimal`**, nunca `float`. Cuantización a 0.01 (dos decimales) en VES/USD.
+2. **Moneda única por cálculo**. Si `currency` difiere entre inputs, error (`ValueError` con `currency_mismatch`). No hay conversión implícita.
+3. **Probabilidad acotada**: `delivery_probability ∈ [0, 1]`. Fuera de rango → `pydantic.ValidationError`.
+4. **Comisión Dropi**: monto ya calculado (`dropi_fee: Decimal`). El motor no calcula porcentajes.
+5. **Impuestos**: estimaciones parametrizadas. El motor recibe `TaxEstimate { amount, source }`.
+6. **Supuestos visibles**: todo resultado lleva `assumptions` con `delivery_probability`, `tax_source`, `return_handling_cost`.
+7. **Versión del motor**: `engine_version` (semver string) en cada `MarginResult` y `PortfolioMargin`.
 
-- Internal: none.
-- External: Pydantic v2, Python `decimal`.
+---
 
-## Persistence / State
+## 3. Perfil fiscal Venezuela (parametrizable)
 
-- N/A. Pure calculation; the caller persists JSON if needed.
+| Impuesto | Tasa típica | Base | Nota |
+|----------|-------------|------|------|
+| IVA | 16% | Ingreso bruto (si no discriminado) | El vendedor puede o no trasladarlo. |
+| ISLR | 0.5%–3% | Ingreso bruto | Estimación configurable. |
+| Municipal | 0.5%–2% | Ingreso bruto | Varía por alcaldía. |
 
-## Commands
+> **Disclaimer**: este documento no es asesoría fiscal. Las tasas son referenciales y deben validarse con contador.
 
-- Build: `uv sync --all-groups`
-- Test: `uv run pytest tests/unit/test_margin.py`
-- Run: `uv run dropineto margin --input examples/demo-orders.json`
+---
 
-## Gotchas / Observed tech debt
+## 4. Contratos de datos (Pydantic v2)
 
-- Tax rates are inputs, not invented by the engine.
-- Delivery probability must be validated in `[0, 1]`.
-- Currency mismatch must be rejected unless an explicit FX rate is provided.
-- Negative margins are valid results, not errors.
+```python
+from decimal import Decimal
+from pydantic import BaseModel, Field
 
-## Last updated
+class NormalizedOrder(BaseModel):
+    order_id: str
+    gross_revenue: Decimal = Field(gt=0, decimal_places=2)
+    product_cost: Decimal = Field(ge=0, decimal_places=2)
+    currency: str = Field(pattern="^(VES|USD)$")
 
-2026-12-04 (skill 0.1.0)
+class FeeProfile(BaseModel):
+    dropi_fee: Decimal = Field(ge=0, decimal_places=2)
+    currency: str = Field(pattern="^(VES|USD)$")
+
+class ShippingCost(BaseModel):
+    amount: Decimal = Field(ge=0, decimal_places=2)
+    currency: str = Field(pattern="^(VES|USD)$")
+    carrier: str
+
+class ReturnPolicy(BaseModel):
+    handling_cost: Decimal = Field(ge=0, decimal_places=2)
+    currency: str = Field(pattern="^(VES|USD)$")
+
+class BuyerRisk(BaseModel):
+    delivery_probability: Decimal = Field(ge=0, le=1, decimal_places=4)
+    source: str = Field(default="dropi-mcp-buyer-footprint")
+
+class TaxEstimate(BaseModel):
+    amount: Decimal = Field(ge=0, decimal_places=2)
+    currency: str = Field(pattern="^(VES|USD)$")
+    source: str
+
+class MarginResult(BaseModel):
+    order_id: str
+    gross_revenue: Decimal
+    product_cost: Decimal
+    dropi_fee: Decimal
+    shipping_cost: Decimal
+    expected_return_loss: Decimal
+    taxes: Decimal
+    net_margin: Decimal
+    margin_pct: Decimal = Field(decimal_places=4)
+    is_profitable: bool
+    engine_version: str
+    assumptions: dict
+
+class PortfolioMargin(BaseModel):
+    total_revenue: Decimal
+    total_net_margin: Decimal
+    margin_pct: Decimal = Field(decimal_places=4)
+    order_count: int
+    engine_version: str
+    assumptions: dict
+```
+
+---
+
+## 5. Supuestos por defecto (configurables)
+
+```json
+{
+  "dropi_fee_rate": 0.10,
+  "return_handling_cost": 5.00,
+  "iva_rate": 0.16,
+  "islr_rate": 0.01,
+  "municipal_rate": 0.01,
+  "currency": "VES"
+}
+```
+
+---
+
+## 6. Fuentes de datos
+
+| Dato | Fuente |
+|------|--------|
+| Pedidos, ítems, precios | MCP Dropi: `list_orders`, `get_order` |
+| Envíos (cotización) | MCP Dropi: `quote_shipping` |
+| Catálogo (costos) | MCP Dropi: `list_products` |
+| Huella comprador | MCP Dropi: `get_customer_fingerprint_profile` |
+| Tasas fiscales | Configuración del usuario |
+
+---
+
+## 7. Referencias
+
+- COMPACT.md §11 (Fórmulas del motor de margen)
+- COMPACT.md §10 (Modelo de dominio)
+- docs/context/hackathon.md
+- docs/context/dropi-mcp.md

@@ -19,6 +19,8 @@ def make_portfolio(revenue="100.00", net="20.00") -> PortfolioMargin:
         total_net_margin=Decimal(net),
         margin_pct=Decimal("0.2000"),
         order_count=2,
+        engine_version="0.1.0",
+        assumptions={"order_count": 2},
     )
 
 
