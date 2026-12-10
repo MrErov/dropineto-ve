@@ -280,7 +280,7 @@ Claude Desktop / Claude Project
 - **BuyerRisk:** `buyer_id_masked`, `delivery_probability`, `score`, `signals`, `source`, `fetched_at`.
 - **Fee:** `type` (dropi, payment, other), `amount`, `rate`, `currency`.
 - **TaxProfile:** `country`, `iva_rate`, `islr_rate`, `municipal_rate`, `withholdings`, `calendar`, `source`, `valid_from`.
-- **MarginResult:** `order_id`, `revenue`, `product_cost`, `dropi_fee`, `shipping_cost`, `expected_return_loss`, `taxes`, `net_margin`, `margin_pct`, `improved_delivery_probability`, `avoidable_return_loss`, `confidence`, `assumptions`, `evidence`.
+- **MarginResult:** `order_id`, `revenue`, `product_cost`, `dropi_fee`, `shipping_cost`, `expected_return_loss`, `taxes`, `net_margin`, `margin_pct`, `improved_delivery_probability`, `avoidable_return_loss`, `is_profitable`, `decision`, `decision_reasons`, `engine_version`, `assumptions`, `evidence`.
 - **FiscalObligation:** `type`, `period`, `due_date`, `estimated_amount`, `status`, `source`.
 - **AuditRecord:** `id`, `action`, `inputs_hash`, `outputs_hash`, `engine_version`, `created_at`.
 
@@ -302,12 +302,18 @@ avoidable_return_loss = (avoidable_target − delivery_probability) × return_ha
 taxes_estimate       = iva_estimate + islr_estimate + municipal_estimate
 net_margin           = gross_revenue − product_cost − dropi_fee − shipping_cost − expected_return_loss − taxes_estimate
 margin_pct           = net_margin / gross_revenue
+
+# Política determinista (US-007)
+if net_margin < 0:                                      decision = do_not_ship
+elif margin_pct < 0.20 or delivery_probability < 0.70:  decision = review
+else:                                                   decision = ship
 ```
 
 Notas:
 
 - `expected_return_loss` solo cuenta el costo adicional de manejar la devolución; producto y envío ya se restaron como costos ciertos (sin doble conteo).
 - `avoidable_return_loss` es un escenario separado: no se suma al margen ni cambia la decisión de despacho.
+- `decision` y `decision_reasons` los calcula `domain/policy.py`; ni Claude ni el dashboard recalculan los umbrales.
 - El IVA suele trasladarse al cliente; si el vendedor no lo discrimina, sí afecta su margen. Modelar ambos escenarios.
 - El ISLR es progresivo y depende de la renta anual; para el MVP usar una estimación configurable y marcarla como tal.
 - Los municipales varían por alcaldía; parametrizar.

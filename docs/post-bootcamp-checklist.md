@@ -39,7 +39,7 @@
 - [ ] Añadir tests de integración con fixtures del MCP
 - [ ] Mejorar el manejo de errores del motor
 - [ ] Añadir más escenarios de demo (pedidos extremos)
-- [x] Optimizar el tamaño del video (1,9 MB)
+- [x] Optimizar el tamaño del video (2,0 MB)
 
 ---
 

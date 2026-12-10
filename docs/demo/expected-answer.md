@@ -12,7 +12,7 @@ Estos son los valores que devuelve el motor para `examples/demo-orders.json`. Se
 | Margen ponderado | 29,7% |
 | Pedidos | 4 |
 | En riesgo | 2 (1 en pérdida, 1 por revisar) |
-| Motor | 0.2.0 |
+| Motor | 0.3.0 |
 
 ## Pedidos
 

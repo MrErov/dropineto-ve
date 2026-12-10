@@ -1,6 +1,6 @@
 # Guía para grabar el video — DropiNeto VE
 
-> **Duración objetivo:** 55–58 segundos
+> **Duración objetivo:** 54–58 segundos
 > **Formato:** MP4 o MOV, máximo 1080p
 > **Audio:** Español claro, sin música con derechos
 
@@ -63,7 +63,7 @@ Si no quieres narrar:
 
 ### Escena 3 (18–30s): La decisión
 **Visual:** Tabla con decisiones
-**Dices:** "Le preguntas: ¿qué pedidos me conviene despachar? Claude consulta la huella del comprador y clasifica: verde despachar, amarillo revisar, rojo no despachar."
+**Dices:** "Le preguntas: ¿qué pedidos me conviene despachar? Claude consulta la huella del comprador; el motor clasifica: verde despachar, amarillo revisar, rojo no despachar."
 
 ### Escena 4 (30–42s): El riesgo
 **Visual:** Detalle PED-1042 con desglose
@@ -90,12 +90,12 @@ Si no quieres narrar:
 
 ## Checklist post-grabación
 
-- [x] Duración: 53 segundos (máximo 60)
+- [x] Duración: 54 segundos (máximo 60)
 - [x] Audio claro (voz TTS `es-VE-SebastianNeural`)
 - [x] Dashboard legible
 - [x] Sin PII de compradores
 - [x] Formato MP4 (H.264 + AAC)
-- [x] 1,9 MB (máximo 200 MB)
+- [x] 2,0 MB (máximo 200 MB)
 
 ---
 

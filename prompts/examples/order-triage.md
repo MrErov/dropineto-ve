@@ -8,7 +8,7 @@
 
 1. Listar pedidos pendientes de despacho.
 2. Calcular margen neto y probabilidad de entrega.
-3. Aplicar la regla de despacho.
+3. Leer `decision` y `decision_reasons` del motor y traducirlos a la etiqueta de despacho.
 4. Mostrar solo los pedidos relevantes: los de mayor margen y los de mayor riesgo.
 5. Explicar la razón de cada decisión en una línea.
 

@@ -34,28 +34,28 @@ Pedidos: dataset simulado declarado
 
 ---
 
-## Escena 3: La decisión (21–30 s)
+## Escena 3: La decisión (21–31 s)
 
 **Visual:** Tabla de pedidos con las decisiones resaltadas.
 
 **Voz en off:**
-> "Le preguntas qué conviene despachar. Claude consulta la huella del comprador y clasifica: verde despachar, amarillo revisar, rojo no despachar."
+> "Le preguntas qué conviene despachar. Claude consulta la huella del comprador; el motor clasifica: verde despachar, amarillo revisar, rojo no despachar."
 
 **Texto en pantalla:**
 ```
 ✅ PED-1043: $37,50 → DESPACHAR
-⚠️ PED-1044: $38,00 → REVISAR
+⚠️ PED-1044: $36,00 → REVISAR
 ❌ PED-1042: -$2,60 → NO DESPACHAR
 ```
 
 ---
 
-## Escena 4: Números verificables (30–41 s)
+## Escena 4: Números verificables (31–42 s)
 
 **Visual:** Desglose reproducible y escenario de pérdida evitable.
 
 **Voz en off:**
-> "Ninguna cifra la inventa la IA: un motor Python con cuarenta y una pruebas calcula cada desglose. También estima la pérdida evitable si mejoras la entrega, sin prometer ahorros."
+> "Ninguna cifra la inventa la IA: un motor Python con cincuenta y ocho pruebas calcula cada desglose. También estima la pérdida evitable si mejoras la entrega, sin prometer ahorros."
 
 **Texto en pantalla:**
 ```
@@ -67,7 +67,7 @@ Neto actual: -$2,60 ❌
 
 ---
 
-## Escena 5: El cierre fiscal (41–48 s)
+## Escena 5: El cierre fiscal (42–49 s)
 
 **Visual:** Paneo lento del dashboard hacia la sección de cierre fiscal.
 
@@ -83,7 +83,7 @@ Municipal: $2,10 · Total: $102,43
 
 ---
 
-## Escena 6: El cierre (48–53 s)
+## Escena 6: El cierre (49–54 s)
 
 **Visual:** Logo DropiNeto VE + tagline.
 
@@ -100,7 +100,7 @@ Tu ganancia real, sin Excel.
 
 ## Checklist de grabación
 
-- [x] Duración: 53 segundos (deja margen bajo 60)
+- [x] Duración: 54 segundos (deja margen bajo 60)
 - [ ] Audio claro, sin eco
 - [ ] Dashboard visible y legible
 - [ ] "Datos simulados" visible en pantalla

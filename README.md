@@ -8,14 +8,14 @@ DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que ve
 
 ## Estado
 
-**MVP funcional.** El motor de margen neto (US-001) y la pérdida esperada evitable (US-006), el cierre fiscal referencial y el dashboard HTML ya están implementados, con **41 tests en verde**. El MCP de Dropi está conectado y probado (21 estados, 30 categorías). La demo usa dataset simulado porque la cuenta no tiene historial de órdenes. Repo público: [MrErov/dropineto-ve](https://github.com/MrErov/dropineto-ve). El repositorio se bootstrapea con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control). Diseño del dashboard mejorado con [Impeccable](https://github.com/pbakaus/impeccable).
+**MVP funcional.** El motor de margen neto (US-001), la pérdida esperada evitable (US-006) y la clasificación determinista de despacho (US-007), el cierre fiscal referencial y el dashboard HTML ya están implementados, con **58 tests en verde**. El MCP de Dropi está conectado y probado (21 estados, 30 categorías). La demo usa dataset simulado porque la cuenta no tiene historial de órdenes. Repo público: [MrErov/dropineto-ve](https://github.com/MrErov/dropineto-ve). El repositorio se bootstrapea con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control). Diseño del dashboard mejorado con [Impeccable](https://github.com/pbakaus/impeccable).
 
 ### Qué es real y qué es simulado
 
 | Elemento | Estado |
 |----------|--------|
 | Conexión con el MCP oficial de Dropi | ✅ Real y probada (21 estados, 30 categorías; la cuenta no tiene pedidos) |
-| Motor de margen y pérdida evitable | ✅ Real, determinista, con 41 pruebas |
+| Motor de margen y pérdida evitable | ✅ Real, determinista, con 58 pruebas |
 | Dashboard HTML y cierre fiscal | ✅ Real, offline y con parámetros configurables |
 | Pedidos de la demo | ⚠️ Simulados y declarados en pantalla |
 | Huella del comprador | ⚠️ Simulada (la cuenta no tiene historial) |
@@ -39,7 +39,7 @@ DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que ve
 | Pruebas MCP | `docs/mcp-test-results.md` | ✅ |
 | Motor Python | `src/dropineto/` | ✅ 41 tests |
 | Dataset demo | `examples/demo-orders.json` | ✅ 4 pedidos |
-| Video final | `artifacts/dropineto-demo-60s-final.mp4` | ✅ 53 s |
+| Video final | `artifacts/dropineto-demo-60s-final.mp4` | ✅ 54 s |
 
 > Los archivos de `artifacts/` (video, dashboard generado y previews) no se versionan para mantener el repo liviano; se adjuntan en la entrega. El video de respaldo con voz ElevenLabs está en `artifacts/dropineto-demo-60s-elevenlabs.mp4`.
 
@@ -86,19 +86,20 @@ Claude Desktop / Claude Project
 - **El motor Python** calcula y valida margen, riesgo e impuestos; genera el HTML.
 - **Poseidon** es el workflow interno de ingeniería, no la interfaz.
 
-## Motor de margen (US-001 + US-006)
+## Motor de margen (US-001 + US-006 + US-007)
 
 ```powershell
 uv sync --all-groups
 uv run pytest -q
 ```
 
-- Specs auditadas: [US-001](specs/US-001.spec.md) y [US-006](specs/US-006.spec.md), sin hallazgos bloqueantes.
-- Auditorías: [US-001](specs/US-001.audit.4.md) y [US-006](specs/US-006.audit.1.md).
+- Specs auditadas: [US-001](specs/US-001.spec.md), [US-006](specs/US-006.spec.md) y [US-007](specs/US-007.spec.md), sin hallazgos bloqueantes.
+- Auditorías: [US-001](specs/US-001.audit.4.md), [US-006](specs/US-006.audit.1.md) y [US-007](specs/US-007.audit.2.md).
 - Implementación: `src/dropineto/domain/`.
 - Regla: `Decimal` + `ROUND_HALF_UP`, sin FX implícito, sin I/O.
 - Pérdida esperada: `(1 − p_entrega) × costo_manejo_devolución`.
 - Pérdida evitable (escenario): `(objetivo − p_entrega) × costo_manejo`, con `objetivo = min(p + 0.10, 0.95)`. No altera el margen ni la decisión; es una estimación, no un ahorro garantizado.
+- Decisión de despacho: `ship` / `review` / `do_not_ship` con razones (`negative_net_margin`, `low_margin_pct`, `low_delivery_probability`) calculadas por `domain/policy.py`; Claude y el dashboard solo consumen el resultado.
 
 ## Dashboard y demo
 

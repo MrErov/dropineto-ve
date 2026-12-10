@@ -20,6 +20,8 @@
 | **Margen neto (net_margin)** | `gross_revenue - product_cost - dropi_fee - shipping_cost - expected_return_loss - taxes_estimate`. |
 | **Margen porcentual (margin_pct)** | `net_margin / gross_revenue`. Cuantizado a 0.0001. |
 | **Rentable (is_profitable)** | `net_margin >= 0`. |
+| **Decisión de despacho (decision)** | Clasificación determinista del motor: `ship` (despachar), `review` (revisar) o `do_not_ship` (no despachar). |
+| **Razones de decisión (decision_reasons)** | Códigos que explican la clasificación: `negative_net_margin`, `low_margin_pct`, `low_delivery_probability`. |
 
 ---
 
@@ -30,9 +32,26 @@
 3. **Probabilidad acotada**: `delivery_probability ∈ [0, 1]`. Fuera de rango → `pydantic.ValidationError`.
 4. **Comisión Dropi**: monto ya calculado (`dropi_fee: Decimal`). El motor no calcula porcentajes.
 5. **Impuestos**: estimaciones parametrizadas. El motor recibe `TaxEstimate { amount, source }`.
-6. **Supuestos visibles**: todo resultado lleva `assumptions` con `delivery_probability`, `tax_source`, `return_handling_cost`, `delivery_improvement`, `delivery_probability_cap` y `engine_version`.
-7. **Versión del motor**: `engine_version` (semver string) en cada `MarginResult` y `PortfolioMargin`.
+6. **Supuestos visibles**: todo resultado lleva `assumptions` con `delivery_probability`, `tax_source`, `return_handling_cost`, `delivery_improvement`, `delivery_probability_cap`, `min_margin_pct`, `min_delivery_probability` y `engine_version`.
+7. **Versión del motor**: `engine_version` (semver string) en cada `MarginResult` y `PortfolioMargin`. Historial: `0.1.0` (US-001), `0.2.0` (US-006), `0.3.0` (US-007, cambio aditivo de contrato).
 8. **Pérdida evitable separada**: se calcula como escenario con mejora fija de 10 puntos y tope 0.95; nunca se suma al margen neto ni cambia la clasificación de despacho.
+9. **Política de despacho única**: vive en el dominio (`policy.py`), no en el prompt ni en el dashboard. El dashboard solo traduce `decision` a etiqueta y clase.
+10. **Comparaciones de la política**: `margin_pct` se compara ya cuantizado a 0.0001; `delivery_probability` es el valor validado por `BuyerRisk` en [0, 1].
+
+### 2.1 Política de despacho (US-007)
+
+```text
+si net_margin < 0
+    → do_not_ship, ["negative_net_margin"]
+si net_margin >= 0 y (margin_pct < 0.20 o delivery_probability < 0.70)
+    → review, razones en orden [low_margin_pct, low_delivery_probability]
+si no
+    → ship, []
+```
+
+- La decisión se calcula en `calculate_margin` y viaja en `MarginResult`.
+- `assumptions["delivery_probability"]` conserva el valor validado de entrada.
+- El dashboard no recalcula la regla: traduce `decision` a `Despachar` / `Revisar` / `No despachar`.
 
 ---
 
@@ -52,6 +71,7 @@
 
 ```python
 from decimal import Decimal
+from typing import Literal
 from pydantic import BaseModel, Field
 
 class NormalizedOrder(BaseModel):
@@ -95,6 +115,8 @@ class MarginResult(BaseModel):
     improved_delivery_probability: Decimal = Field(decimal_places=4)
     avoidable_return_loss: Decimal = Field(decimal_places=2)
     is_profitable: bool
+    decision: Literal["ship", "review", "do_not_ship"]
+    decision_reasons: list[str]
     engine_version: str
     assumptions: dict
 

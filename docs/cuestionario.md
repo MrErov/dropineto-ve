@@ -25,7 +25,7 @@ El dropshipper venezolano calcula márgenes en Excel y WhatsApp, sin incluir dev
 
 ## 3. Innovación y creatividad (20%)
 
-Combina el MCP de Dropi con un motor determinista de margen y reglas fiscales venezolanas. Claude conversa y explica; el motor Python valida cada número con Decimal y 41 pruebas. Esa separación evita alucinaciones financieras y hace la respuesta reproducible. La huella del comprador entra en la decisión de despacho y en la pérdida esperada, no solo como un dato más. El dashboard muestra el pedido trampa y un escenario de pérdida evitable claramente separado del margen actual.
+Combina el MCP de Dropi con un motor determinista de margen y reglas fiscales venezolanas. Claude conversa y explica; el motor Python valida cada número con Decimal y 58 pruebas. Esa separación evita alucinaciones financieras y hace la respuesta reproducible. La huella del comprador entra en la decisión de despacho y en la pérdida esperada, no solo como un dato más. El dashboard muestra el pedido trampa y un escenario de pérdida evitable claramente separado del margen actual.
 
 **Qué funciona:** motor determinista, suite de pruebas, dashboard con semáforo de despacho.
 **Qué es simulado:** la huella del comprador (dataset de demo).
@@ -43,7 +43,7 @@ Claude consulta pedidos, envíos, catálogo y huella del comprador a través del
 
 ## 5. Viabilidad, claridad y demostración (10%)
 
-MVP read-only, sin escritura ni pagos. Repo con 41 pruebas en verde, instrucciones de Claude, plantilla de dashboard y video de 60 s. El motor Python es reproducible con `uv run`. El dashboard HTML funciona offline, sin assets externos. El código es auditable: cada cifra tiene fuente, versión de motor y supuestos visibles.
+MVP read-only, sin escritura ni pagos. Repo con 58 pruebas en verde, instrucciones de Claude, plantilla de dashboard y video de 60 s. El motor Python es reproducible con `uv run`. El dashboard HTML funciona offline, sin assets externos. El código es auditable: cada cifra tiene fuente, versión de motor y supuestos visibles.
 
 **Qué funciona:** motor, tests, dashboard, CLI, documentación.
 **Qué es simulado:** datos de pedidos y huella del comprador.
@@ -57,5 +57,5 @@ MVP read-only, sin escritura ni pagos. Repo con 41 pruebas en verde, instruccion
 - **Nombre:** DropiNeto VE
 - **Tipo:** Python u otro código
 - **Repo:** https://github.com/MrErov/dropineto-ve
-- **Video:** `artifacts/dropineto-demo-60s-final.mp4` (53 s)
+- **Video:** `artifacts/dropineto-demo-60s-final.mp4` (54 s)
 - **Autor:** Eurick Ospino (MrErov)
