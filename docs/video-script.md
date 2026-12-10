@@ -69,7 +69,7 @@ Neto actual: -$2,60 ❌
 
 ## Escena 5: El cierre fiscal (41–48 s)
 
-**Visual:** Sección de cierre fiscal del dashboard.
+**Visual:** Paneo lento del dashboard hacia la sección de cierre fiscal.
 
 **Voz en off:**
 > "A fin de mes, genera el borrador de cierre fiscal con IVA, ISLR y municipal para revisar con tu contador."

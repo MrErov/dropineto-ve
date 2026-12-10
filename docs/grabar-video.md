@@ -116,12 +116,12 @@ artifacts/dropineto-demo-60s-final.mp4
 
 ```powershell
 # Voz: Microsoft Edge TTS (es-VE-SebastianNeural) sobre docs/video-script.md
-# el MP3 y el SRT quedan en artifacts/
+# MP3 y SRT en artifacts/. El fondo es la captura completa 1920x2300.
 ffmpeg -loop 1 -i artifacts/dashboard-video-bg.png `
   -i artifacts/dropineto-voiceover.mp3 `
-  -vf "subtitles=artifacts/subtitulos.srt:force_style='FontName=Arial,FontSize=11,PrimaryColour=&HFFFFFF,OutlineColour=&H000000,Outline=1,Shadow=1,MarginV=36,Bold=1'" `
+  -vf "crop=1920:1600:0:0,crop=1920:1080:0:'if(lt(t,38),0,if(lt(t,45),(t-38)/7*(ih-oh),ih-oh))',subtitles=artifacts/subtitulos.srt:force_style='FontName=Arial,FontSize=11,PrimaryColour=&HFFFFFF,OutlineColour=&H000000,Outline=1,Shadow=1,MarginV=30,Bold=1'" `
   -c:v libx264 -t 60 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest `
   -y artifacts/dropineto-demo-60s-final.mp4
 ```
 
-El respaldo con la voz anterior de ElevenLabs está en `artifacts/dropineto-demo-60s-elevenlabs.mp4`.
+El paneo baja al cierre fiscal entre los segundos 38 y 45. El respaldo con la voz anterior de ElevenLabs está en `artifacts/dropineto-demo-60s-elevenlabs.mp4`; el primer corte estático, en `artifacts/dropineto-demo-60s-static.mp4`.
