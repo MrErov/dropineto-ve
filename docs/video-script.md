@@ -55,7 +55,7 @@ Pedidos: dataset simulado declarado
 **Visual:** Desglose reproducible y escenario de pérdida evitable.
 
 **Voz en off:**
-> "Ninguna cifra la inventa la IA: un motor Python con cincuenta y ocho pruebas calcula cada desglose. También estima la pérdida evitable si mejoras la entrega, sin prometer ahorros."
+> "Ninguna cifra la inventa la IA: un motor Python con setenta y cuatro pruebas calcula cada desglose. También estima la pérdida evitable si mejoras la entrega, sin prometer ahorros."
 
 **Texto en pantalla:**
 ```

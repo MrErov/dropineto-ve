@@ -8,14 +8,14 @@ DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que ve
 
 ## Estado
 
-**MVP funcional.** El motor de margen neto (US-001), la pérdida esperada evitable (US-006) y la clasificación determinista de despacho (US-007), el cierre fiscal referencial y el dashboard HTML ya están implementados, con **58 tests en verde**. El MCP de Dropi está conectado y probado (21 estados, 30 categorías). La demo usa dataset simulado porque la cuenta no tiene historial de órdenes. Repo público: [MrErov/dropineto-ve](https://github.com/MrErov/dropineto-ve). El repositorio se bootstrapea con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control). Diseño del dashboard mejorado con [Impeccable](https://github.com/pbakaus/impeccable).
+**MVP funcional.** El motor de margen neto (US-001), la pérdida esperada evitable (US-006) y la clasificación determinista de despacho (US-007), el cierre fiscal referencial y el dashboard HTML ya están implementados, con **74 tests en verde**. El MCP de Dropi está conectado y probado (21 estados, 30 categorías). La demo usa dataset simulado porque la cuenta no tiene historial de órdenes. Repo público: [MrErov/dropineto-ve](https://github.com/MrErov/dropineto-ve). El repositorio se bootstrapea con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control). Diseño del dashboard mejorado con [Impeccable](https://github.com/pbakaus/impeccable).
 
 ### Qué es real y qué es simulado
 
 | Elemento | Estado |
 |----------|--------|
 | Conexión con el MCP oficial de Dropi | ✅ Real y probada (21 estados, 30 categorías; la cuenta no tiene pedidos) |
-| Motor de margen y pérdida evitable | ✅ Real, determinista, con 58 pruebas |
+| Motor de margen y pérdida evitable | ✅ Real, determinista, con 74 pruebas |
 | Dashboard HTML y cierre fiscal | ✅ Real, offline y con parámetros configurables |
 | Pedidos de la demo | ⚠️ Simulados y declarados en pantalla |
 | Huella del comprador | ⚠️ Simulada (la cuenta no tiene historial) |
