@@ -11,6 +11,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from dropineto.application.audit import append_audit_record, build_audit_record
 from dropineto.application.config import load_fiscal_config
 from dropineto.application.dashboard import render_dashboard, write_dashboard
 from dropineto.application.scenario import evaluate_scenario, load_scenario
@@ -19,6 +20,7 @@ from dropineto.domain.fiscal import build_close_draft
 DEFAULT_SCENARIO = Path("examples/demo-orders.json")
 DEFAULT_FISCAL = Path("config/fiscal-ve-2026.json")
 DEFAULT_OUTPUT = Path("artifacts/dashboard.html")
+DEFAULT_AUDIT = Path("artifacts/audit.jsonl")
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -31,16 +33,23 @@ def _build_parser() -> argparse.ArgumentParser:
     margin = subparsers.add_parser("margin", help="Calcula margen por pedido y portafolio.")
     margin.add_argument("--input", required=True, type=Path, help="JSON del escenario.")
     margin.add_argument("--output", type=Path, help="Archivo JSON de salida (opcional).")
+    margin.add_argument(
+        "--audit", type=Path, default=DEFAULT_AUDIT, help="JSONL de auditoría."
+    )
 
     dashboard = subparsers.add_parser("dashboard", help="Genera el dashboard HTML sin PII.")
     dashboard.add_argument("--input", required=True, type=Path, help="JSON del escenario.")
     dashboard.add_argument("--fiscal", type=Path, default=DEFAULT_FISCAL, help="JSON fiscal.")
     dashboard.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="HTML de salida.")
+    dashboard.add_argument(
+        "--audit", type=Path, default=DEFAULT_AUDIT, help="JSONL de auditoría."
+    )
 
     demo = subparsers.add_parser("demo", help="Genera el dashboard con el dataset simulado.")
     demo.add_argument("--input", type=Path, default=DEFAULT_SCENARIO)
     demo.add_argument("--fiscal", type=Path, default=DEFAULT_FISCAL)
     demo.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    demo.add_argument("--audit", type=Path, default=DEFAULT_AUDIT)
 
     return parser
 
@@ -72,6 +81,7 @@ def _run_margin(args: argparse.Namespace) -> int:
     payload = _payload(evaluation)
     if args.output:
         _write_json(payload, args.output)
+    append_audit_record(build_audit_record(evaluation, "margin"), args.audit)
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0
 
@@ -100,6 +110,8 @@ def _run_dashboard(args: argparse.Namespace) -> int:
         simulated=scenario.simulated,
     )
     destination = write_dashboard(html, args.output)
+    action = "demo" if args.command == "demo" else "dashboard"
+    append_audit_record(build_audit_record(evaluation, action), args.audit)
     summary = {
         "dashboard": str(destination),
         "period": scenario.period,

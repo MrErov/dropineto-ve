@@ -2,7 +2,10 @@
 
 | Spec | Title | Status | Goldfish audit | Drift report |
 | --- | --- | --- | --- | --- |
-| US-001 | Margen neto por pedido | draft | pending | pending |
+| US-001 | Margen neto por pedido | implemented | `US-001.audit.4.md` | pending |
+| US-006 | Pérdida esperada evitable | implemented | `US-006.audit.1.md` | pending |
+| US-007 | Clasificación de despacho determinista | implemented | `US-007.audit.2.md` | pending |
+| US-008 | Auditoría reproducible de cálculos | implemented | `US-008.audit.9.md` | pending |
 
 ## Estados
 

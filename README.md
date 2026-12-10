@@ -86,15 +86,15 @@ Claude Desktop / Claude Project
 - **El motor Python** calcula y valida margen, riesgo e impuestos; genera el HTML.
 - **Poseidon** es el workflow interno de ingeniería, no la interfaz.
 
-## Motor de margen (US-001 + US-006 + US-007)
+## Motor de margen (US-001 + US-006 + US-007 + US-008)
 
 ```powershell
 uv sync --all-groups
 uv run pytest -q
 ```
 
-- Specs auditadas: [US-001](specs/US-001.spec.md), [US-006](specs/US-006.spec.md) y [US-007](specs/US-007.spec.md), sin hallazgos bloqueantes.
-- Auditorías: [US-001](specs/US-001.audit.4.md), [US-006](specs/US-006.audit.1.md) y [US-007](specs/US-007.audit.2.md).
+- Specs auditadas: [US-001](specs/US-001.spec.md), [US-006](specs/US-006.spec.md), [US-007](specs/US-007.spec.md) y [US-008](specs/US-008.spec.md), sin hallazgos bloqueantes.
+- Auditorías: [US-001](specs/US-001.audit.4.md), [US-006](specs/US-006.audit.1.md), [US-007](specs/US-007.audit.2.md) y [US-008](specs/US-008.audit.9.md).
 - Implementación: `src/dropineto/domain/`.
 - Regla: `Decimal` + `ROUND_HALF_UP`, sin FX implícito, sin I/O.
 - Pérdida esperada: `(1 − p_entrega) × costo_manejo_devolución`.
@@ -115,6 +115,16 @@ uv run dropineto dashboard --input examples/demo-orders.json --fiscal config/fis
 ```
 
 El dashboard es un HTML autocontenido, sin CDN ni JavaScript, con PII enmascarada (el contrato de entrada rechaza campos de comprador), margen por pedido, decisión de despacho, escenario de pérdida evitable separado y borrador fiscal. El runbook del demo con Claude + MCP está en [docs/demo/demo-runbook.md](docs/demo/demo-runbook.md).
+
+## Auditoría reproducible (US-008)
+
+Cada ejecución exitosa de `margin`, `dashboard` o `demo` agrega una línea JSONL a `artifacts/audit.jsonl` (o al path indicado con `--audit`):
+
+```powershell
+uv run dropineto margin --input examples/demo-orders.json --audit artifacts/audit.jsonl
+```
+
+El registro guarda inputs saneados (sin nombres, notas, transportista ni fuentes), outputs, supuestos, versión del motor, timestamp UTC y hashes SHA-256. Es append-only y no sustituye al motor; los hashes detectan edición accidental, no son firma digital. `verify_audit_record` recalcula los hashes y detecta mutaciones de inputs, outputs y supuestos.
 
 [![Vista del dashboard](docs/demo/dashboard-preview.png)](docs/demo/dashboard-demo.html)
 

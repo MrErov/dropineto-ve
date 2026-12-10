@@ -62,11 +62,25 @@ def write_json(path: Path, payload: dict) -> Path:
     return path
 
 
+def read_audit_records(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
 def test_margin_command_prints_and_writes_json(tmp_path, capsys):
     scenario_path = write_json(tmp_path / "scenario.json", scenario_payload())
     output_path = tmp_path / "margin.json"
 
-    code = main(["margin", "--input", str(scenario_path), "--output", str(output_path)])
+    code = main(
+        [
+            "margin",
+            "--input",
+            str(scenario_path),
+            "--output",
+            str(output_path),
+            "--audit",
+            str(tmp_path / "audit.jsonl"),
+        ]
+    )
 
     assert code == 0
     output = json.loads(capsys.readouterr().out)
@@ -79,6 +93,66 @@ def test_margin_command_prints_and_writes_json(tmp_path, capsys):
     assert output["portfolio"]["assumptions"]["min_margin_pct"] == "0.20"
     assert output["portfolio"]["assumptions"]["min_delivery_probability"] == "0.70"
     assert json.loads(output_path.read_text(encoding="utf-8")) == output
+
+
+def test_margin_command_appends_audit_record(tmp_path, capsys):
+    scenario_path = write_json(tmp_path / "scenario.json", scenario_payload())
+    audit_path = tmp_path / "audit.jsonl"
+
+    code = main(
+        [
+            "margin",
+            "--input",
+            str(scenario_path),
+            "--audit",
+            str(audit_path),
+        ]
+    )
+
+    assert code == 0
+    output = json.loads(capsys.readouterr().out)
+    assert "audit" not in output
+    assert "audit_id" not in output
+
+    records = read_audit_records(audit_path)
+    assert len(records) == 1
+    assert records[0]["action"] == "margin"
+    assert records[0]["simulated"] is True
+    assert records[0]["order_count"] == 1
+    assert records[0]["inputs"]["orders"][0]["order_id"] == "PED-2001"
+    assert records[0]["outputs"]["orders"][0]["decision"] == "review"
+
+
+def test_margin_without_audit_uses_default_path(tmp_path, monkeypatch, capsys):
+    scenario_path = write_json(tmp_path / "scenario.json", scenario_payload())
+    monkeypatch.chdir(tmp_path)
+
+    code = main(["margin", "--input", str(scenario_path)])
+
+    assert code == 0
+    capsys.readouterr()
+    default_audit = tmp_path / "artifacts" / "audit.jsonl"
+    assert default_audit.exists()
+    assert len(read_audit_records(default_audit)) == 1
+
+
+def test_invalid_scenario_returns_clean_error_and_writes_no_audit(tmp_path, capsys):
+    scenario_path = write_json(tmp_path / "scenario.json", scenario_payload(probability="1.20"))
+    audit_path = tmp_path / "audit.jsonl"
+
+    code = main(
+        [
+            "margin",
+            "--input",
+            str(scenario_path),
+            "--audit",
+            str(audit_path),
+        ]
+    )
+
+    assert code == 2
+    assert "delivery_probability" in capsys.readouterr().err
+    assert not audit_path.exists()
 
 
 def test_dashboard_command_writes_html(tmp_path, capsys):
@@ -95,6 +169,8 @@ def test_dashboard_command_writes_html(tmp_path, capsys):
             str(fiscal_path),
             "--output",
             str(output_path),
+            "--audit",
+            str(tmp_path / "audit.jsonl"),
         ]
     )
 
@@ -106,6 +182,114 @@ def test_dashboard_command_writes_html(tmp_path, capsys):
     html = output_path.read_text(encoding="utf-8")
     assert "PED-2001" in html
     assert "Datos simulados" in html
+
+
+def test_dashboard_command_appends_audit_record(tmp_path, capsys):
+    scenario_path = write_json(tmp_path / "scenario.json", scenario_payload())
+    fiscal_path = write_json(tmp_path / "fiscal.json", fiscal_payload())
+    audit_path = tmp_path / "audit.jsonl"
+
+    code = main(
+        [
+            "dashboard",
+            "--input",
+            str(scenario_path),
+            "--fiscal",
+            str(fiscal_path),
+            "--output",
+            str(tmp_path / "dashboard.html"),
+            "--audit",
+            str(audit_path),
+        ]
+    )
+
+    assert code == 0
+    capsys.readouterr()
+    records = read_audit_records(audit_path)
+    assert len(records) == 1
+    assert records[0]["action"] == "dashboard"
+    assert records[0]["simulated"] is True
+    assert records[0]["order_count"] == 1
+
+
+def test_demo_command_appends_audit_record(tmp_path, capsys):
+    scenario_path = write_json(tmp_path / "scenario.json", scenario_payload())
+    fiscal_path = write_json(tmp_path / "fiscal.json", fiscal_payload())
+    audit_path = tmp_path / "audit.jsonl"
+
+    code = main(
+        [
+            "demo",
+            "--input",
+            str(scenario_path),
+            "--fiscal",
+            str(fiscal_path),
+            "--output",
+            str(tmp_path / "demo.html"),
+            "--audit",
+            str(audit_path),
+        ]
+    )
+
+    assert code == 0
+    capsys.readouterr()
+    records = read_audit_records(audit_path)
+    assert len(records) == 1
+    assert records[0]["action"] == "demo"
+    assert records[0]["simulated"] is True
+
+
+def test_dashboard_html_is_unchanged_by_audit(tmp_path, monkeypatch, capsys):
+    scenario_path = write_json(tmp_path / "scenario.json", scenario_payload())
+    fiscal_path = write_json(tmp_path / "fiscal.json", fiscal_payload())
+    without_audit = tmp_path / "without.html"
+    with_audit = tmp_path / "with.html"
+    monkeypatch.chdir(tmp_path)
+
+    assert (
+        main(
+            [
+                "dashboard",
+                "--input",
+                str(scenario_path),
+                "--fiscal",
+                str(fiscal_path),
+                "--output",
+                str(without_audit),
+            ]
+        )
+        == 0
+    )
+    assert (
+        main(
+            [
+                "dashboard",
+                "--input",
+                str(scenario_path),
+                "--fiscal",
+                str(fiscal_path),
+                "--output",
+                str(with_audit),
+                "--audit",
+                str(tmp_path / "audit.jsonl"),
+            ]
+        )
+        == 0
+    )
+    capsys.readouterr()
+
+    def comparable(path: Path) -> str:
+        return "\n".join(
+            line
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if "generado" not in line
+        )
+
+    assert comparable(without_audit) == comparable(with_audit)
+    html = with_audit.read_text(encoding="utf-8")
+    assert "audit_id" not in html
+    assert "inputs_hash" not in html
+    assert "outputs_hash" not in html
 
 
 def test_dashboard_rejects_period_mismatch(tmp_path, capsys):
@@ -121,17 +305,10 @@ def test_dashboard_rejects_period_mismatch(tmp_path, capsys):
             str(fiscal_path),
             "--output",
             str(tmp_path / "dashboard.html"),
+            "--audit",
+            str(tmp_path / "audit.jsonl"),
         ]
     )
 
     assert code == 2
     assert "no coincide" in capsys.readouterr().err
-
-
-def test_invalid_scenario_returns_clean_error(tmp_path, capsys):
-    scenario_path = write_json(tmp_path / "scenario.json", scenario_payload(probability="1.20"))
-
-    code = main(["margin", "--input", str(scenario_path)])
-
-    assert code == 2
-    assert "delivery_probability" in capsys.readouterr().err
