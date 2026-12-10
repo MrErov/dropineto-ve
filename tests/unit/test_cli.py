@@ -73,6 +73,11 @@ def test_margin_command_prints_and_writes_json(tmp_path, capsys):
     assert output["portfolio"]["total_revenue"] == "100.00"
     assert output["portfolio"]["total_net_margin"] == "35.00"
     assert output["orders"][0]["margin_pct"] == "0.3500"
+    assert output["orders"][0]["decision"] == "review"
+    assert output["orders"][0]["decision_reasons"] == ["low_delivery_probability"]
+    assert output["portfolio"]["engine_version"] == "0.3.0"
+    assert output["portfolio"]["assumptions"]["min_margin_pct"] == "0.20"
+    assert output["portfolio"]["assumptions"]["min_delivery_probability"] == "0.70"
     assert json.loads(output_path.read_text(encoding="utf-8")) == output
 
 

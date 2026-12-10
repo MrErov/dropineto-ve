@@ -157,3 +157,37 @@ def test_us006_dashboard_explains_avoidable_loss_is_not_guaranteed():
     assert "+10 puntos" in html
     assert "tope 95%" in html
     assert "no es un ahorro garantizado" in html
+
+
+@pytest.mark.parametrize(
+    ("code", "label", "css_class"),
+    [
+        ("ship", "Despachar", "ok"),
+        ("review", "Revisar", "warn"),
+        ("do_not_ship", "No despachar", "danger"),
+    ],
+)
+def test_us007_order_view_translates_engine_decision(code, label, css_class):
+    """US-007 T-8: el dashboard traduce el código del motor, no recalcula umbrales."""
+    evaluation = evaluate_scenario(
+        make_scenario(probability="0.90", revenue="90.00", cost="25.00")
+    )
+    result = evaluation.results[0].model_copy(
+        update={"decision": code, "decision_reasons": []}
+    )
+
+    view = build_order_views([result])[0]
+
+    assert view.decision == label
+    assert view.decision_class == css_class
+
+
+def test_us007_dashboard_footer_shows_policy_and_engine_version():
+    """US-007 T-9: pie con umbrales del motor y versión 0.3.0; montos intactos."""
+    html = render_one(make_scenario(probability="0.60"))
+
+    assert "motor determinista v0.3.0" in html
+    assert "20,0%" in html
+    assert "70,0%" in html
+    assert "<strong>$ 36,60</strong>" in html
+    assert "Revisar" in html

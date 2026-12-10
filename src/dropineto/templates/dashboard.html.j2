@@ -256,7 +256,7 @@
     <section class="card">
       <div class="card-head">
         <h3>Pedidos del período</h3>
-        <p>Decisión operativa según margen y probabilidad de entrega</p>
+        <p>Decisión determinista del motor según margen y probabilidad de entrega</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -298,7 +298,7 @@
         </table>
       </div>
       <p class="legend">
-        Política de demo: <strong>Despachar</strong> si margen ≥ {{ min_margin_pct|pct }} y entrega ≥ {{ min_delivery_probability|pct }};
+        Política del motor: <strong>Despachar</strong> si margen ≥ {{ min_margin_pct|pct }} y entrega ≥ {{ min_delivery_probability|pct }};
         <strong>Revisar</strong> si el margen no es negativo; <strong>No despachar</strong> si el margen neto es negativo.<br>
         * Escenario estimado con +10 puntos de probabilidad de entrega y tope 95%; <strong>no es un ahorro garantizado</strong> ni cambia la decisión actual.
       </p>

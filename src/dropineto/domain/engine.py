@@ -17,8 +17,13 @@ from dropineto.domain.models import (
     ShippingCost,
     TaxEstimate,
 )
+from dropineto.domain.policy import (
+    MIN_DELIVERY_PROBABILITY,
+    MIN_MARGIN_PCT,
+    classify_order,
+)
 
-ENGINE_VERSION = "0.2.0"
+ENGINE_VERSION = "0.3.0"
 
 _MONEY = Decimal("0.01")
 _PERCENTAGE = Decimal("0.0001")
@@ -87,6 +92,9 @@ def calculate_margin(
     avoidable_return_loss = _money(
         (improved_probability - risk.delivery_probability) * return_handling_cost
     )
+    decision, decision_reasons = classify_order(
+        net_margin, margin_pct, risk.delivery_probability
+    )
 
     return MarginResult(
         order_id=order.order_id,
@@ -101,6 +109,8 @@ def calculate_margin(
         improved_delivery_probability=_percentage(improved_probability),
         avoidable_return_loss=avoidable_return_loss,
         is_profitable=net_margin >= _ZERO,
+        decision=decision,
+        decision_reasons=decision_reasons,
         engine_version=ENGINE_VERSION,
         assumptions={
             "delivery_probability": risk.delivery_probability,
@@ -108,6 +118,8 @@ def calculate_margin(
             "return_handling_cost": return_handling_cost,
             "delivery_improvement": DELIVERY_IMPROVEMENT,
             "delivery_probability_cap": DELIVERY_PROBABILITY_CAP,
+            "min_margin_pct": MIN_MARGIN_PCT,
+            "min_delivery_probability": MIN_DELIVERY_PROBABILITY,
             "engine_version": ENGINE_VERSION,
         },
     )
@@ -134,5 +146,7 @@ def calculate_portfolio(results: Sequence[MarginResult]) -> PortfolioMargin:
             "order_count": len(results),
             "delivery_improvement": DELIVERY_IMPROVEMENT,
             "delivery_probability_cap": DELIVERY_PROBABILITY_CAP,
+            "min_margin_pct": MIN_MARGIN_PCT,
+            "min_delivery_probability": MIN_DELIVERY_PROBABILITY,
         },
     )

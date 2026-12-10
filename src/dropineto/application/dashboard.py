@@ -11,11 +11,14 @@ from pydantic import BaseModel, ConfigDict
 from dropineto.domain.engine import ENGINE_VERSION
 from dropineto.domain.fiscal import CloseDraft
 from dropineto.domain.models import MarginResult, PortfolioMargin
+from dropineto.domain.policy import MIN_DELIVERY_PROBABILITY, MIN_MARGIN_PCT
 
 _MONEY = Decimal("0.01")
-_ZERO = Decimal(0)
-_MIN_MARGIN_PCT = Decimal("0.20")
-_MIN_DELIVERY_PROBABILITY = Decimal("0.70")
+_DECISION_LABELS = {
+    "ship": ("Despachar", "ok"),
+    "review": ("Revisar", "warn"),
+    "do_not_ship": ("No despachar", "danger"),
+}
 
 
 class OrderView(BaseModel):
@@ -39,20 +42,11 @@ def _money(value: Decimal) -> Decimal:
     return value.quantize(_MONEY, rounding=ROUND_HALF_UP)
 
 
-def decide_order(result: MarginResult, delivery_probability: Decimal) -> tuple[str, str]:
-    """Política de demo, explícita y ajustable; no es una recomendación legal."""
-    if result.net_margin < _ZERO:
-        return "No despachar", "danger"
-    if result.margin_pct < _MIN_MARGIN_PCT or delivery_probability < _MIN_DELIVERY_PROBABILITY:
-        return "Revisar", "warn"
-    return "Despachar", "ok"
-
-
 def build_order_views(results: list[MarginResult]) -> list[OrderView]:
     views = []
     for result in results:
         probability = Decimal(str(result.assumptions["delivery_probability"]))
-        decision, decision_class = decide_order(result, probability)
+        decision, decision_class = _DECISION_LABELS[result.decision]
         operating_costs = _money(result.product_cost + result.dropi_fee + result.shipping_cost)
         views.append(
             OrderView(
@@ -129,11 +123,9 @@ def render_dashboard(
         generated_at=generated_at or datetime.now(),
         engine_version=ENGINE_VERSION,
         counts=counts,
-        risk_count=sum(
-            1 for order in orders if order.delivery_probability < _MIN_DELIVERY_PROBABILITY
-        ),
-        min_margin_pct=_MIN_MARGIN_PCT,
-        min_delivery_probability=_MIN_DELIVERY_PROBABILITY,
+        risk_count=counts["No despachar"] + counts["Revisar"],
+        min_margin_pct=MIN_MARGIN_PCT,
+        min_delivery_probability=MIN_DELIVERY_PROBABILITY,
     )
 
 

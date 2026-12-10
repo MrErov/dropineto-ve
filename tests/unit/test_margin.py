@@ -128,7 +128,7 @@ def test_ac4_portfolio_aggregate():
     assert portfolio.total_net_margin == Decimal("24.00")  # 35 + (-11)
     assert portfolio.margin_pct == Decimal("0.1600")  # 24/150
     assert portfolio.order_count == 2
-    assert portfolio.engine_version == "0.2.0"
+    assert portfolio.engine_version == "0.3.0"
     assert "order_count" in portfolio.assumptions
 
 
@@ -140,7 +140,7 @@ def test_ac4_empty_portfolio_returns_zeros():
     assert portfolio.total_net_margin == Decimal("0.00")
     assert portfolio.margin_pct == Decimal("0.0000")
     assert portfolio.order_count == 0
-    assert portfolio.engine_version == "0.2.0"
+    assert portfolio.engine_version == "0.3.0"
 
 
 def test_ac5_decimal_quantization_and_audit_metadata():
@@ -168,7 +168,7 @@ def test_ac5_decimal_quantization_and_audit_metadata():
         assert value.as_tuple().exponent == -2
 
     assert result.margin_pct.as_tuple().exponent == -4
-    assert result.engine_version == "0.2.0"
+    assert result.engine_version == "0.3.0"
     assert result.assumptions["delivery_probability"] == Decimal("0.60")
     assert result.assumptions["tax_source"] == "manual"
     assert result.assumptions["return_handling_cost"] == Decimal("5.00")
@@ -267,7 +267,7 @@ def test_portfolio_decimal_types_and_telemetry():
     assert isinstance(portfolio.margin_pct, Decimal)
     assert portfolio.total_revenue.as_tuple().exponent == -2
     assert portfolio.margin_pct.as_tuple().exponent == -4
-    assert portfolio.engine_version == "0.2.0"
+    assert portfolio.engine_version == "0.3.0"
     assert portfolio.assumptions["order_count"] == 1
 
 
@@ -379,8 +379,84 @@ def test_us006_ac6_quantization_version_and_assumptions():
     assert result.avoidable_return_loss == Decimal("0.01")  # 0.005 → ROUND_HALF_UP
     assert result.avoidable_return_loss.as_tuple().exponent == -2
     assert portfolio.total_avoidable_return_loss.as_tuple().exponent == -2
-    assert result.engine_version == "0.2.0"
-    assert portfolio.engine_version == "0.2.0"
+    assert result.engine_version == "0.3.0"
+    assert portfolio.engine_version == "0.3.0"
     for assumptions in (result.assumptions, portfolio.assumptions):
         assert assumptions["delivery_improvement"] == Decimal("0.10")
         assert assumptions["delivery_probability_cap"] == Decimal("0.95")
+
+
+def test_us007_ac1_negative_margin_is_do_not_ship():
+    """US-007 T-1: pedido en pérdida → do_not_ship con razón negativa."""
+    result = calculate_margin(
+        make_order(product_cost=Decimal("80.00")),
+        make_fee(dropi_fee=Decimal("10.00")),
+        make_shipping(amount=Decimal("15.00")),
+        make_returns(handling_cost=Decimal("5.00")),
+        make_risk(delivery_probability=Decimal("0.50")),
+        make_tax(amount=Decimal("8.00")),
+    )
+
+    assert result.net_margin == Decimal("-15.50")
+    assert result.decision == "do_not_ship"
+    assert result.decision_reasons == ["negative_net_margin"]
+    assert result.is_profitable is False
+
+
+def test_us007_ac2_profitable_with_low_delivery_is_review():
+    """US-007 T-2: margen sano pero entrega 0.60 → review por entrega."""
+    result = calculate_base_margin(delivery_probability=Decimal("0.60"))
+
+    assert result.net_margin == Decimal("35.00")
+    assert result.margin_pct == Decimal("0.3500")
+    assert result.decision == "review"
+    assert result.decision_reasons == ["low_delivery_probability"]
+
+
+def test_us007_ac3_profitable_with_thin_margin_is_review():
+    """US-007 T-3: margen 6.50% → review por margen."""
+    result = calculate_margin(
+        make_order(product_cost=Decimal("60.00")),
+        make_fee(),
+        make_shipping(),
+        make_returns(),
+        make_risk(delivery_probability=Decimal("0.90")),
+        make_tax(),
+    )
+
+    assert result.net_margin == Decimal("6.50")
+    assert result.margin_pct == Decimal("0.0650")
+    assert result.decision == "review"
+    assert result.decision_reasons == ["low_margin_pct"]
+
+
+def test_us007_ac4_both_risks_are_reported_in_stable_order():
+    """US-007 T-4: margen y entrega bajos → ambas razones en orden estable."""
+    result = calculate_margin(
+        make_order(product_cost=Decimal("60.00")),
+        make_fee(),
+        make_shipping(),
+        make_returns(),
+        make_risk(delivery_probability=Decimal("0.60")),
+        make_tax(),
+    )
+
+    assert result.net_margin == Decimal("5.00")
+    assert result.margin_pct == Decimal("0.0500")
+    assert result.decision == "review"
+    assert result.decision_reasons == ["low_margin_pct", "low_delivery_probability"]
+
+
+def test_us007_ac6_decision_contract_and_assumptions():
+    """US-007 T-6: campos nuevos, umbrales auditables y versión 0.3.0."""
+    result = calculate_base_margin(delivery_probability=Decimal("0.60"))
+    portfolio = calculate_portfolio([result])
+
+    assert result.decision == "review"
+    assert result.decision_reasons == ["low_delivery_probability"]
+    assert result.engine_version == "0.3.0"
+    assert portfolio.engine_version == "0.3.0"
+    assert result.assumptions["delivery_probability"] == Decimal("0.60")
+    for assumptions in (result.assumptions, portfolio.assumptions):
+        assert assumptions["min_margin_pct"] == Decimal("0.20")
+        assert assumptions["min_delivery_probability"] == Decimal("0.70")

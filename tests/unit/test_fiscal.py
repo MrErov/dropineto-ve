@@ -20,7 +20,7 @@ def make_portfolio(revenue="100.00", net="20.00") -> PortfolioMargin:
         total_avoidable_return_loss=Decimal("0.00"),
         margin_pct=Decimal("0.2000"),
         order_count=2,
-        engine_version="0.2.0",
+        engine_version="0.3.0",
         assumptions={"order_count": 2},
     )
 

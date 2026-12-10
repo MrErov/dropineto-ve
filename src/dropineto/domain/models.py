@@ -9,6 +9,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from dropineto.domain.policy import Decision, DecisionReason
+
 
 class _Model(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -61,6 +63,8 @@ class MarginResult(_Model):
     improved_delivery_probability: Decimal
     avoidable_return_loss: Decimal
     is_profitable: bool
+    decision: Decision
+    decision_reasons: list[DecisionReason]
     engine_version: str
     assumptions: dict
 
