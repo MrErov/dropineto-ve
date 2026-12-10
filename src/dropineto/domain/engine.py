@@ -18,12 +18,14 @@ from dropineto.domain.models import (
     TaxEstimate,
 )
 
-ENGINE_VERSION = "0.1.0"
+ENGINE_VERSION = "0.2.0"
 
 _MONEY = Decimal("0.01")
 _PERCENTAGE = Decimal("0.0001")
 _ONE = Decimal(1)
 _ZERO = Decimal(0)
+DELIVERY_IMPROVEMENT = Decimal("0.10")
+DELIVERY_PROBABILITY_CAP = Decimal("0.95")
 
 
 def _money(value: Decimal) -> Decimal:
@@ -74,6 +76,17 @@ def calculate_margin(
         gross_revenue - product_cost - dropi_fee - shipping_cost - expected_return_loss - taxes
     )
     margin_pct = _percentage(net_margin / gross_revenue) if gross_revenue else _percentage(_ZERO)
+    improved_probability = (
+        risk.delivery_probability
+        if risk.delivery_probability >= DELIVERY_PROBABILITY_CAP
+        else min(
+            risk.delivery_probability + DELIVERY_IMPROVEMENT,
+            DELIVERY_PROBABILITY_CAP,
+        )
+    )
+    avoidable_return_loss = _money(
+        (improved_probability - risk.delivery_probability) * return_handling_cost
+    )
 
     return MarginResult(
         order_id=order.order_id,
@@ -85,12 +98,16 @@ def calculate_margin(
         taxes=taxes,
         net_margin=net_margin,
         margin_pct=margin_pct,
+        improved_delivery_probability=_percentage(improved_probability),
+        avoidable_return_loss=avoidable_return_loss,
         is_profitable=net_margin >= _ZERO,
         engine_version=ENGINE_VERSION,
         assumptions={
             "delivery_probability": risk.delivery_probability,
             "tax_source": tax.source,
             "return_handling_cost": return_handling_cost,
+            "delivery_improvement": DELIVERY_IMPROVEMENT,
+            "delivery_probability_cap": DELIVERY_PROBABILITY_CAP,
             "engine_version": ENGINE_VERSION,
         },
     )
@@ -107,10 +124,15 @@ def calculate_portfolio(results: Sequence[MarginResult]) -> PortfolioMargin:
     return PortfolioMargin(
         total_revenue=total_revenue,
         total_net_margin=total_net_margin,
+        total_avoidable_return_loss=_money(
+            sum((result.avoidable_return_loss for result in results), _ZERO)
+        ),
         margin_pct=margin_pct,
         order_count=len(results),
         engine_version=ENGINE_VERSION,
         assumptions={
             "order_count": len(results),
+            "delivery_improvement": DELIVERY_IMPROVEMENT,
+            "delivery_probability_cap": DELIVERY_PROBABILITY_CAP,
         },
     )

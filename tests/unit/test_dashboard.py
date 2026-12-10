@@ -137,3 +137,23 @@ def test_dashboard_does_not_render_pii_values():
     assert "Ana Pérez" not in html
     assert "0414" not in html
     assert "@example.com" not in html
+
+
+def test_us006_order_view_exposes_avoidable_loss_scenario():
+    evaluation = evaluate_scenario(make_scenario(probability="0.25", handling="6.00"))
+
+    view = build_order_views(evaluation.results)[0]
+
+    assert view.improved_delivery_probability == Decimal("0.3500")
+    assert view.avoidable_return_loss == Decimal("0.60")
+    assert evaluation.portfolio.total_avoidable_return_loss == Decimal("0.60")
+
+
+def test_us006_dashboard_explains_avoidable_loss_is_not_guaranteed():
+    html = render_one(make_scenario(probability="0.25", handling="6.00"))
+
+    assert "Pérdida evitable estimada" in html
+    assert "$ 0,60" in html
+    assert "+10 puntos" in html
+    assert "tope 95%" in html
+    assert "no es un ahorro garantizado" in html

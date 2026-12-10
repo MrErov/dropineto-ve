@@ -7,7 +7,7 @@
 
 ## Lo que ya tenemos listo
 
-- [x] Motor Python con 31 tests
+- [x] Motor Python con 41 tests
 - [x] Dashboard HTML mejorado
 - [x] Video de 60 segundos con voz natural
 - [x] Cuestionario de 5 preguntas
@@ -35,19 +35,20 @@
 
 ## Mejoras técnicas opcionales
 
+- [x] Añadir escenario de pérdida evitable con tests (US-006)
 - [ ] Añadir tests de integración con fixtures del MCP
 - [ ] Mejorar el manejo de errores del motor
 - [ ] Añadir más escenarios de demo (pedidos extremos)
-- [ ] Optimizar el tamaño del video (si es necesario)
+- [x] Optimizar el tamaño del video (1,9 MB)
 
 ---
 
 ## Mejoras de presentación
 
-- [ ] Revisar el video: ¿el ritmo es bueno? ¿se entiende el valor?
-- [ ] Ajustar subtítulos si es necesario
+- [x] Revisar el video: ¿el ritmo es bueno? ¿se entiende el valor?
+- [x] Ajustar subtítulos si es necesario
 - [ ] Añadir logo de DropiNeto al inicio/final del video
-- [ ] Mejorar el cuestionario con lo aprendido
+- [x] Mejorar el cuestionario con lo aprendido
 
 ---
 

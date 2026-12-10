@@ -29,6 +29,8 @@ class OrderView(BaseModel):
     net_margin: Decimal
     margin_pct: Decimal
     delivery_probability: Decimal
+    improved_delivery_probability: Decimal
+    avoidable_return_loss: Decimal
     decision: str
     decision_class: str
 
@@ -62,6 +64,8 @@ def build_order_views(results: list[MarginResult]) -> list[OrderView]:
                 net_margin=result.net_margin,
                 margin_pct=result.margin_pct,
                 delivery_probability=probability,
+                improved_delivery_probability=result.improved_delivery_probability,
+                avoidable_return_loss=result.avoidable_return_loss,
                 decision=decision,
                 decision_class=decision_class,
             )

@@ -2,8 +2,8 @@
 
 > Documento de contexto para abrir una sesión nueva en esta carpeta y construir el MVP con **Poseidon Agent**.
 >
-> **Última actualización:** 2026-12-06
-> **Estado:** MVP implementado (motor, dashboard, CLI, 28 tests). Falta conectar el MCP, grabar el video y enviar.
+> **Última actualización:** 2026-12-10
+> **Estado:** MVP implementado (motor, dashboard, CLI, 41 tests). MCP conectado y probado; video y cuestionario listos para la entrega.
 > **Nombre del proyecto:** DropiNeto VE
 > **Repo local:** `C:\Users\hp\Desktop\Proyectos\dropineto-ve`
 > **Repo remoto:** `https://github.com/MrErov/dropineto-ve` (público).
@@ -280,7 +280,7 @@ Claude Desktop / Claude Project
 - **BuyerRisk:** `buyer_id_masked`, `delivery_probability`, `score`, `signals`, `source`, `fetched_at`.
 - **Fee:** `type` (dropi, payment, other), `amount`, `rate`, `currency`.
 - **TaxProfile:** `country`, `iva_rate`, `islr_rate`, `municipal_rate`, `withholdings`, `calendar`, `source`, `valid_from`.
-- **MarginResult:** `order_id`, `revenue`, `product_cost`, `dropi_fee`, `shipping_cost`, `expected_return_loss`, `taxes`, `net_margin`, `margin_pct`, `confidence`, `assumptions`, `evidence`.
+- **MarginResult:** `order_id`, `revenue`, `product_cost`, `dropi_fee`, `shipping_cost`, `expected_return_loss`, `taxes`, `net_margin`, `margin_pct`, `improved_delivery_probability`, `avoidable_return_loss`, `confidence`, `assumptions`, `evidence`.
 - **FiscalObligation:** `type`, `period`, `due_date`, `estimated_amount`, `status`, `source`.
 - **AuditRecord:** `id`, `action`, `inputs_hash`, `outputs_hash`, `engine_version`, `created_at`.
 
@@ -296,7 +296,9 @@ product_cost         = Σ(item.unit_cost × item.qty)
 dropi_fee            = gross_revenue × dropi_fee_rate        # o monto fijo según contrato
 shipping_cost        = quote.price
 delivery_probability = buyer_risk.delivery_probability       # 0..1
-expected_return_loss = (1 − delivery_probability) × (product_cost + shipping_cost + return_handling_cost)
+expected_return_loss = (1 − delivery_probability) × return_handling_cost
+avoidable_target     = delivery_probability if delivery_probability ≥ 0.95 else min(delivery_probability + 0.10, 0.95)
+avoidable_return_loss = (avoidable_target − delivery_probability) × return_handling_cost
 taxes_estimate       = iva_estimate + islr_estimate + municipal_estimate
 net_margin           = gross_revenue − product_cost − dropi_fee − shipping_cost − expected_return_loss − taxes_estimate
 margin_pct           = net_margin / gross_revenue
@@ -304,6 +306,8 @@ margin_pct           = net_margin / gross_revenue
 
 Notas:
 
+- `expected_return_loss` solo cuenta el costo adicional de manejar la devolución; producto y envío ya se restaron como costos ciertos (sin doble conteo).
+- `avoidable_return_loss` es un escenario separado: no se suma al margen ni cambia la decisión de despacho.
 - El IVA suele trasladarse al cliente; si el vendedor no lo discrimina, sí afecta su margen. Modelar ambos escenarios.
 - El ISLR es progresivo y depende de la renta anual; para el MVP usar una estimación configurable y marcarla como tal.
 - Los municipales varían por alcaldía; parametrizar.

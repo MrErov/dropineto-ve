@@ -6,117 +6,192 @@
   <title>DropiNeto VE · Dashboard 2026-12</title>
   <style>
     :root {
-      --bg: #f3f6fb;
+      --bg: #f8fafc;
       --card: #ffffff;
       --ink: #0f172a;
+      --ink-secondary: #334155;
       --muted: #64748b;
       --line: #e2e8f0;
-      --brand: #0f766e;
-      --brand-2: #14b8a6;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --warn: #b45309;
+      --brand: #0d9488;
+      --brand-dark: #0f766e;
+      --ok: #059669;
+      --ok-bg: #d1fae5;
+      --warn: #d97706;
       --warn-bg: #fef3c7;
-      --danger: #b91c1c;
+      --danger: #dc2626;
       --danger-bg: #fee2e2;
-      --shadow: 0 10px 30px rgba(15, 23, 42, .06);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+      --shadow: 0 4px 6px -1px rgba(0,0,0,.05), 0 2px 4px -1px rgba(0,0,0,.03);
+      --shadow-md: 0 10px 15px -3px rgba(0,0,0,.06), 0 4px 6px -2px rgba(0,0,0,.03);
+      --radius: 12px;
+      --radius-lg: 16px;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: var(--brand); color: white; }
     body {
-      margin: 0;
-      padding: 32px;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding: 40px 24px;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    /* Header */
     .top {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 18px; padding-bottom: 22px; border-bottom: 1px solid var(--line);
+      gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
     }
-    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .mark {
-      width: 50px; height: 50px; border-radius: 14px;
-      display: grid; place-items: center; color: #fff; font-weight: 800;
-      letter-spacing: -.5px; background: linear-gradient(135deg, var(--brand), var(--brand-2));
-      box-shadow: 0 8px 18px rgba(15, 118, 110, .28);
+      width: 44px; height: 44px; border-radius: var(--radius);
+      display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 18px;
+      background: var(--brand);
+      box-shadow: var(--shadow);
     }
-    .brand h1 { margin: 0; font-size: 22px; letter-spacing: -.4px; }
-    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
-    .pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
     .pill {
-      font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 999px;
-      color: var(--brand); background: #ccfbf1; border: 1px solid #99f6e4;
+      font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 100px;
+      letter-spacing: 0.02em; text-transform: uppercase;
+      color: var(--brand-dark); background: #ccfbf1;
     }
-    .pill.sim { color: #92400e; background: #fef3c7; border-color: #fde68a; }
-    .hero { padding: 24px 0 18px; }
-    .hero h2 { margin: 0; font-size: 30px; letter-spacing: -.8px; }
-    .hero p { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+    .pill.sim { color: #92400e; background: #fef3c7; }
+    /* Hero */
+    .hero { margin-bottom: 32px; }
+    .hero h2 {
+      font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .hero p { color: var(--muted); font-size: 15px; max-width: 65ch; }
+    /* KPIs */
     .kpis {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px; margin: 10px 0 22px;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 16px; margin-bottom: 32px;
     }
     .kpi {
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-      padding: 18px 18px 16px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 20px; box-shadow: var(--shadow);
+      transition: box-shadow 0.2s ease;
     }
-    .kpi::after {
-      content: ""; position: absolute; inset: 0 auto 0 0; width: 4px;
-      background: linear-gradient(180deg, var(--brand), var(--brand-2));
+    .kpi:hover { box-shadow: var(--shadow-md); }
+    .kpi-label {
+      color: var(--muted); font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;
     }
-    .kpi-label { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
-    .kpi-value { margin-top: 8px; font-size: 27px; font-weight: 800; letter-spacing: -.7px; }
-    .kpi-sub { margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .kpi-value {
+      font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub { color: var(--muted); font-size: 12px; margin-top: 6px; }
     .negative { color: var(--danger); }
     .positive { color: var(--ok); }
+    /* Cards */
     .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-      box-shadow: var(--shadow); padding: 22px; margin-bottom: 20px;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow); padding: 24px; margin-bottom: 24px;
     }
-    .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .card-head h3 { margin: 0; font-size: 17px; letter-spacing: -.3px; }
-    .card-head p { margin: 0; color: var(--muted); font-size: 12px; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; min-width: 920px; }
+    .card-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
+    }
+    .card-head h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+    .card-head p { color: var(--muted); font-size: 13px; }
+    /* Table */
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th {
-      text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .5px;
-      color: var(--muted); background: #f8fafc; padding: 11px 12px; border-bottom: 1px solid var(--line);
+      text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); background: #f8fafc;
+      padding: 12px 16px; border-bottom: 1px solid var(--line);
       white-space: nowrap;
     }
-    td { padding: 12px; border-bottom: 1px solid var(--line); font-size: 13px; white-space: nowrap; }
+    td {
+      padding: 14px 16px; border-bottom: 1px solid var(--line);
+      white-space: nowrap; vertical-align: middle;
+    }
     tr:last-child td { border-bottom: 0; }
+    tbody tr { transition: background 0.15s ease; }
+    tbody tr:hover { background: #f8fafc; }
     tbody tr:nth-child(even) { background: #fbfdff; }
-    .order-id { font-weight: 700; color: var(--brand); }
-    .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 999px; }
+    tbody tr:nth-child(even):hover { background: #f1f5f9; }
+    .order-id { font-weight: 600; color: var(--brand-dark); font-size: 13px; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 100px;
+      letter-spacing: 0.02em;
+    }
+    .badge::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%;
+    }
     .badge.ok { color: var(--ok); background: var(--ok-bg); }
+    .badge.ok::before { background: var(--ok); }
     .badge.warn { color: var(--warn); background: var(--warn-bg); }
+    .badge.warn::before { background: var(--warn); }
     .badge.danger { color: var(--danger); background: var(--danger-bg); }
-    .legend { color: var(--muted); font-size: 12px; margin-top: 10px; }
-    .fiscal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .fiscal-card { border: 1px solid var(--line); border-radius: 14px; padding: 15px; background: #fbfdff; }
-    .fiscal-kind { color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; }
-    .fiscal-amount { font-size: 22px; font-weight: 800; margin-top: 6px; letter-spacing: -.5px; }
-    .fiscal-meta { color: var(--ink); font-size: 12px; margin-top: 5px; font-weight: 600; }
-    .fiscal-source { color: var(--muted); font-size: 11px; margin-top: 6px; line-height: 1.35; }
+    .badge.danger::before { background: var(--danger); }
+    .legend { color: var(--muted); font-size: 12px; margin-top: 12px; line-height: 1.5; }
+    /* Fiscal */
+    .fiscal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .fiscal-card {
+      border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px; background: #fbfdff;
+    }
+    .fiscal-kind {
+      color: var(--muted); font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;
+    }
+    .fiscal-amount {
+      font-size: 24px; font-weight: 700; letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .fiscal-meta { color: var(--ink-secondary); font-size: 12px; margin-top: 4px; font-weight: 500; }
+    .fiscal-source { color: var(--muted); font-size: 11px; margin-top: 6px; line-height: 1.4; }
     .fiscal-total {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      margin-top: 14px; padding: 16px 18px; border-radius: 14px;
-      background: linear-gradient(135deg, #ecfdf5, #f0fdfa); border: 1px solid #99f6e4;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 16px; padding: 16px 20px; border-radius: var(--radius);
+      background: #f0fdfa; border: 1px solid #99f6e4;
     }
-    .fiscal-total strong { font-size: 20px; letter-spacing: -.4px; }
-    .note { color: var(--muted); font-size: 11.5px; line-height: 1.45; margin-top: 12px; }
-    .assumptions { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .fiscal-total strong { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .note { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 16px; }
+    .assumptions { margin: 12px 0 0; padding-left: 20px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .assumptions li { margin-bottom: 4px; }
+    /* Footer */
     .footer {
-      display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
-      border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: 11.5px;
+      display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      border-top: 1px solid var(--line); padding-top: 20px; margin-top: 32px;
+      color: var(--muted); font-size: 12px;
     }
-    .footer strong { color: var(--ink); }
-    @media (max-width: 860px) {
-      body { padding: 18px; }
-      .kpis, .fiscal-grid { grid-template-columns: 1fr 1fr; }
+    .footer strong { color: var(--ink-secondary); font-weight: 600; }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    /* Focus */
+    :focus-visible {
+      outline: 2px solid var(--brand); outline-offset: 2px;
+    }
+    /* Responsive */
+    @media (max-width: 900px) {
+      body { padding: 24px 16px; }
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .fiscal-grid { grid-template-columns: 1fr; }
       .hero h2 { font-size: 24px; }
+      .kpi-value { font-size: 24px; }
+    }
+    @media (max-width: 600px) {
+      .kpis { grid-template-columns: 1fr; }
+      .top { flex-direction: column; align-items: flex-start; }
+      .pills { justify-content: flex-start; }
     }
     @media print {
       body { background: #fff; padding: 0; }
@@ -155,20 +230,25 @@
       <div class="kpi">
         <div class="kpi-label">Margen neto</div>
         <div class="kpi-value positive">
-          $ 71,00
+          $ 124,70
         </div>
         <div class="kpi-sub">Después de riesgo e impuestos</div>
       </div>
       <div class="kpi">
+        <div class="kpi-label">Pérdida evitable estimada</div>
+        <div class="kpi-value positive">$ 2,45</div>
+        <div class="kpi-sub">Escenario +10 puntos de entrega · tope 95%</div>
+      </div>
+      <div class="kpi">
         <div class="kpi-label">Margen ponderado</div>
         <div class="kpi-value positive">
-          16,9%
+          29,7%
         </div>
         <div class="kpi-sub">Sobre ventas del período</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Pedidos en riesgo</div>
-        <div class="kpi-value negative">1</div>
+        <div class="kpi-value negative">2</div>
         <div class="kpi-sub">1 en pérdida · 1 por revisar</div>
       </div>
     </section>
@@ -186,6 +266,7 @@
               <th class="num">Ingreso</th>
               <th class="num">Costos</th>
               <th class="num">Pérdida dev.</th>
+              <th class="num">Evitable*</th>
               <th class="num">Impuestos</th>
               <th class="num">Margen neto</th>
               <th class="num">Margen</th>
@@ -197,15 +278,19 @@
             
             <tr>
               <td class="order-id">PED-1042</td>
-              <td class="num">$ 120,00</td>
-              <td class="num">$ 77,00</td>
-              <td class="num">$ 53,25</td>
+              <td class="num">$ 60,00</td>
+              <td class="num">$ 53,00</td>
+              <td class="num">$ 5,60</td>
+              <td class="num positive">
+                $ 0,80<br>
+                <small>entrega → 40,0%</small>
+              </td>
               <td class="num">$ 4,00</td>
               <td class="num negative">
-                <strong>$ -14,25</strong>
+                <strong>$ -2,60</strong>
               </td>
-              <td class="num">-11,9%</td>
-              <td class="num">25,0%</td>
+              <td class="num">-4,3%</td>
+              <td class="num">30,0%</td>
               <td><span class="badge danger">No despachar</span></td>
             </tr>
             
@@ -213,27 +298,35 @@
               <td class="order-id">PED-1043</td>
               <td class="num">$ 90,00</td>
               <td class="num">$ 49,00</td>
-              <td class="num">$ 4,50</td>
+              <td class="num">$ 0,50</td>
+              <td class="num positive">
+                $ 0,25<br>
+                <small>entrega → 95,0%</small>
+              </td>
               <td class="num">$ 3,00</td>
               <td class="num positive">
-                <strong>$ 33,50</strong>
+                <strong>$ 37,50</strong>
               </td>
-              <td class="num">37,2%</td>
+              <td class="num">41,7%</td>
               <td class="num">90,0%</td>
               <td><span class="badge ok">Despachar</span></td>
             </tr>
             
             <tr>
               <td class="order-id">PED-1044</td>
-              <td class="num">$ 60,00</td>
-              <td class="num">$ 38,00</td>
-              <td class="num">$ 10,80</td>
-              <td class="num">$ 2,00</td>
+              <td class="num">$ 120,00</td>
+              <td class="num">$ 77,00</td>
+              <td class="num">$ 3,00</td>
               <td class="num positive">
-                <strong>$ 9,20</strong>
+                $ 0,60<br>
+                <small>entrega → 60,0%</small>
               </td>
-              <td class="num">15,3%</td>
-              <td class="num">70,0%</td>
+              <td class="num">$ 4,00</td>
+              <td class="num positive">
+                <strong>$ 36,00</strong>
+              </td>
+              <td class="num">30,0%</td>
+              <td class="num">50,0%</td>
               <td><span class="badge warn">Revisar</span></td>
             </tr>
             
@@ -241,12 +334,16 @@
               <td class="order-id">PED-1045</td>
               <td class="num">$ 150,00</td>
               <td class="num">$ 90,00</td>
-              <td class="num">$ 12,45</td>
+              <td class="num">$ 1,20</td>
+              <td class="num positive">
+                $ 0,80<br>
+                <small>entrega → 95,0%</small>
+              </td>
               <td class="num">$ 5,00</td>
               <td class="num positive">
-                <strong>$ 42,55</strong>
+                <strong>$ 53,80</strong>
               </td>
-              <td class="num">28,4%</td>
+              <td class="num">35,9%</td>
               <td class="num">85,0%</td>
               <td><span class="badge ok">Despachar</span></td>
             </tr>
@@ -256,7 +353,8 @@
       </div>
       <p class="legend">
         Política de demo: <strong>Despachar</strong> si margen ≥ 20,0% y entrega ≥ 70,0%;
-        <strong>Revisar</strong> si el margen no es negativo; <strong>No despachar</strong> si el margen neto es negativo.
+        <strong>Revisar</strong> si el margen no es negativo; <strong>No despachar</strong> si el margen neto es negativo.<br>
+        * Escenario estimado con +10 puntos de probabilidad de entrega y tope 95%; <strong>no es un ahorro garantizado</strong> ni cambia la decisión actual.
       </p>
     </section>
 
@@ -283,7 +381,7 @@
         
         <div class="fiscal-card">
           <div class="fiscal-kind">ISLR</div>
-          <div class="fiscal-amount">$ 24,14</div>
+          <div class="fiscal-amount">$ 42,40</div>
           <div class="fiscal-meta">Vence 31/03/2027</div>
           <div class="fiscal-source">Declaración anual referencial; confirmar con contador.</div>
         </div>
@@ -291,7 +389,7 @@
       </div>
       <div class="fiscal-total">
         <span>Total de obligaciones estimadas</span>
-        <strong>$ 84,17</strong>
+        <strong>$ 102,43</strong>
       </div>
       
       <p class="note">Borrador referencial para revisión contable. No es una declaración, no sustituye al SENIAT ni a la alcaldía, y las tasas deben confirmarse con un contador antes de presentar.</p>
@@ -314,7 +412,7 @@
 
     <footer class="footer">
       <div>
-        <strong>DropiNeto VE</strong> · motor determinista v0.1.0 · generado 06/12/2026 12:21
+        <strong>DropiNeto VE</strong> · motor determinista v0.2.0 · generado 10/12/2026 04:57
       </div>
       <div>
         Sin nombres, teléfonos, direcciones ni credenciales. <strong>No crea pedidos ni mueve dinero.</strong>

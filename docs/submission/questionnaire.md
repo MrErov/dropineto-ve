@@ -1,31 +1,46 @@
-# Cuestionario de entrega — borrador
+# Cuestionario de entrega — DropiNeto VE
 
 > 5 preguntas, una por criterio. Máximo 800 caracteres por respuesta.
-> Ajustar al texto exacto de la plataforma antes de enviar.
+> Copiar el texto exacto de cada sección en la plataforma de Dropi.
 
 ## 1. Impacto en pedidos realmente entregados (35%)
 
-DropiNeto detecta pedidos que parecen rentables pero pierden dinero al descontar comisión, envío, devolución esperada e impuestos. Al cruzar la huella del comprador con el margen neto, el vendedor prioriza pedidos con alta probabilidad de entrega y margen positivo, y deja de subsidiar devoluciones. En la demo, un pedido con 25% de probabilidad de entrega pasa de margen bruto positivo a pérdida neta; la recomendación es no despacharlo. Eso mejora la efectividad de las órdenes realmente entregadas.
+DropiNeto detecta pedidos que parecen rentables pero pierden dinero al descontar comisión, envío, devolución esperada e impuestos. En la demo, PED-1042 factura $60 y su margen neto es -$2,60: sin el análisis, el vendedor lo despacha y subsidia la pérdida. Además estima la pérdida evitable si la entrega mejora 10 puntos (escenario con tope 95%, no un ahorro garantizado), para priorizar confirmaciones. Así enfoca la operación en pedidos que sí se entregan y deja de subsidiar devoluciones.
+
+**Qué funciona:** motor de margen neto, clasificación despachar/revisar/no despachar, dashboard con desglose por pedido.
+**Qué es simulado:** los datos de pedidos y la huella del comprador (la cuenta de Dropi no tiene historial).
 
 ## 2. Problema operativo real (20%)
 
-El dropshipper venezolano calcula márgenes en Excel y WhatsApp, sin incluir devoluciones ni obligaciones fiscales. Ve facturación, no utilidad. DropiNeto le da una respuesta auditable en lenguaje natural y un borrador de cierre para su contador, sin otro panel. El motor determinista valida cada número para que la respuesta no sea una alucinación.
+El dropshipper venezolano calcula márgenes en Excel y WhatsApp, sin incluir devoluciones ni obligaciones fiscales. No sabe cuánto le queda realmente después de comisión, envío, pérdida esperada por devolución e impuestos. DropiNeto le da una respuesta auditable en lenguaje natural y un borrador de cierre para su contador, sin otro panel que aprender. Se usa desde Claude Desktop, donde el vendedor ya trabaja.
+
+**Qué funciona:** cálculo determinista con Decimal, desglose por pedido, dashboard HTML, CLI.
+**Qué es simulado:** los pedidos y la huella del comprador; la conexión con el MCP es real y está probada (devuelve 21 estados y 30 categorías).
 
 ## 3. Innovación y creatividad (20%)
 
-Combina el MCP oficial de Dropi con un motor determinista de margen y reglas fiscales venezolanas. Claude conversa y consulta; el motor valida y genera el dashboard. Esa separación evita alucinaciones financieras y hace la respuesta reproducible. El foco no es la complejidad técnica: es convertir una pregunta diaria en una decisión de despacho con impacto en entregas.
+Combina el MCP de Dropi con un motor determinista de margen y reglas fiscales venezolanas. Claude conversa y explica; el motor Python valida cada número con Decimal y 41 pruebas. Esa separación evita alucinaciones financieras y hace la respuesta reproducible. La huella del comprador entra en la decisión de despacho y en la pérdida esperada, no solo como un dato más. El dashboard muestra el pedido trampa y un escenario de pérdida evitable claramente separado del margen actual.
+
+**Qué funciona:** motor determinista, suite de pruebas, dashboard con semáforo de despacho.
+**Qué es simulado:** la huella del comprador (dataset de demo).
 
 ## 4. Uso efectivo de la IA y el MCP (15%)
 
-Claude consulta pedidos, envíos, catálogo y huella del comprador a través del MCP oficial. Luego cruza esos datos con comisión, riesgo e impuestos usando el motor Python. La demo muestra el tool calling, el desglose y la decisión, no solo un chat. Todo es read-only: no crea órdenes, no mueve dinero y no accede a la wallet.
+Claude consulta pedidos, envíos, catálogo y huella del comprador a través del MCP oficial de Dropi. El motor Python cruza esos datos con comisiones, riesgo e impuestos. La demo muestra el tool calling real del MCP (list_orders, list_statuses, list_categories, list_products) y el desglose del margen, no solo un chat. El MCP está conectado y probado: devuelve 21 estados de órdenes y 30 categorías de productos.
+
+**Qué funciona:** MCP conectado, herramientas verificadas, motor determinista.
+**Qué es simulado:** los datos de pedidos (cuenta sin historial).
 
 ## 5. Viabilidad, claridad y demostración (10%)
 
-MVP read-only, sin escritura ni pagos. Repo con instrucciones de Claude, motor Python con 28 tests, cierre fiscal configurable, dashboard HTML y video de 60 s. La demo usa datos simulados declarados para proteger PII; el flujo real consulta el MCP oficial de Dropi. Se puede replicar conectando el MCP en Claude y ejecutando el motor. Limitación: las tasas fiscales son estimaciones configurables y requieren revisión del contador.
+MVP read-only, sin escritura ni pagos. Repo con 41 pruebas en verde, instrucciones de Claude, plantilla de dashboard y video de 60 s. El motor Python es reproducible con `uv run`. El dashboard HTML funciona offline, sin assets externos. El código es auditable: cada cifra tiene fuente, versión de motor y supuestos visibles.
+
+**Qué funciona:** motor, tests, dashboard, CLI, documentación.
+**Qué es simulado:** datos de pedidos y huella del comprador.
+
+**Declaración de simulación:** La demo usa un dataset simulado porque la cuenta de Dropi no tiene historial de órdenes. El MCP está conectado y probado (devuelve estados y categorías reales). Cuando la cuenta tenga actividad, el flujo es idéntico con datos reales.
 
 ## Declaración de simulación
-
-> Completar antes de enviar:
 
 - [ ] La demo usa datos reales de una cuenta Dropi VE.
 - [x] La demo usa datos simulados y se declara en el video y aquí.
@@ -38,6 +53,6 @@ MVP read-only, sin escritura ni pagos. Repo con instrucciones de Claude, motor P
 - [ ] Cada respuesta ≤ 800 caracteres.
 - [ ] Sin PII.
 - [ ] Sin afirmar que la solución declara impuestos oficialmente.
-- [ ] Tipo de solución: Artifact / flujo / código / prompt.
+- [x] Tipo de solución: Python u otro código.
 - [ ] Enlace público o archivos adjuntos.
 - [ ] Video ≤ 60 s, MP4/MOV, ≤ 200 MB.

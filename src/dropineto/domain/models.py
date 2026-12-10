@@ -58,6 +58,8 @@ class MarginResult(_Model):
     taxes: Decimal
     net_margin: Decimal
     margin_pct: Decimal
+    improved_delivery_probability: Decimal
+    avoidable_return_loss: Decimal
     is_profitable: bool
     engine_version: str
     assumptions: dict
@@ -66,6 +68,7 @@ class MarginResult(_Model):
 class PortfolioMargin(_Model):
     total_revenue: Decimal
     total_net_margin: Decimal
+    total_avoidable_return_loss: Decimal
     margin_pct: Decimal
     order_count: int = Field(ge=0)
     engine_version: str

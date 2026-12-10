@@ -8,7 +8,25 @@ DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que ve
 
 ## Estado
 
-**MVP funcional.** El motor de margen neto (US-001), el cierre fiscal referencial y el dashboard HTML ya están implementados, con **31 tests en verde**. El MCP de Dropi está conectado y probado (21 estados, 30 categorías). La demo usa dataset simulado porque la cuenta no tiene historial de órdenes. Repo público: [MrErov/dropineto-ve](https://github.com/MrErov/dropineto-ve). El repositorio se bootstrapea con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control). Diseño del dashboard mejorado con [Impeccable](https://github.com/pbakaus/impeccable).
+**MVP funcional.** El motor de margen neto (US-001) y la pérdida esperada evitable (US-006), el cierre fiscal referencial y el dashboard HTML ya están implementados, con **41 tests en verde**. El MCP de Dropi está conectado y probado (21 estados, 30 categorías). La demo usa dataset simulado porque la cuenta no tiene historial de órdenes. Repo público: [MrErov/dropineto-ve](https://github.com/MrErov/dropineto-ve). El repositorio se bootstrapea con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control). Diseño del dashboard mejorado con [Impeccable](https://github.com/pbakaus/impeccable).
+
+### Qué es real y qué es simulado
+
+| Elemento | Estado |
+|----------|--------|
+| Conexión con el MCP oficial de Dropi | ✅ Real y probada (21 estados, 30 categorías; la cuenta no tiene pedidos) |
+| Motor de margen y pérdida evitable | ✅ Real, determinista, con 41 pruebas |
+| Dashboard HTML y cierre fiscal | ✅ Real, offline y con parámetros configurables |
+| Pedidos de la demo | ⚠️ Simulados y declarados en pantalla |
+| Huella del comprador | ⚠️ Simulada (la cuenta no tiene historial) |
+| Escenario de pérdida evitable | ⚠️ Estimación con +10 puntos y tope 95%; no es un ahorro garantizado |
+
+### Por qué no es otro panel de stock
+
+- No muestra inventario ni ventas: responde **cuánto te queda neto** después de comisión, envío, devolución esperada e impuestos.
+- No deja el número en manos de la IA: Claude explica; el motor determinista calcula con `Decimal`, versión y supuestos visibles.
+- No promete milagros: el escenario de pérdida evitable está separado del margen actual y marcado como estimación.
+- Funciona desde Claude, donde el vendedor ya trabaja, y genera un HTML sin CDN ni JavaScript.
 
 ### Entregables
 
@@ -19,8 +37,11 @@ DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que ve
 | Guía grabación | `docs/grabar-video.md` | ✅ |
 | Cuestionario | `docs/cuestionario.md` | ✅ |
 | Pruebas MCP | `docs/mcp-test-results.md` | ✅ |
-| Motor Python | `src/dropineto/` | ✅ 31 tests |
+| Motor Python | `src/dropineto/` | ✅ 41 tests |
 | Dataset demo | `examples/demo-orders.json` | ✅ 4 pedidos |
+| Video final | `artifacts/dropineto-demo-60s-final.mp4` | ✅ 53 s |
+
+> Los archivos de `artifacts/` (video, dashboard generado y previews) no se versionan para mantener el repo liviano; se adjuntan en la entrega. El video de respaldo con voz ElevenLabs está en `artifacts/dropineto-demo-60s-elevenlabs.mp4`.
 
 ## Hackatón
 
@@ -65,17 +86,19 @@ Claude Desktop / Claude Project
 - **El motor Python** calcula y valida margen, riesgo e impuestos; genera el HTML.
 - **Poseidon** es el workflow interno de ingeniería, no la interfaz.
 
-## Motor de margen (US-001)
+## Motor de margen (US-001 + US-006)
 
 ```powershell
 uv sync --all-groups
 uv run pytest -q
 ```
 
-- Spec auditada: [specs/US-001.spec.md](specs/US-001.spec.md) (0 hallazgos bloqueantes).
-- Auditoría: [specs/US-001.audit.1.md](specs/US-001.audit.1.md).
+- Specs auditadas: [US-001](specs/US-001.spec.md) y [US-006](specs/US-006.spec.md), sin hallazgos bloqueantes.
+- Auditorías: [US-001](specs/US-001.audit.4.md) y [US-006](specs/US-006.audit.1.md).
 - Implementación: `src/dropineto/domain/`.
 - Regla: `Decimal` + `ROUND_HALF_UP`, sin FX implícito, sin I/O.
+- Pérdida esperada: `(1 − p_entrega) × costo_manejo_devolución`.
+- Pérdida evitable (escenario): `(objetivo − p_entrega) × costo_manejo`, con `objetivo = min(p + 0.10, 0.95)`. No altera el margen ni la decisión; es una estimación, no un ahorro garantizado.
 
 ## Dashboard y demo
 
@@ -90,7 +113,7 @@ uv run dropineto margin --input examples/demo-orders.json
 uv run dropineto dashboard --input examples/demo-orders.json --fiscal config/fiscal-ve-2026.json --output artifacts/dashboard.html
 ```
 
-El dashboard es un HTML autocontenido, sin CDN ni JavaScript, con PII enmascarada (el contrato de entrada rechaza campos de comprador), margen por pedido, decisión de despacho y borrador fiscal. El runbook del demo con Claude + MCP está en [docs/demo/demo-runbook.md](docs/demo/demo-runbook.md).
+El dashboard es un HTML autocontenido, sin CDN ni JavaScript, con PII enmascarada (el contrato de entrada rechaza campos de comprador), margen por pedido, decisión de despacho, escenario de pérdida evitable separado y borrador fiscal. El runbook del demo con Claude + MCP está en [docs/demo/demo-runbook.md](docs/demo/demo-runbook.md).
 
 [![Vista del dashboard](docs/demo/dashboard-preview.png)](docs/demo/dashboard-demo.html)
 

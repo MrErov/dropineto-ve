@@ -7,19 +7,23 @@ Estos son los valores que devuelve el motor para `examples/demo-orders.json`. Se
 | Concepto | Valor |
 | --- | --- |
 | Ventas | USD 420,00 |
-| Margen neto | USD 71,00 |
-| Margen ponderado | 16,9% |
+| Margen neto | USD 124,70 |
+| Pérdida evitable estimada | USD 2,45 |
+| Margen ponderado | 29,7% |
 | Pedidos | 4 |
-| En riesgo | 1 |
+| En riesgo | 2 (1 en pérdida, 1 por revisar) |
+| Motor | 0.2.0 |
 
 ## Pedidos
 
-| Pedido | Ingreso | Costos | Pérdida dev. | Impuestos | Margen neto | Margen | Entrega | Decisión |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| PED-1042 | 120,00 | 77,00 | 53,25 | 4,00 | **-14,25** | -11,9% | 25% | **No despachar** |
-| PED-1043 | 90,00 | 49,00 | 4,50 | 3,00 | **33,50** | 37,2% | 90% | **Despachar** |
-| PED-1044 | 60,00 | 38,00 | 10,80 | 2,00 | **9,20** | 15,3% | 70% | **Revisar** |
-| PED-1045 | 150,00 | 90,00 | 12,45 | 5,00 | **42,55** | 28,4% | 85% | **Despachar** |
+| Pedido | Ingreso | Costos | Pérdida dev. | Impuestos | Margen neto | Margen | Entrega | Evitable* | Decisión |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| PED-1042 | 60,00 | 53,00 | 5,60 | 4,00 | **-2,60** | -4,3% | 30% | 0,80 | **No despachar** |
+| PED-1043 | 90,00 | 49,00 | 0,50 | 3,00 | **37,50** | 41,7% | 90% | 0,25 | **Despachar** |
+| PED-1044 | 120,00 | 77,00 | 3,00 | 4,00 | **36,00** | 30,0% | 50% | 0,60 | **Revisar** |
+| PED-1045 | 150,00 | 90,00 | 1,20 | 5,00 | **53,80** | 35,9% | 85% | 0,80 | **Despachar** |
+
+\* Escenario con +10 puntos de probabilidad de entrega y tope 95%. No es un ahorro garantizado ni cambia la decisión actual.
 
 ## Cierre fiscal (borrador)
 
@@ -27,12 +31,12 @@ Estos son los valores que devuelve el motor para `examples/demo-orders.json`. Se
 | --- | ---: | --- |
 | IVA 16% incluido | USD 57,93 | 15/01/2027 |
 | Municipal 0,5% | USD 2,10 | 10/01/2027 |
-| ISLR 34% sobre margen | USD 24,14 | 31/03/2027 |
-| **Total** | **USD 84,17** | — |
+| ISLR 34% sobre margen | USD 42,40 | 31/03/2027 |
+| **Total** | **USD 102,43** | — |
 
 ## Frase que debe decir Claude
 
-> “PED-1042 parece rentable por ingresos, pero con 25% de probabilidad de entrega la pérdida esperada por devolución es USD 53,25 y el margen neto queda en USD -14,25. No conviene despacharlo. PED-1044 tiene margen positivo pero fino: revísalo. PED-1043 y PED-1045 cumplen margen y entrega: despáchalos.”
+> “PED-1042 parece rentable por ingresos, pero con 30% de probabilidad de entrega la pérdida esperada por devolución es USD 5,60 y el margen neto queda en USD -2,60. No conviene despacharlo. PED-1044 tiene margen positivo pero entrega media: revísalo. PED-1043 y PED-1045 cumplen margen y entrega: despáchalos. El escenario de pérdida evitable es una estimación, no un ahorro garantizado.”
 
 ## Verificación
 

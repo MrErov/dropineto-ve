@@ -90,12 +90,12 @@ Si no quieres narrar:
 
 ## Checklist post-grabación
 
-- [ ] Duración: 55–58 segundos
-- [ ] Audio claro
-- [ ] Dashboard legible
-- [ ] Sin PII de compradores
-- [ ] Formato MP4/MOV
-- [ ] Máximo 200 MB
+- [x] Duración: 53 segundos (máximo 60)
+- [x] Audio claro (voz TTS `es-VE-SebastianNeural`)
+- [x] Dashboard legible
+- [x] Sin PII de compradores
+- [x] Formato MP4 (H.264 + AAC)
+- [x] 1,9 MB (máximo 200 MB)
 
 ---
 
@@ -109,10 +109,19 @@ Al inicio o al final, debe aparecer:
 ## Nombre del archivo
 
 ```
-dropineto-ve-demo-60s.mp4
+artifacts/dropineto-demo-60s-final.mp4
 ```
 
-Ubicación sugerida:
+### Render reproducible
+
+```powershell
+# Voz: Microsoft Edge TTS (es-VE-SebastianNeural) sobre docs/video-script.md
+# el MP3 y el SRT quedan en artifacts/
+ffmpeg -loop 1 -i artifacts/dashboard-video-bg.png `
+  -i artifacts/dropineto-voiceover.mp3 `
+  -vf "subtitles=artifacts/subtitulos.srt:force_style='FontName=Arial,FontSize=11,PrimaryColour=&HFFFFFF,OutlineColour=&H000000,Outline=1,Shadow=1,MarginV=36,Bold=1'" `
+  -c:v libx264 -t 60 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest `
+  -y artifacts/dropineto-demo-60s-final.mp4
 ```
-C:\Users\hp\Desktop\Proyectos\dropineto-ve\artifacts\dropineto-ve-demo-60s.mp4
-```
+
+El respaldo con la voz anterior de ElevenLabs está en `artifacts/dropineto-demo-60s-elevenlabs.mp4`.

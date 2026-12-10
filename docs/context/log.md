@@ -1,5 +1,13 @@
 # Context Log
 
+## 2026-12-10
+
+- Se añadió US-006: pérdida esperada evitable como escenario separado (+10 puntos, tope 95%), sin alterar el margen ni la decisión.
+- Spec US-006 auditada sin bloqueantes (`specs/US-006.audit.1.md`); motor actualizado a `0.2.0` y suite en **41 tests**.
+- Dashboard con KPI de pérdida evitable, columna por pedido y advertencia de que no es un ahorro garantizado.
+- Cuestionario y README alineados con la rúbrica: impacto en pedidos, reproducibilidad y separación real/simulado.
+- Video re-renderizado (53 s, 1080p) con voz `es-VE-SebastianNeural`, subtítulos y dashboard actualizado. Respaldo con voz ElevenLabs en `artifacts/dropineto-demo-60s-elevenlabs.mp4`.
+
 ## 2026-12-04
 
 - Se extrajo la transcripción completa del live de lanzamiento (1.299 segmentos).

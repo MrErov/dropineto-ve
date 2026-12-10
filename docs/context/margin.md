@@ -15,6 +15,7 @@
 | **Probabilidad de entrega (delivery_probability)** | Valor 0..1 provisto por la huella del comprador (MCP Dropi). 1 = entrega segura; 0 = devolución segura. |
 | **Costo de manejo de devolución (return_handling_cost)** | Costo fijo estimado por procesar una devolución (recepción, inspección, reembolso, restock o pérdida). Es el costo ADICIONAL cuando falla la entrega. |
 | **Pérdida esperada por devolución (expected_return_loss)** | `(1 - delivery_probability) × return_handling_cost`. Solo el costo adicional de manejar la devolución; los costos de producto y envío ya se restaron como costos ciertos. |
+| **Pérdida evitable estimada (avoidable_return_loss)** | `(target - delivery_probability) × return_handling_cost`, donde `target = min(p + 0.10, 0.95)`. Es un escenario, no un ahorro garantizado; no altera el margen ni la decisión. |
 | **Impuestos estimados (taxes_estimate)** | Suma de IVA, ISLR y retenciones municipales según perfil fiscal del vendedor. |
 | **Margen neto (net_margin)** | `gross_revenue - product_cost - dropi_fee - shipping_cost - expected_return_loss - taxes_estimate`. |
 | **Margen porcentual (margin_pct)** | `net_margin / gross_revenue`. Cuantizado a 0.0001. |
@@ -29,8 +30,9 @@
 3. **Probabilidad acotada**: `delivery_probability ∈ [0, 1]`. Fuera de rango → `pydantic.ValidationError`.
 4. **Comisión Dropi**: monto ya calculado (`dropi_fee: Decimal`). El motor no calcula porcentajes.
 5. **Impuestos**: estimaciones parametrizadas. El motor recibe `TaxEstimate { amount, source }`.
-6. **Supuestos visibles**: todo resultado lleva `assumptions` con `delivery_probability`, `tax_source`, `return_handling_cost`.
+6. **Supuestos visibles**: todo resultado lleva `assumptions` con `delivery_probability`, `tax_source`, `return_handling_cost`, `delivery_improvement`, `delivery_probability_cap` y `engine_version`.
 7. **Versión del motor**: `engine_version` (semver string) en cada `MarginResult` y `PortfolioMargin`.
+8. **Pérdida evitable separada**: se calcula como escenario con mejora fija de 10 puntos y tope 0.95; nunca se suma al margen neto ni cambia la clasificación de despacho.
 
 ---
 
@@ -90,6 +92,8 @@ class MarginResult(BaseModel):
     taxes: Decimal
     net_margin: Decimal
     margin_pct: Decimal = Field(decimal_places=4)
+    improved_delivery_probability: Decimal = Field(decimal_places=4)
+    avoidable_return_loss: Decimal = Field(decimal_places=2)
     is_profitable: bool
     engine_version: str
     assumptions: dict
@@ -97,6 +101,7 @@ class MarginResult(BaseModel):
 class PortfolioMargin(BaseModel):
     total_revenue: Decimal
     total_net_margin: Decimal
+    total_avoidable_return_loss: Decimal = Field(decimal_places=2)
     margin_pct: Decimal = Field(decimal_places=4)
     order_count: int
     engine_version: str

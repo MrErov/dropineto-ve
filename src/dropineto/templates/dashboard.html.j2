@@ -70,7 +70,7 @@
     .hero p { color: var(--muted); font-size: 15px; max-width: 65ch; }
     /* KPIs */
     .kpis {
-      display: grid; grid-template-columns: repeat(4, 1fr);
+      display: grid; grid-template-columns: repeat(5, 1fr);
       gap: 16px; margin-bottom: 32px;
     }
     .kpi {
@@ -235,6 +235,11 @@
         <div class="kpi-sub">Después de riesgo e impuestos</div>
       </div>
       <div class="kpi">
+        <div class="kpi-label">Pérdida evitable estimada</div>
+        <div class="kpi-value positive">$ {{ portfolio.total_avoidable_return_loss|money }}</div>
+        <div class="kpi-sub">Escenario +10 puntos de entrega · tope 95%</div>
+      </div>
+      <div class="kpi">
         <div class="kpi-label">Margen ponderado</div>
         <div class="kpi-value {% if portfolio.margin_pct < 0 %}negative{% else %}positive{% endif %}">
           {{ portfolio.margin_pct|pct }}
@@ -261,6 +266,7 @@
               <th class="num">Ingreso</th>
               <th class="num">Costos</th>
               <th class="num">Pérdida dev.</th>
+              <th class="num">Evitable*</th>
               <th class="num">Impuestos</th>
               <th class="num">Margen neto</th>
               <th class="num">Margen</th>
@@ -275,6 +281,10 @@
               <td class="num">$ {{ order.gross_revenue|money }}</td>
               <td class="num">$ {{ order.operating_costs|money }}</td>
               <td class="num">$ {{ order.expected_return_loss|money }}</td>
+              <td class="num positive">
+                $ {{ order.avoidable_return_loss|money }}<br>
+                <small>entrega → {{ order.improved_delivery_probability|pct }}</small>
+              </td>
               <td class="num">$ {{ order.taxes|money }}</td>
               <td class="num {% if order.net_margin < 0 %}negative{% else %}positive{% endif %}">
                 <strong>$ {{ order.net_margin|money }}</strong>
@@ -289,7 +299,8 @@
       </div>
       <p class="legend">
         Política de demo: <strong>Despachar</strong> si margen ≥ {{ min_margin_pct|pct }} y entrega ≥ {{ min_delivery_probability|pct }};
-        <strong>Revisar</strong> si el margen no es negativo; <strong>No despachar</strong> si el margen neto es negativo.
+        <strong>Revisar</strong> si el margen no es negativo; <strong>No despachar</strong> si el margen neto es negativo.<br>
+        * Escenario estimado con +10 puntos de probabilidad de entrega y tope 95%; <strong>no es un ahorro garantizado</strong> ni cambia la decisión actual.
       </p>
     </section>
 

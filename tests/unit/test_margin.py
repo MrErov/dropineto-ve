@@ -128,7 +128,7 @@ def test_ac4_portfolio_aggregate():
     assert portfolio.total_net_margin == Decimal("24.00")  # 35 + (-11)
     assert portfolio.margin_pct == Decimal("0.1600")  # 24/150
     assert portfolio.order_count == 2
-    assert portfolio.engine_version == "0.1.0"
+    assert portfolio.engine_version == "0.2.0"
     assert "order_count" in portfolio.assumptions
 
 
@@ -140,7 +140,7 @@ def test_ac4_empty_portfolio_returns_zeros():
     assert portfolio.total_net_margin == Decimal("0.00")
     assert portfolio.margin_pct == Decimal("0.0000")
     assert portfolio.order_count == 0
-    assert portfolio.engine_version == "0.1.0"
+    assert portfolio.engine_version == "0.2.0"
 
 
 def test_ac5_decimal_quantization_and_audit_metadata():
@@ -168,7 +168,7 @@ def test_ac5_decimal_quantization_and_audit_metadata():
         assert value.as_tuple().exponent == -2
 
     assert result.margin_pct.as_tuple().exponent == -4
-    assert result.engine_version == "0.1.0"
+    assert result.engine_version == "0.2.0"
     assert result.assumptions["delivery_probability"] == Decimal("0.60")
     assert result.assumptions["tax_source"] == "manual"
     assert result.assumptions["return_handling_cost"] == Decimal("5.00")
@@ -267,7 +267,7 @@ def test_portfolio_decimal_types_and_telemetry():
     assert isinstance(portfolio.margin_pct, Decimal)
     assert portfolio.total_revenue.as_tuple().exponent == -2
     assert portfolio.margin_pct.as_tuple().exponent == -4
-    assert portfolio.engine_version == "0.1.0"
+    assert portfolio.engine_version == "0.2.0"
     assert portfolio.assumptions["order_count"] == 1
 
 
@@ -293,3 +293,94 @@ def test_input_validation_negative_costs():
 
     with pytest.raises(ValidationError):
         make_tax(amount=Decimal("-1.00"))
+
+
+def calculate_base_margin(**risk_overrides):
+    return calculate_margin(
+        make_order(),
+        make_fee(),
+        make_shipping(),
+        make_returns(),
+        make_risk(**risk_overrides),
+        make_tax(),
+    )
+
+
+def test_us006_ac1_avoidable_loss_does_not_change_net_margin():
+    """US-006 T-1: +10 puntos reduce la pérdida esperada sin alterar el neto."""
+    result = calculate_base_margin(delivery_probability=Decimal("0.60"))
+
+    assert result.improved_delivery_probability == Decimal("0.7000")
+    assert result.avoidable_return_loss == Decimal("0.50")
+    assert result.expected_return_loss == Decimal("2.00")
+    assert result.net_margin == Decimal("35.00")
+
+
+def test_us006_ac2_improvement_is_capped_at_095():
+    """US-006 T-2: el objetivo no supera el tope de 0.95."""
+    result = calculate_base_margin(delivery_probability=Decimal("0.90"))
+
+    assert result.improved_delivery_probability == Decimal("0.9500")
+    assert result.avoidable_return_loss == Decimal("0.25")
+
+
+@pytest.mark.parametrize("probability", ["0.95", "0.98", "1.00"])
+def test_us006_ac3_target_never_decreases_or_goes_negative(probability):
+    """US-006 T-3: en el tope o sobre él no se inventa una mejora."""
+    current = Decimal(probability)
+    result = calculate_base_margin(delivery_probability=current)
+
+    assert result.improved_delivery_probability == current
+    assert result.avoidable_return_loss == Decimal("0.00")
+
+
+def test_us006_ac4_zero_handling_cost_has_zero_avoidable_loss():
+    """US-006 T-4: sin costo de manejo no hay pérdida evitable."""
+    result = calculate_margin(
+        make_order(),
+        make_fee(),
+        make_shipping(),
+        make_returns(handling_cost=Decimal("0.00")),
+        make_risk(delivery_probability=Decimal("0.40")),
+        make_tax(),
+    )
+
+    assert result.improved_delivery_probability == Decimal("0.5000")
+    assert result.avoidable_return_loss == Decimal("0.00")
+
+
+def test_us006_ac5_portfolio_aggregates_avoidable_loss():
+    """US-006 T-5: la cartera suma el escenario y retorna cero si está vacía."""
+    first = calculate_base_margin(delivery_probability=Decimal("0.60"))
+    second = calculate_base_margin(delivery_probability=Decimal("0.90"))
+
+    portfolio = calculate_portfolio([first, second])
+    empty = calculate_portfolio([])
+
+    assert first.avoidable_return_loss == Decimal("0.50")
+    assert second.avoidable_return_loss == Decimal("0.25")
+    assert portfolio.total_avoidable_return_loss == Decimal("0.75")
+    assert empty.total_avoidable_return_loss == Decimal("0.00")
+
+
+def test_us006_ac6_quantization_version_and_assumptions():
+    """US-006 T-6: tipos, redondeo, versión y política auditable."""
+    result = calculate_margin(
+        make_order(),
+        make_fee(),
+        make_shipping(),
+        make_returns(handling_cost=Decimal("0.05")),
+        make_risk(delivery_probability=Decimal("0.60")),
+        make_tax(),
+    )
+    portfolio = calculate_portfolio([result])
+
+    assert result.improved_delivery_probability.as_tuple().exponent == -4
+    assert result.avoidable_return_loss == Decimal("0.01")  # 0.005 → ROUND_HALF_UP
+    assert result.avoidable_return_loss.as_tuple().exponent == -2
+    assert portfolio.total_avoidable_return_loss.as_tuple().exponent == -2
+    assert result.engine_version == "0.2.0"
+    assert portfolio.engine_version == "0.2.0"
+    for assumptions in (result.assumptions, portfolio.assumptions):
+        assert assumptions["delivery_improvement"] == Decimal("0.10")
+        assert assumptions["delivery_probability_cap"] == Decimal("0.95")

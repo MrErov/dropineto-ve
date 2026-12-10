@@ -58,7 +58,7 @@ El motor Python es la fuente de verdad de todos los números. Tú normalizas, ex
 uv run dropineto margin --input artifacts/scenario-<periodo>.json
 ```
 
-3. Usa el JSON devuelto: `net_margin`, `margin_pct`, `expected_return_loss`, `assumptions` y `is_profitable`. No redondees ni reemplaces esos valores.
+3. Usa el JSON devuelto: `net_margin`, `margin_pct`, `expected_return_loss`, `improved_delivery_probability`, `avoidable_return_loss`, `assumptions` y `is_profitable`. No redondees ni reemplaces esos valores.
 
 4. Para el dashboard:
 
@@ -79,12 +79,15 @@ dropi_fee            = gross_revenue × dropi_fee_rate        # o monto fijo
 shipping_cost        = cotización del envío
 delivery_probability = huella del comprador (0..1)
 expected_return_loss = (1 − delivery_probability) × return_handling_cost
+avoidable_target     = delivery_probability si ≥ 0.95; si no, min(delivery_probability + 0.10, 0.95)
+avoidable_return_loss = (avoidable_target − delivery_probability) × return_handling_cost
 taxes_estimate       = provisión ISLR + municipal (el IVA trasladable va al cierre fiscal)
 net_margin           = gross_revenue − product_cost − dropi_fee − shipping_cost − expected_return_loss − taxes_estimate
 margin_pct           = net_margin / gross_revenue
 ```
 
 - Si `delivery_probability` no está disponible, usa un supuesto conservador y dilo.
+- La pérdida evitable es un escenario separado: no se suma al margen ni cambia la decisión. Preséntala como estimación, nunca como ahorro garantizado.
 - Si el IVA se traslada al cliente, no lo restes del margen; aparece en el cierre fiscal como obligación de caja.
 - Si hay monedas distintas, exige un tipo de cambio explícito. No conviertas “a ojo”.
 

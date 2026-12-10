@@ -48,7 +48,8 @@ Debe escribir `artifacts/dashboard.html` y mostrar un resumen con:
 
 - 4 pedidos.
 - Ventas USD 420,00.
-- Margen neto USD 71,00.
+- Margen neto USD 124,70.
+- Pérdida evitable estimada USD 2,45 (escenario, no ahorro garantizado).
 - Un pedido en pérdida (`PED-1042`).
 
 Abre el HTML y confirma que dice “Datos simulados” y “Sin PII”. Este es el plan B si el MCP falla durante la grabación.

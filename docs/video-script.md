@@ -5,7 +5,7 @@
 
 ---
 
-## Escena 1: El problema (0–8 s)
+## Escena 1: El problema (0–10 s)
 
 **Visual:** Captura del dashboard con el pedido PED-1042 resaltado en rojo.
 
@@ -19,30 +19,27 @@ PED-1042: $60,00 → -$2,60
 
 ---
 
-## Escena 2: La solución (8–18 s)
+## Escena 2: La solución (10–21 s)
 
 **Visual:** Transición al dashboard completo con los KPIs.
 
 **Voz en off:**
-> "DropiNeto VE usa Claude conectado al MCP oficial de Dropi para decirte **cuánto te queda neto de verdad**."
+> "DropiNeto VE usa Claude y el MCP oficial de Dropi. La conexión real está probada; como la cuenta no tiene pedidos, esta demo usa **datos simulados declarados**."
 
 **Texto en pantalla:**
 ```
-Ventas: $420,00
-Margen neto: $124,70 (29,7%)
+MCP real: conectado y probado
+Pedidos: dataset simulado declarado
 ```
 
 ---
 
-## Escena 3: La decisión (18–30 s)
+## Escena 3: La decisión (21–30 s)
 
 **Visual:** Tabla de pedidos con las decisiones resaltadas.
 
 **Voz en off:**
-> "Le preguntas: ¿qué pedidos me conviene despachar? Claude consulta la huella del comprador y clasifica:
-> - **Verde**: despachar
-> - **Amarillo**: revisar
-> - **Rojo**: no despachar"
+> "Le preguntas qué conviene despachar. Claude consulta la huella del comprador y clasifica: verde despachar, amarillo revisar, rojo no despachar."
 
 **Texto en pantalla:**
 ```
@@ -53,26 +50,24 @@ Margen neto: $124,70 (29,7%)
 
 ---
 
-## Escena 4: El riesgo (30–42 s)
+## Escena 4: Números verificables (30–41 s)
 
-**Visual:** Detalle del pedido PED-1042 con desglose.
+**Visual:** Desglose reproducible y escenario de pérdida evitable.
 
 **Voz en off:**
-> "Este pedido tiene 30% de probabilidad de entrega. El margen bruto parece positivo, pero el **margen neto es negativo**. Sin DropiNeto, lo despachas y pierdes plata."
+> "Ninguna cifra la inventa la IA: un motor Python con cuarenta y una pruebas calcula cada desglose. También estima la pérdida evitable si mejoras la entrega, sin prometer ahorros."
 
 **Texto en pantalla:**
 ```
-Ingreso: $60,00
-Costos: $53,00
-Pérdida dev.: $5,60
-Impuestos: $4,00
-─────────────────
-Neto: -$2,60 ❌
+PED-1042 · entrega simulada: 30%
+Pérdida esperada: $5,60
+Escenario +10 puntos: $0,80 evitables
+Neto actual: -$2,60 ❌
 ```
 
 ---
 
-## Escena 5: El cierre fiscal (42–52 s)
+## Escena 5: El cierre fiscal (41–48 s)
 
 **Visual:** Sección de cierre fiscal del dashboard.
 
@@ -81,15 +76,14 @@ Neto: -$2,60 ❌
 
 **Texto en pantalla:**
 ```
-Cierre fiscal 2026-12
-IVA: $XX,XX
-ISLR: $XX,XX
-Municipal: $XX,XX
+Cierre fiscal 2026-12 (borrador)
+IVA: $57,93 · ISLR: $42,40
+Municipal: $2,10 · Total: $102,43
 ```
 
 ---
 
-## Escena 6: El cierre (52–60 s)
+## Escena 6: El cierre (48–53 s)
 
 **Visual:** Logo DropiNeto VE + tagline.
 
@@ -106,7 +100,7 @@ Tu ganancia real, sin Excel.
 
 ## Checklist de grabación
 
-- [ ] Duración: 55–58 segundos (dejar margen)
+- [x] Duración: 53 segundos (deja margen bajo 60)
 - [ ] Audio claro, sin eco
 - [ ] Dashboard visible y legible
 - [ ] "Datos simulados" visible en pantalla
