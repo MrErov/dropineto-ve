@@ -5,7 +5,7 @@
 
 ## 1. Impacto en pedidos realmente entregados (35%)
 
-DropiNeto detecta pedidos que parecen rentables pero pierden dinero al descontar comisión, envío, devolución esperada e impuestos. En la demo, PED-1042 factura $60 y su margen neto es -$2,60: sin el análisis, el vendedor lo despacha y subsidia la pérdida. Además estima la pérdida evitable si la entrega mejora 10 puntos (escenario con tope 95%, no un ahorro garantizado), para priorizar confirmaciones. Así enfoca la operación en pedidos que sí se entregan y deja de subsidiar devoluciones.
+DropiNeto detecta pedidos que parecen rentables pero pierden dinero al descontar comisión, envío, devolución esperada e impuestos. En la demo, de 4 pedidos el semáforo despacha 2, deja 1 en revisión y bloquea 1: PED-1042 factura $60 y su margen neto es -$2,60; sin el análisis, el vendedor lo despacha y subsidia la pérdida. Además estima la pérdida evitable si la entrega mejora 10 puntos (escenario con tope 95%, no un ahorro garantizado). Así enfoca la operación en pedidos que sí se entregan y deja de subsidiar devoluciones.
 
 **Qué funciona:** motor de margen neto, clasificación despachar/revisar/no despachar, dashboard con desglose por pedido.
 **Qué es simulado:** los datos de pedidos y la huella del comprador (la cuenta de Dropi no tiene historial).
@@ -19,7 +19,7 @@ El dropshipper venezolano calcula márgenes en Excel y WhatsApp, sin incluir dev
 
 ## 3. Innovación y creatividad (20%)
 
-Combina el MCP de Dropi con un motor determinista de margen y reglas fiscales venezolanas. Claude conversa y explica; el motor Python valida cada número con Decimal y 74 pruebas. Esa separación evita alucinaciones financieras y hace la respuesta reproducible. La huella del comprador entra en la decisión de despacho y en la pérdida esperada, no solo como un dato más. El dashboard muestra el pedido trampa y un escenario de pérdida evitable claramente separado del margen actual.
+La idea es simple: un semáforo que decide si un pedido se despacha, se revisa o no se despacha, cruzando margen neto real, devoluciones, impuestos y probabilidad de entrega. Claude conversa y explica; un motor determinista calcula cada cifra con Decimal y 74 pruebas, sin alucinaciones financieras. La huella del comprador entra en la decisión y en la pérdida esperada. El dashboard muestra el pedido trampa y un escenario de pérdida evitable separado del margen actual.
 
 **Qué funciona:** motor determinista, suite de pruebas, dashboard con semáforo de despacho.
 **Qué es simulado:** la huella del comprador (dataset de demo).

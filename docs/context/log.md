@@ -4,7 +4,7 @@
 
 - Se auditó US-008 en la ronda 9 (`specs/US-008.audit.9.md`, 0 bloqueantes) y se implementó `application/audit.py`: JSONL append-only con inputs saneados, outputs, supuestos, versión, timestamp UTC y hashes SHA-256; `--audit PATH` en `margin`, `dashboard` y `demo` (default `artifacts/audit.jsonl`).
 - `verify_audit_record` detecta mutaciones de inputs, outputs y supuestos; suite en **74 tests**, Ruff limpio.
-- Respuesta 5 del cuestionario reforzada con la evidencia de US-008 (JSONL append-only + hashes SHA-256 verificables); las 5 respuestas quedan entre 410 y 491 caracteres (límite 800).
+- Respuesta 5 del cuestionario reforzada con la evidencia de US-008 (JSONL append-only + hashes SHA-256 verificables); respuesta 1 aterriza el impacto (4 pedidos: 2 despachar, 1 revisar, 1 bloquear) y respuesta 3 lidera con el semáforo; las 5 respuestas quedan entre 410 y 529 caracteres (límite 800).
 - Se añadió US-006: pérdida esperada evitable como escenario separado (+10 puntos, tope 95%), sin alterar el margen ni la decisión.
 - Se añadió US-007: política de despacho determinista en `domain/policy.py` (`ship` / `review` / `do_not_ship` con razones), consumida por CLI, dashboard y prompt; motor `0.3.0` y suite en **58 tests**.
 - Spec US-006 auditada sin bloqueantes (`specs/US-006.audit.1.md`); motor actualizado a `0.2.0` y suite en **41 tests**.
