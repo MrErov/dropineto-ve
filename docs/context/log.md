@@ -1,5 +1,12 @@
 # Context Log
 
+## 2026-12-11
+
+- Repo público limpio: se sacaron del control de versiones la transcripción del live, el checklist interno, el guion duplicado y la configuración local de asistentes; las referencias se corrigieron y `.gemini/` quedó ignorado.
+- README reescrito para la portada: semáforo como idea central, tabla de la demo con probabilidad de entrega, qué es real y qué es simulado, vista del dashboard, comando de prueba y especificaciones del video.
+- Descripción y temas del repo actualizados en GitHub (`claude-code`, `dropshipping`, `llm`, `mcp`, `python`, `venezuela`).
+- Video verificado: `artifacts/dropineto-demo-60s-final.mp4`, 54,048 s, 1920×1080, H.264/AAC, 2,07 MB.
+
 ## 2026-12-10
 
 - Se auditó US-008 en la ronda 9 (`specs/US-008.audit.9.md`, 0 bloqueantes) y se implementó `application/audit.py`: JSONL append-only con inputs saneados, outputs, supuestos, versión, timestamp UTC y hashes SHA-256; `--audit PATH` en `margin`, `dashboard` y `demo` (default `artifacts/audit.jsonl`).

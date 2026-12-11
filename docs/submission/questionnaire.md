@@ -50,9 +50,9 @@ MVP read-only, sin escritura ni pagos. Repo con 74 pruebas en verde, instruccion
 
 ## Checklist final
 
-- [ ] Cada respuesta ≤ 800 caracteres.
-- [ ] Sin PII.
-- [ ] Sin afirmar que la solución declara impuestos oficialmente.
+- [x] Cada respuesta ≤ 800 caracteres (410–529).
+- [x] Sin PII.
+- [x] Sin afirmar que la solución declara impuestos oficialmente.
 - [x] Tipo de solución: Python u otro código.
-- [ ] Enlace público o archivos adjuntos.
-- [ ] Video ≤ 60 s, MP4/MOV, ≤ 200 MB.
+- [x] Enlace público o archivos adjuntos.
+- [x] Video ≤ 60 s (54 s), MP4, 1080p, 2,07 MB.
