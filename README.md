@@ -59,24 +59,9 @@ uv run dropineto demo
 - No muestra PII: el contrato de entrada rechaza nombres, teléfonos y direcciones; el dashboard solo usa IDs y métricas.
 - Funciona desde Claude, donde el vendedor ya trabaja, y genera un HTML sin CDN ni JavaScript.
 
-### Entregables
+## Video de entrega
 
-| Componente | Archivo | Estado |
-|------------|---------|--------|
-| Dashboard HTML | `artifacts/dashboard.html` | ✅ |
-| Guion video 60s | `docs/video-script.md` | ✅ |
-| Guía grabación | `docs/grabar-video.md` | ✅ |
-| Cuestionario | `docs/cuestionario.md` | ✅ |
-| Pruebas MCP | `docs/mcp-test-results.md` | ✅ |
-| Motor Python | `src/dropineto/` | ✅ 74 tests |
-| Dataset demo | `examples/demo-orders.json` | ✅ 4 pedidos |
-| Video final | `artifacts/dropineto-demo-60s-final.mp4` | ✅ 54 s, 1080p |
-
-> Los archivos de `artifacts/` (video, dashboard generado y previews) no se versionan para mantener el repo liviano; se adjuntan en la entrega. El video de respaldo con voz ElevenLabs está en `artifacts/dropineto-demo-60s-elevenlabs.mp4`.
-
-### Video de entrega
-
-`artifacts/dropineto-demo-60s-final.mp4` — 54 s, 1920×1080, 2,1 MB, voz en español y subtítulos. Se adjunta en la plataforma y no se versiona en el repo.
+El video final (`artifacts/dropineto-demo-60s-final.mp4`) dura 54 s, está en 1920×1080, con voz en español y subtítulos. Se adjunta en la plataforma de la hackatón y no se versiona en el repo para mantenerlo liviano. El guion y la guía de grabación están en [docs/video-script.md](docs/video-script.md) y [docs/grabar-video.md](docs/grabar-video.md).
 
 ## Hackatón
 
