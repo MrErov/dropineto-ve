@@ -1,14 +1,25 @@
 # DropiNeto VE
 
-**El copiloto que te dice cuánto te queda neto de verdad.**
+**El semáforo que decide qué pedidos despachar y cuánto te queda neto de verdad.**
 
-DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que venden con Dropi. Usa **Claude** conectado al **MCP oficial de Dropi** para leer pedidos, envíos, catálogo y huella del comprador, cruza esos datos con comisiones, devoluciones y obligaciones fiscales de Venezuela, y responde en lenguaje natural.
+DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que venden con Dropi. Claude lee pedidos, envíos, catálogo y huella del comprador desde el **MCP oficial de Dropi**; un motor determinista cruza comisión, envío, devolución esperada e impuestos, y devuelve una decisión simple: **despachar, revisar o no despachar**. Cada cifra se explica en lenguaje natural y se puede reproducir.
 
 > **Regla de la hackatón:** Claude es la única IA permitida y el MCP de Dropi es la única integración de datos. El motor Python de este repo es una capa de verificación determinista, no el cerebro del producto.
 
 ## Estado
 
-**MVP funcional.** El motor de margen neto (US-001), la pérdida esperada evitable (US-006) y la clasificación determinista de despacho (US-007), el cierre fiscal referencial y el dashboard HTML ya están implementados, con **74 tests en verde**. El MCP de Dropi está conectado y probado (21 estados, 30 categorías). La demo usa dataset simulado porque la cuenta no tiene historial de órdenes. Repo público: [MrErov/dropineto-ve](https://github.com/MrErov/dropineto-ve). El repositorio se bootstrapea con [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y el protocolo [Keel Nav](https://github.com/MrErov/keel-nav) (SDD + TDD + ODD + drift control). Diseño del dashboard mejorado con [Impeccable](https://github.com/pbakaus/impeccable).
+**MVP funcional.** El motor de margen neto (US-001), la pérdida esperada evitable (US-006) y la clasificación determinista de despacho (US-007), el cierre fiscal referencial y el dashboard HTML ya están implementados, con **74 tests en verde**. El MCP de Dropi está conectado y probado (21 estados, 30 categorías). La demo usa dataset simulado porque la cuenta no tiene historial de órdenes. Repo público: [MrErov/dropineto-ve](https://github.com/MrErov/dropineto-ve).
+
+### La demo en 30 segundos
+
+| Pedido | Margen neto | Decisión |
+|--------|------------:|----------|
+| PED-1043 | $37,50 | ✅ Despachar |
+| PED-1045 | $53,80 | ✅ Despachar |
+| PED-1044 | $36,00 | ⚠️ Revisar (entrega estimada 50%) |
+| PED-1042 | -$2,60 | ❌ No despachar |
+
+De 4 pedidos, el semáforo despacha 2, deja 1 en revisión y bloquea 1. El pedido trampa factura $60 y pierde $2,60 después de comisión, envío, devolución esperada e impuestos. El dashboard muestra el desglose completo y un escenario de pérdida evitable separado del margen actual.
 
 ### Qué es real y qué es simulado
 
@@ -37,11 +48,15 @@ DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que ve
 | Guía grabación | `docs/grabar-video.md` | ✅ |
 | Cuestionario | `docs/cuestionario.md` | ✅ |
 | Pruebas MCP | `docs/mcp-test-results.md` | ✅ |
-| Motor Python | `src/dropineto/` | ✅ 41 tests |
+| Motor Python | `src/dropineto/` | ✅ 74 tests |
 | Dataset demo | `examples/demo-orders.json` | ✅ 4 pedidos |
-| Video final | `artifacts/dropineto-demo-60s-final.mp4` | ✅ 54 s |
+| Video final | `artifacts/dropineto-demo-60s-final.mp4` | ✅ 54 s, 1080p |
 
 > Los archivos de `artifacts/` (video, dashboard generado y previews) no se versionan para mantener el repo liviano; se adjuntan en la entrega. El video de respaldo con voz ElevenLabs está en `artifacts/dropineto-demo-60s-elevenlabs.mp4`.
+
+### Video de entrega
+
+`artifacts/dropineto-demo-60s-final.mp4` — 54 s, 1920×1080, 2,1 MB, voz en español y subtítulos. Se adjunta en la plataforma y no se versiona en el repo.
 
 ## Hackatón
 
@@ -158,6 +173,11 @@ poseidon run -i
 - [docs/demo/demo-runbook.md](docs/demo/demo-runbook.md) — pasos para conectar Claude, ejecutar el flujo y grabar.
 - [docs/demo/claude-connector-setup.md](docs/demo/claude-connector-setup.md) — conexión del conector personalizado Dropi MCP en Claude.ai.
 - [docs/context/dropi-live-transcript.txt](docs/context/dropi-live-transcript.txt) — transcripción del live de lanzamiento.
+
+## Créditos
+
+- Bootstrap y workflow de ingeniería: [Poseidon Agent](https://github.com/MrErov/poseidon-agent) y [Keel Nav](https://github.com/MrErov/keel-nav).
+- Diseño del dashboard: [Impeccable](https://github.com/pbakaus/impeccable).
 
 ## Aviso
 
