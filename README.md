@@ -1,5 +1,8 @@
 # DropiNeto VE
 
+![Tests](https://img.shields.io/badge/tests-74%20passed-brightgreen?style=flat-square)
+![Python](https://img.shields.io/badge/python-3.12-blue?style=flat-square)
+
 **El semáforo que decide qué pedidos despachar y cuánto te queda neto de verdad.**
 
 DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que venden con Dropi. Claude lee pedidos, envíos, catálogo y huella del comprador desde el **MCP oficial de Dropi**; un motor determinista cruza comisión, envío, devolución esperada e impuestos, y devuelve una decisión simple: **despachar, revisar o no despachar**. Cada cifra se explica en lenguaje natural y se puede reproducir.
@@ -8,7 +11,13 @@ DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que ve
 
 ## Estado
 
-**MVP funcional.** El motor de margen neto (US-001), la pérdida esperada evitable (US-006) y la clasificación determinista de despacho (US-007), el cierre fiscal referencial y el dashboard HTML ya están implementados, con **74 tests en verde**. El MCP de Dropi está conectado y probado (21 estados, 30 categorías). La demo usa dataset simulado porque la cuenta no tiene historial de órdenes. Repo público: [MrErov/dropineto-ve](https://github.com/MrErov/dropineto-ve).
+**MVP funcional.**
+
+- Motor de margen neto (US-001), pérdida evitable (US-006) y clasificación determinista de despacho (US-007).
+- Cierre fiscal referencial y dashboard HTML autocontenido.
+- **74 tests en verde**; MCP de Dropi conectado y probado (21 estados, 30 categorías).
+- Demo con dataset simulado declarado: la cuenta no tiene historial de órdenes.
+- Repo público: [MrErov/dropineto-ve](https://github.com/MrErov/dropineto-ve).
 
 ### La demo en 30 segundos
 
@@ -20,6 +29,15 @@ DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que ve
 | PED-1042 | -$2,60 | ❌ No despachar |
 
 De 4 pedidos, el semáforo despacha 2, deja 1 en revisión y bloquea 1. El pedido trampa factura $60 y pierde $2,60 después de comisión, envío, devolución esperada e impuestos. El dashboard muestra el desglose completo y un escenario de pérdida evitable separado del margen actual.
+
+[![Vista del dashboard de DropiNeto VE](docs/demo/dashboard-preview.png)](docs/demo/dashboard-demo.html)
+
+**Probarlo:**
+
+```powershell
+uv sync --all-groups
+uv run dropineto demo
+```
 
 ### Qué es real y qué es simulado
 
@@ -37,6 +55,7 @@ De 4 pedidos, el semáforo despacha 2, deja 1 en revisión y bloquea 1. El pedid
 - No muestra inventario ni ventas: responde **cuánto te queda neto** después de comisión, envío, devolución esperada e impuestos.
 - No deja el número en manos de la IA: Claude explica; el motor determinista calcula con `Decimal`, versión y supuestos visibles.
 - No promete milagros: el escenario de pérdida evitable está separado del margen actual y marcado como estimación.
+- Es read-only: no crea pedidos, no mueve dinero y no toca la wallet.
 - Funciona desde Claude, donde el vendedor ya trabaja, y genera un HTML sin CDN ni JavaScript.
 
 ### Entregables
@@ -141,29 +160,6 @@ uv run dropineto margin --input examples/demo-orders.json --audit artifacts/audi
 
 El registro guarda inputs saneados (sin nombres, notas, transportista ni fuentes), outputs, supuestos, versión del motor, timestamp UTC y hashes SHA-256. Es append-only y no sustituye al motor; los hashes detectan edición accidental, no son firma digital. `verify_audit_record` recalcula los hashes y detecta mutaciones de inputs, outputs y supuestos.
 
-[![Vista del dashboard](docs/demo/dashboard-preview.png)](docs/demo/dashboard-demo.html)
-
-## Cómo arrancar con Poseidon
-
-```powershell
-# 1. Copia .meta-skills/ del repo de Poseidon a la raíz de este proyecto
-# 2. Configura el executor
-poseidon config init
-# 3. Verifica el entorno
-poseidon doctor
-# 4. Arranca el flujo interactivo
-poseidon run -i
-```
-
-> **Nota para este entorno:** si `poseidon.exe` está bloqueado por Application Control, usa el módulo Python desde el repo de Poseidon:
->
-> ```powershell
-> uv run --project "C:\Users\hp\Desktop\Proyectos\poseidon-agent" python -m poseidon status
-> uv run --project "C:\Users\hp\Desktop\Proyectos\poseidon-agent" python -m poseidon run -i
-> ```
->
-> Verificado: `python -m poseidon status` funciona y ve las 6 fases como `ready`.
-
 ## Documentos
 
 - [COMPACT.md](COMPACT.md) — contexto completo, decisiones, alcance, demo y plan.
@@ -172,7 +168,6 @@ poseidon run -i
 - [docs/context/dropi-mcp.md](docs/context/dropi-mcp.md) — notas de integración con el MCP de Dropi.
 - [docs/demo/demo-runbook.md](docs/demo/demo-runbook.md) — pasos para conectar Claude, ejecutar el flujo y grabar.
 - [docs/demo/claude-connector-setup.md](docs/demo/claude-connector-setup.md) — conexión del conector personalizado Dropi MCP en Claude.ai.
-- [docs/context/dropi-live-transcript.txt](docs/context/dropi-live-transcript.txt) — transcripción del live de lanzamiento.
 
 ## Créditos
 
