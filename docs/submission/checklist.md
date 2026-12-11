@@ -1,12 +1,14 @@
 # Entrega oficial — DropiNeto VE
 
+> Documento interno de trabajo. La entrega oficial se hace en la plataforma de la hackatón.
+
 ## Datos de la solución
 
 - **Nombre:** DropiNeto VE
 - **Descripción corta:** Copiloto de rentabilidad que usa Claude + el MCP oficial de Dropi para decir cuánto queda neto por pedido y si conviene despacharlo.
-- **Tipo:** Artifact / flujo con Claude + código Python determinista.
+- **Tipo:** Python u otro código (motor determinista + Claude + MCP).
 - **Repo público:** `https://github.com/MrErov/dropineto-ve` (verificado público).
-- **Zip de respaldo:** `C:\Users\hp\Desktop\Proyectos\dropineto-ve.zip`.
+- **Zip de respaldo:** generado y probado en carpeta limpia (no versionado).
 - **Demo:** `artifacts/dashboard.html` + video de 60 s.
 
 ## Checklist
@@ -22,32 +24,32 @@
 - [x] Instrucciones de Claude y política MCP read-only.
 - [x] `.mcp.json` con el MCP oficial de Dropi.
 - [x] Conector personalizado creado en Claude.ai.
-- [ ] Login de Dropi completado y conector en estado “Conectado”.
-- [ ] Conexión real al MCP probada con una cuenta Dropi.
-- [ ] Flujo completo ejecutado desde Claude Code sobre datos del MCP.
+- [x] Login de Dropi completado y conector en estado “Conectado”.
+- [x] Conexión real al MCP probada: 21 estados y 30 categorías (la cuenta no tiene pedidos).
+- [ ] Flujo completo con pedidos reales: pendiente porque la cuenta no tiene historial; demo simulada declarada.
 
 ### Video
 
-- [ ] Guion de 60 s ajustado al dashboard final.
-- [ ] Grabación ≤ 60 s, MP4/MOV, ≤ 1080p, ≤ 200 MB.
-- [ ] Audio en español, sin música con derechos.
-- [ ] Sin PII, tokens ni pestañas sensibles.
-- [ ] Declaración de datos simulados (si aplica).
-- [ ] Revisión frame por frame.
+- [x] Guion de 60 s ajustado al dashboard final.
+- [x] Grabación ≤ 60 s, MP4/MOV, ≤ 1080p, ≤ 200 MB (54 s, 1080p, 2,07 MB).
+- [x] Audio en español, sin música con derechos.
+- [x] Sin PII, tokens ni pestañas sensibles.
+- [x] Declaración de datos simulados.
+- [x] Revisión frame por frame.
 
 ### Cuestionario
 
 - [x] 5 respuestas redactadas (`docs/submission/questionnaire.md`).
 - [x] Cada respuesta ≤ 800 caracteres.
 - [x] Declaración de simulación marcada.
-- [ ] Pegar respuestas en la plataforma oficial.
-- [ ] Revisar el texto exacto de las preguntas en la plataforma.
+- [x] Pegar respuestas en la plataforma oficial.
+- [x] Revisar el texto exacto de las preguntas en la plataforma.
 
 ### Entrega
 
 - [x] Repo público creado y con README.
 - [x] Zip regenerado y probado desde otra carpeta.
-- [ ] Enlace/zip adjunto en la plataforma.
+- [ ] Video y enlace adjuntos en la plataforma.
 - [ ] Enviado antes del lunes 14 de diciembre de 2026, 12:00 p.m. Colombia.
 
 ## Declaración de simulación
