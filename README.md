@@ -21,14 +21,14 @@ DropiNeto VE es un copiloto de rentabilidad para dropshippers venezolanos que ve
 
 ### La demo en 30 segundos
 
-| Pedido | Margen neto | Decisión |
-|--------|------------:|----------|
-| PED-1043 | $37,50 | ✅ Despachar |
-| PED-1045 | $53,80 | ✅ Despachar |
-| PED-1044 | $36,00 | ⚠️ Revisar (entrega estimada 50%) |
-| PED-1042 | -$2,60 | ❌ No despachar |
+| Pedido | Margen neto | Entrega estimada | Decisión |
+|--------|------------:|-----------------:|----------|
+| PED-1043 | $37,50 | 90% | ✅ Despachar |
+| PED-1045 | $53,80 | 85% | ✅ Despachar |
+| PED-1044 | $36,00 | 50% | ⚠️ Revisar |
+| PED-1042 | -$2,60 | 30% | ❌ No despachar |
 
-De 4 pedidos, el semáforo despacha 2, deja 1 en revisión y bloquea 1. El pedido trampa factura $60 y pierde $2,60 después de comisión, envío, devolución esperada e impuestos. El dashboard muestra el desglose completo y un escenario de pérdida evitable separado del margen actual.
+De 4 pedidos, el semáforo despacha 2, deja 1 en revisión y bloquea 1. La regla es simple: se despacha solo con margen neto positivo, margen ≥20% y entrega estimada ≥70%; si el margen es positivo pero no alcanza los umbrales, se revisa; si el margen es negativo, no se despacha. El pedido trampa factura $60 y pierde $2,60 después de comisión, envío, devolución esperada e impuestos. El dashboard muestra el desglose completo y un escenario de pérdida evitable separado del margen actual.
 
 [![Vista del dashboard de DropiNeto VE](docs/demo/dashboard-preview.png)](docs/demo/dashboard-demo.html)
 
@@ -56,6 +56,7 @@ uv run dropineto demo
 - No deja el número en manos de la IA: Claude explica; el motor determinista calcula con `Decimal`, versión y supuestos visibles.
 - No promete milagros: el escenario de pérdida evitable está separado del margen actual y marcado como estimación.
 - Es read-only: no crea pedidos, no mueve dinero y no toca la wallet.
+- No muestra PII: el contrato de entrada rechaza nombres, teléfonos y direcciones; el dashboard solo usa IDs y métricas.
 - Funciona desde Claude, donde el vendedor ya trabaja, y genera un HTML sin CDN ni JavaScript.
 
 ### Entregables
