@@ -2,7 +2,6 @@
 
 > **Fuente principal:** https://dropi.co/hackaton (consultada 2026-12-04).
 > **Fuente secundaria:** live de lanzamiento https://www.youtube.com/watch?v=yo_3anKx2Bk.
-> **Transcripción completa:** [`dropi-live-transcript.txt`](dropi-live-transcript.txt).
 
 ## Resumen ejecutivo
 
@@ -186,4 +185,3 @@ Claude Desktop / Claude Project
 - Live de lanzamiento: https://www.youtube.com/watch?v=yo_3anKx2Bk
 - Evento Luma: https://luma.com/se21yfdf
 - MCP de Dropi: https://dropi.co/ve/mcp-claude
-- Transcripción del live: [`dropi-live-transcript.txt`](dropi-live-transcript.txt)

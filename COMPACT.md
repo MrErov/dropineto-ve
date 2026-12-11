@@ -378,8 +378,7 @@ dropineto-ve/
 ├── docs/
 │   └── context/
 │       ├── dropi-mcp.md
-│       ├── hackathon.md
-│       └── dropi-live-transcript.txt
+│       └── hackathon.md
 ├── specs/                  # Artefactos de Poseidon
 ├── src/
 │   └── dropineto/

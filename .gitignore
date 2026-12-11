@@ -20,6 +20,9 @@ build/
 .poseidon/logs/
 *.jsonl
 
+# Configuración local de asistentes
+.gemini/
+
 # Datos locales
 *.db
 *.sqlite
