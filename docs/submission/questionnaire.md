@@ -33,9 +33,9 @@ Claude consulta pedidos, envíos, catálogo y huella del comprador a través del
 
 ## 5. Viabilidad, claridad y demostración (10%)
 
-MVP read-only, sin escritura ni pagos. Repo con 74 pruebas en verde, instrucciones de Claude, plantilla de dashboard y video de 60 s. El motor Python es reproducible con `uv run`. El dashboard HTML funciona offline, sin assets externos. El código es auditable: cada cifra tiene fuente, versión de motor y supuestos visibles.
+MVP read-only, sin escritura ni pagos. Repo con 74 pruebas en verde, instrucciones de Claude, plantilla de dashboard y video de 60 s. El motor Python se reproduce con `uv run`; el dashboard HTML funciona offline, sin assets externos. Cada ejecución deja un registro JSONL append-only con inputs saneados, supuestos, versión de motor y hashes SHA-256 verificables: cualquier cifra se puede reproducir y auditar.
 
-**Qué funciona:** motor, tests, dashboard, CLI, documentación.
+**Qué funciona:** motor, auditoría verificable, tests, dashboard, CLI, documentación.
 **Qué es simulado:** datos de pedidos y huella del comprador.
 
 **Declaración de simulación:** La demo usa un dataset simulado porque la cuenta de Dropi no tiene historial de órdenes. El MCP está conectado y probado (devuelve estados y categorías reales). Cuando la cuenta tenga actividad, el flujo es idéntico con datos reales.
