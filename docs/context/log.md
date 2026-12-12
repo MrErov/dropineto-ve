@@ -1,5 +1,11 @@
 # Context Log
 
+## 2026-12-12
+
+- Bootcamp 3 revisado (Esteban Hype, 2 h 05): selección de producto, oportunidad por país, análisis de proveedor, página de venta y campaña, todo orquestado por Claude Code con Apify, Octopus y el MCP de Dropi. No cambia reglas, fechas ni criterios de la hackatón.
+- Validación externa del enfoque: el expositor presenta el “costeo para no perder dinero” y el CPA máximo como parte obligatoria de la operación (52:57), pero atado a una plataforma paga. Refuerza el semáforo de margen como pieza reusable y auditable.
+- Sin cambios en la entrega; la transcripción del bootcamp se mantiene fuera del control de versiones.
+
 ## 2026-12-11
 
 - Repo público limpio: se sacaron del control de versiones la transcripción del live, el checklist interno, el guion duplicado y la configuración local de asistentes; las referencias se corrigieron y `.gemini/` quedó ignorado.
