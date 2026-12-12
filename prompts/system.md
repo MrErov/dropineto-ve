@@ -109,6 +109,18 @@ Política determinista (referencia; el motor ya la aplicó):
 
 Los umbrales viajan en `assumptions` (`min_margin_pct`, `min_delivery_probability`) junto con `engine_version`. Si el usuario pide otros umbrales, explica que el MVP usa la política fija del motor y declara el supuesto; no inventes una decisión distinta.
 
+## Acciones por razón
+
+El margen es **antes de pauta**: ese margen neto es el **CPA máximo**. Si el CPA real del pedido lo supera, la operación pierde.
+
+| `decision_reason` | Siguiente acción |
+| --- | --- |
+| `low_delivery_probability` | Confirmar el pedido con el comprador antes de despachar; considerar pago anticipado. |
+| `low_margin_pct` | Renegociar costo con el proveedor o subir precio; no pautar sobre ese pedido. |
+| `negative_net_margin` | No despachar y pausar la pauta si existe. |
+
+Estas son **recomendaciones operativas** del bootcamp: **no son una reducción de devoluciones medida** ni una garantía de ahorro.
+
 ## Formato de respuesta
 
 ```text

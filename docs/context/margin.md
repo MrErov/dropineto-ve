@@ -22,6 +22,11 @@
 | **Rentable (is_profitable)** | `net_margin >= 0`. |
 | **Decisión de despacho (decision)** | Clasificación determinista del motor: `ship` (despachar), `review` (revisar) o `do_not_ship` (no despachar). |
 | **Razones de decisión (decision_reasons)** | Códigos que explican la clasificación: `negative_net_margin`, `low_margin_pct`, `low_delivery_probability`. |
+| **CPA máximo (max_cpa)** | `net_margin` antes de publicidad: el costo de adquisición por pedido que deja el punto de equilibrio. Si el CPA real lo supera, el pedido pierde. |
+
+### Fuera del alcance: publicidad
+
+El motor no integra Meta Ads ni ninguna otra API de datos: en este proyecto **solo se integra el MCP de Dropi**. Por eso el margen se calcula **antes de publicidad** y el resultado se expone como **CPA máximo**; el vendedor compara ese número con el CPA real de su panel de anuncios. No es una estimación de ahorro ni una garantía.
 
 ---
 

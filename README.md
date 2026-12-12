@@ -59,6 +59,12 @@ uv run dropineto demo
 - No muestra PII: el contrato de entrada rechaza nombres, teléfonos y direcciones; el dashboard solo usa IDs y métricas.
 - Funciona desde Claude, donde el vendedor ya trabaja, y genera un HTML sin CDN ni JavaScript.
 
+### Fuera de alcance
+
+- **Selección de producto y país:** DropiNeto decide sobre los pedidos que ya tienes; no elige qué vender ni en qué mercado.
+- **Publicidad y CPA:** el motor calcula el margen antes de pauta. Ese margen neto es tu **CPA máximo**: si el costo de adquisición por pedido lo supera, la operación pierde. No se integra Meta Ads porque la hackatón limita la integración al MCP de Dropi.
+- **Escritura en la cuenta:** el MVP es read-only; no crea pedidos, no cambia estados y no toca la wallet.
+
 ## Video de entrega
 
 El video final (`artifacts/dropineto-demo-60s-final.mp4`) dura 54 s, está en 1920×1080, con voz en español y subtítulos. Se adjunta en la plataforma de la hackatón y no se versiona en el repo para mantenerlo liviano. El guion y la guía de grabación están en [docs/video-script.md](docs/video-script.md) y [docs/grabar-video.md](docs/grabar-video.md).

@@ -30,6 +30,10 @@ build/
 data/
 artifacts/
 
+# Estado local de Poseidon (sesiones, archivo de auditorías, métricas)
+.poseidon/
+docs/observability/
+
 # Node (si se agrega UI)
 node_modules/
 .vite/

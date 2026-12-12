@@ -5,6 +5,8 @@
 - Bootcamp 3 revisado (Esteban Hype, 2 h 05): selección de producto, oportunidad por país, análisis de proveedor, página de venta y campaña, todo orquestado por Claude Code con Apify, Octopus y el MCP de Dropi. No cambia reglas, fechas ni criterios de la hackatón.
 - Validación externa del enfoque: el expositor presenta el “costeo para no perder dinero” y el CPA máximo como parte obligatoria de la operación (52:57), pero atado a una plataforma paga. Refuerza el semáforo de margen como pieza reusable y auditable.
 - Sin cambios en la entrega; la transcripción del bootcamp se mantiene fuera del control de versiones.
+- US-009 (solo documentación y prompts): el README declara “Fuera de alcance” y el CPA máximo, `margin.md` define el CPA máximo y excluye publicidad, y `prompts/system.md` añade la acción por cada razón de decisión. Sin cambios en `src/` ni `tests/`; 74 tests y Ruff limpios.
+- Flujo Poseidon: fase 1a (spec) → fase 1b (Goldfish). La ronda 1 se rechazó por un gap real (el prompt no declaraba el CPA); la ronda 2 quedó auditada con 0 bloqueantes y se implementó la documentación. Sin fase 2: no había código que testear.
 
 ## 2026-12-11
 
