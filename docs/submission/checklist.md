@@ -52,6 +52,15 @@
 - [ ] Video y enlace adjuntos en la plataforma.
 - [ ] Enviado antes del lunes 14 de diciembre de 2026, 12:00 p.m. Colombia.
 
+### Actualización post-rúbrica (12 dic 2026)
+
+- [x] Respuesta #1 v2 redactada con partida vs. esperada y supuestos declarados (`questionnaire.md`).
+- [x] Descripción v2 redactada, 1.978 caracteres (`description.md`).
+- [x] README con la sección "Impacto en entregas".
+- [ ] Pegar la respuesta #1 v2 en la plataforma.
+- [ ] Pegar la descripción v2 en la plataforma.
+- [ ] Confirmar la categoría **Dropshippers** y guardar la última versión antes del 14 dic, 12:00 m.
+
 ## Declaración de simulación
 
 La demo pública usa **4 pedidos simulados** (`examples/demo-orders.json`), sin PII. Los valores de comisión, envío, riesgo e impuestos son supuestos declarados, no tarifas oficiales. El flujo real consulta el MCP oficial de Dropi en modo lectura.

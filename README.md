@@ -39,6 +39,10 @@ uv sync --all-groups
 uv run dropineto demo
 ```
 
+### Impacto en entregas
+
+La rúbrica de la hackatón pesa 35% el impacto en órdenes efectivamente entregadas. Con 100 pedidos y la distribución de la demo (50% con entrega ≥85%, 25% entre 50-69%, 25% <50%), despachar todo entrega ~64. Con el semáforo, los de alto riesgo no se despachan: se les ofrece confirmar o pagar anticipado; los medios se confirman antes de despachar. Con supuestos declarados (confirmación 50%→70%, prepago 30%→70%), el esperado es ~79 entregados: +15 pp. Es una estimación, no una promesa; el cálculo usa la distribución de la demo, no una medición.
+
 ### Qué es real y qué es simulado
 
 | Elemento | Estado |

@@ -2,10 +2,14 @@
 
 > 5 preguntas, una por criterio. Máximo 800 caracteres por respuesta.
 > Copiar el texto exacto de cada sección en la plataforma de Dropi.
+>
+> **Versión 2 (12 dic 2026):** la respuesta #1 se reescribió para el criterio del 35%
+> con partida vs. esperada y supuestos declarados. La descripción para la plataforma
+> está en [`description.md`](description.md).
 
 ## 1. Impacto en pedidos realmente entregados (35%)
 
-DropiNeto detecta pedidos que parecen rentables pero pierden dinero al descontar comisión, envío, devolución esperada e impuestos. En la demo, de 4 pedidos el semáforo despacha 2, deja 1 en revisión y bloquea 1: PED-1042 factura $60 y su margen neto es -$2,60; sin el análisis, el vendedor lo despacha y subsidia la pérdida. Además estima la pérdida evitable si la entrega mejora 10 puntos (escenario con tope 95%, no un ahorro garantizado). Así enfoca la operación en pedidos que sí se entregan y deja de subsidiar devoluciones.
+Partida: con 100 pedidos y la distribución de la demo (50% entrega ≥85%, 25% entre 50-69%, 25% <50%), despachar todo entrega ~64. Con DropiNeto, los de alto riesgo no se despachan: se les ofrece confirmar o pagar anticipado; los medios se confirman antes de despachar. Supuestos declarados: si confirman, la entrega sube de 50% a 70%; si pagan anticipado, de 30% a 70%. Esperado: 50×0.875 + 25×0.70 + 25×0.70 ≈ 79 entregados, +15 pp. Es una estimación, no una promesa. El motor calcula el margen y la pérdida evitable de cada pedido.
 
 **Qué funciona:** motor de margen neto, clasificación despachar/revisar/no despachar, dashboard con desglose por pedido.
 **Qué es simulado:** los datos de pedidos y la huella del comprador (la cuenta de Dropi no tiene historial).
